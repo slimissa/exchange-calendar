@@ -1,11 +1,91 @@
 {
   "fetches": {
+    "XAMS": {
+      "bytes": 560931,
+      "fetched_at": "2026-11-29T06:21:17Z",
+      "max_age_days": 400,
+      "sha256": "625a93d72f3d1eedd5d4a1204f526c7a71751373bb35462e6e6276e05be30131",
+      "source_url": "https://www.euronext.com/en/trading/trading-hours-holidays",
+      "status": "ok"
+    },
+    "XASX": {
+      "bytes": 161656,
+      "fetched_at": "2026-11-29T06:21:16Z",
+      "max_age_days": 400,
+      "sha256": "c303eea396137d9f96fcb69eabb30a6c003957ddbdc2f5d624cb3151df5d1a2c",
+      "source_url": "https://www.asx.com.au/markets/market-resources/trading-hours-calendar/cash-market-trading-hours/trading-calendar",
+      "status": "ok"
+    },
+    "XBDA": {
+      "bytes": 33659,
+      "fetched_at": "2026-11-29T06:21:52Z",
+      "max_age_days": 400,
+      "sha256": "214cf2ce6dfc0f636d2d189bfb3163937d9c52f77c7b37733c022383b18107df",
+      "source_url": "https://www.bsx.com/trading-hours-and-holidays",
+      "status": "ok"
+    },
+    "XBRU": {
+      "bytes": 560931,
+      "fetched_at": "2026-11-29T06:21:32Z",
+      "max_age_days": 400,
+      "sha256": "625a93d72f3d1eedd5d4a1204f526c7a71751373bb35462e6e6276e05be30131",
+      "source_url": "https://www.euronext.com/en/trading/trading-hours-holidays",
+      "status": "ok"
+    },
+    "XBRV": {
+      "bytes": 41643,
+      "fetched_at": "2026-11-29T06:21:51Z",
+      "max_age_days": 400,
+      "sha256": "2071f6db2793d7897ccbb58119a7fc86775f221cf43668d0e96717acc16afebc",
+      "source_url": "https://www.brvm.org/fr/jours-feries",
+      "status": "ok"
+    },
+    "XBSP": {
+      "bytes": 329105,
+      "fetched_at": "2026-11-29T06:21:48Z",
+      "max_age_days": 400,
+      "sha256": "3c580fb38bb01311d1ca4336a83d120760cdc8caf61b608a7251c95ce79bb31b",
+      "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+      "status": "ok"
+    },
     "XBUD": {
       "bytes": 152441,
       "fetched_at": "2026-10-03T22:26:37Z",
       "max_age_days": 400,
       "sha256": "da70f62ae88ae6f4c20187fa7e7ebe772eb6a8fbc46ff94b417452f7b017ab78",
       "source_url": "https://www.bse.hu/pfile/file?path=/site/Angol/Documents/Products_And_Services/trading-information/trading-holidays-2026",
+      "status": "ok"
+    },
+    "XBUE": {
+      "bytes": 245038,
+      "fetched_at": "2026-11-29T06:21:49Z",
+      "max_age_days": 400,
+      "sha256": "51a44da264c63d040ac528d9632fb6d3233da2d0e4fecaf6206c7bfd71d2e452",
+      "source_url": "https://www.byma.com.ar/mercado/calendario-bursatil",
+      "status": "ok"
+    },
+    "XCAY": {
+      "bytes": 18408,
+      "fetched_at": "2026-11-29T06:21:53Z",
+      "max_age_days": 400,
+      "sha256": "e7dbe4aed4b25439f6e76f2c93f361a096d0c81cf1ff01b3a282447c0f573944",
+      "source_url": "https://www.csx.ky/aboutus/holidays.asp",
+      "status": "ok"
+    },
+    "XCOL": {
+      "bytes": 252976,
+      "fetched_at": "2026-11-29T06:21:51Z",
+      "max_age_days": 120,
+      "sha256": "a5ac8155bfa65266e4392e6c0f0a718afe4788a57d1f316775c2f485bfca2f9e",
+      "source_url": "https://cdn.cse.lk/cmt/upload_report_file/QMEnyQ5BhnLphDgA_22Oct2025113922GMT_1761133162860.pdf",
+      "status": "ok"
+    },
+    "XCSE": {
+      "bytes": 190372,
+      "fetched_at": "2026-11-29T06:21:48Z",
+      "max_age_days": 400,
+      "sha256": "093732497139eab288cd07fb945ed900c41dd8b76b22ca6f6c3905bc105adf11",
+      "source_url": "https://www.nasdaq.com/european-market-activity/trading-hours",
       "status": "ok"
     },
     "XDFM": {
@@ -16,12 +96,204 @@
       "source_url": "https://assets.dfm.ae/docs/default-source/circulars/circular-12-2025-trading-and-settlementholidays-for-the-calendar-year-2026-for-securities-market-excluding-derivatives-contracts-english.pdf?sfvrsn=cffc8981_0",
       "status": "ok"
     },
+    "XDUB": {
+      "bytes": 560931,
+      "fetched_at": "2026-11-29T06:21:32Z",
+      "max_age_days": 400,
+      "sha256": "625a93d72f3d1eedd5d4a1204f526c7a71751373bb35462e6e6276e05be30131",
+      "source_url": "https://www.euronext.com/en/trading/trading-hours-holidays",
+      "status": "ok"
+    },
+    "XETR": {
+      "bytes": 130202,
+      "fetched_at": "2026-11-29T06:21:17Z",
+      "max_age_days": 400,
+      "sha256": "0589b50a5175e8329ea5515ead8be58adf0c0404b5a283f5e4428c739ce1456d",
+      "source_url": "https://www.cashmarket.deutsche-boerse.com/cash-en/trading/trading-calendar-and-trading-hours",
+      "status": "ok"
+    },
+    "XGSE": {
+      "bytes": 266925,
+      "fetched_at": "2026-11-29T06:21:52Z",
+      "max_age_days": 400,
+      "sha256": "4a38635e35f9e479764a028af580b30e0d0d9838758a8acc972b0f30b7784afe",
+      "source_url": "https://gse.com.gh/events/",
+      "status": "ok"
+    },
+    "XHEL": {
+      "bytes": 190372,
+      "fetched_at": "2026-11-29T06:21:46Z",
+      "max_age_days": 400,
+      "sha256": "ed771bf185a186fb52e75832a5b26e404ef4a80595f6426b76d452b513cd6bcf",
+      "source_url": "https://www.nasdaq.com/european-market-activity/trading-hours",
+      "status": "ok"
+    },
+    "XHKG": {
+      "bytes": 5674,
+      "fetched_at": "2026-11-29T06:21:18Z",
+      "max_age_days": 400,
+      "sha256": "b7b608bea647788ef05bd2843cdbeca718fb1a7742ec3ae0127d903dfcf5b403",
+      "source_url": "https://www.hkex.com.hk/-/media/HKEX-Market/Mutual-Market/Stock-Connect/Reference-Materials/Trading-Hour,-Trading-and-Settlement-Calendar/2026-Calendar_csv_e.csv",
+      "status": "ok"
+    },
+    "XICE": {
+      "bytes": 190372,
+      "fetched_at": "2026-11-29T06:21:48Z",
+      "max_age_days": 400,
+      "sha256": "eb84e5437da74140a649153fb7904d793a5d97ae628e99d99dd354b62699fb8c",
+      "source_url": "https://www.nasdaq.com/european-market-activity/trading-hours",
+      "status": "ok"
+    },
     "XIST": {
       "bytes": 162092,
       "fetched_at": "2026-10-01T19:00:26Z",
       "max_age_days": 400,
       "sha256": "3a1b39913abc188788da533c5e25000b6bb0a9f94057d21a61f068ef17efe85d",
       "source_url": "https://www.borsaistanbul.com/files/equity-market-2026-holiday-schedule.pdf",
+      "status": "ok"
+    },
+    "XLIS": {
+      "bytes": 560931,
+      "fetched_at": "2026-11-29T06:21:32Z",
+      "max_age_days": 400,
+      "sha256": "625a93d72f3d1eedd5d4a1204f526c7a71751373bb35462e6e6276e05be30131",
+      "source_url": "https://www.euronext.com/en/trading/trading-hours-holidays",
+      "status": "ok"
+    },
+    "XLIT": {
+      "bytes": 72238,
+      "fetched_at": "2026-11-29T06:21:48Z",
+      "max_age_days": 400,
+      "sha256": "0919dd2c9d9898e497fbe236e1a585b54f430d0c059f1d4c0340256232ccc10b",
+      "source_url": "https://nasdaqbaltic.com/statistics/en/calendar?holidays=1",
+      "status": "ok"
+    },
+    "XLON": {
+      "bytes": 22207,
+      "fetched_at": "2026-11-29T06:21:15Z",
+      "max_age_days": 400,
+      "sha256": "538b3482c28b85ecd2db606a0d5ae6ad17248900b6498700ce0a48d26a3ecde6",
+      "source_url": "https://www.gov.uk/bank-holidays.json",
+      "status": "ok"
+    },
+    "XLUX": {
+      "bytes": 441874,
+      "fetched_at": "2026-11-29T06:21:54Z",
+      "max_age_days": 400,
+      "sha256": "2ab925584540c2e83469aec04296bc665299c5514a7ed92d188d81b52627d504",
+      "source_url": "https://www.luxse.com/trading/opening-hours-and-closing-days",
+      "status": "ok"
+    },
+    "XMAD": {
+      "bytes": 189587,
+      "fetched_at": "2026-11-29T06:21:19Z",
+      "max_age_days": 400,
+      "sha256": "3184974fc6316ab63df06a7134b407319de8a8634b55ae286a5888592e953d50",
+      "source_url": "https://www.bolsasymercados.es/en/bme-exchange/trading/trading-calendar.html",
+      "status": "ok"
+    },
+    "XMAL": {
+      "bytes": 44301,
+      "fetched_at": "2026-11-29T06:21:54Z",
+      "max_age_days": 400,
+      "sha256": "48d90971a3097495ffc254ddcd16fe5f7c389bc26af36770d0b02ecbf36fcf85",
+      "source_url": "https://www.borzamalta.com.mt/trading",
+      "status": "ok"
+    },
+    "XMEX": {
+      "bytes": 60631,
+      "fetched_at": "2026-11-29T06:21:48Z",
+      "max_age_days": 400,
+      "sha256": "0633357d95c082f5089e7e4e6475eeec620ffd7a146e052b783cdc0be0dc2595",
+      "source_url": "https://www.bmv.com.mx/en/bmv-group/holiday-schedule",
+      "status": "ok"
+    },
+    "XNAS": {
+      "bytes": 76782,
+      "fetched_at": "2026-11-29T06:21:16Z",
+      "max_age_days": 400,
+      "sha256": "fa7e3572e304265a7ab43eeaea9779f24a6b761d598b559bbbc5e56477376cd4",
+      "source_url": "https://ir.theice.com/press/news-details/2025/NYSE-Group-Announces-2026-2027-and-2028-Holiday-and-Early-Closings-Calendar/default.aspx",
+      "status": "ok"
+    },
+    "XNSA": {
+      "bytes": 387722,
+      "fetched_at": "2026-11-29T06:21:53Z",
+      "max_age_days": 400,
+      "sha256": "1706b9d1119b7359259d2e6ae27ffa5dd6853e58c18843f740918780973ab189",
+      "source_url": "https://ngxgroup.com/exchange/trade/becoming-an-investor/trading-holidays/",
+      "status": "ok"
+    },
+    "XNYS": {
+      "bytes": 76782,
+      "fetched_at": "2026-11-29T06:21:16Z",
+      "max_age_days": 400,
+      "sha256": "fa7e3572e304265a7ab43eeaea9779f24a6b761d598b559bbbc5e56477376cd4",
+      "source_url": "https://ir.theice.com/press/news-details/2025/NYSE-Group-Announces-2026-2027-and-2028-Holiday-and-Early-Closings-Calendar/default.aspx",
+      "status": "ok"
+    },
+    "XOSL": {
+      "bytes": 560931,
+      "fetched_at": "2026-11-29T06:21:33Z",
+      "max_age_days": 400,
+      "sha256": "625a93d72f3d1eedd5d4a1204f526c7a71751373bb35462e6e6276e05be30131",
+      "source_url": "https://www.euronext.com/en/trading/trading-hours-holidays",
+      "status": "ok"
+    },
+    "XPAR": {
+      "bytes": 560931,
+      "fetched_at": "2026-11-29T06:21:17Z",
+      "max_age_days": 400,
+      "sha256": "625a93d72f3d1eedd5d4a1204f526c7a71751373bb35462e6e6276e05be30131",
+      "source_url": "https://www.euronext.com/en/trading/trading-hours-holidays",
+      "status": "ok"
+    },
+    "XPRA": {
+      "bytes": 39061,
+      "fetched_at": "2026-11-29T06:21:35Z",
+      "max_age_days": 400,
+      "sha256": "f4312d07ca947c2390f19cf82641cf58a7b88b8bc3c273026ad95b5b1bacece1",
+      "source_url": "https://www.pse.cz/en/trading/trading-information/trading-calendar",
+      "status": "ok"
+    },
+    "XRIS": {
+      "bytes": 72238,
+      "fetched_at": "2026-11-29T06:21:48Z",
+      "max_age_days": 400,
+      "sha256": "d6eee2d348f7fcd4b6d8a66a1cfbc89068db7e067aaf9eca022a3438c17f54b6",
+      "source_url": "https://nasdaqbaltic.com/statistics/en/calendar?holidays=1",
+      "status": "ok"
+    },
+    "XSHE": {
+      "bytes": 46983,
+      "fetched_at": "2026-11-29T06:21:21Z",
+      "max_age_days": 400,
+      "sha256": "48c57690e9f7226693f54659c841d1180b597557db117a1d29d7ab6fceee0a70",
+      "source_url": "https://www.szse.cn/English/services/trading/calendar/index.html",
+      "status": "ok"
+    },
+    "XSHG": {
+      "bytes": 73210,
+      "fetched_at": "2026-11-29T06:21:19Z",
+      "max_age_days": 400,
+      "sha256": "04d2fd1faf8cc722b647201cafd8b7e891343f04e8f67a0dcd7ed18db6fb7ada",
+      "source_url": "https://english.sse.com.cn/start/trading/schedule/",
+      "status": "ok"
+    },
+    "XSTC": {
+      "bytes": 258474,
+      "fetched_at": "2026-11-29T06:22:30Z",
+      "max_age_days": 400,
+      "sha256": "dac58c14186ab2c680115e5351d41216d39e12e73b116cbdecdd715eff5b19cc",
+      "source_url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2428610/20251209%20-%20HOSE%20-%20Notice%20of%20trading%20holiday%20schedule%20for%202026%20-%20PV.pdf",
+      "status": "ok"
+    },
+    "XSTO": {
+      "bytes": 190372,
+      "fetched_at": "2026-11-29T06:21:46Z",
+      "max_age_days": 400,
+      "sha256": "f291a21ca313a6dafe9bd04452a848ccdedcd99b7350b894d0909cdd52809c3e",
+      "source_url": "https://www.nasdaq.com/european-market-activity/trading-hours",
       "status": "ok"
     },
     "XSWX": {
@@ -32,12 +304,52 @@
       "source_url": "https://www.six-group.com/en/market-data/news-tools/trading-currency-holiday-calendar.html",
       "status": "ok"
     },
+    "XTAL": {
+      "bytes": 72238,
+      "fetched_at": "2026-11-29T06:21:47Z",
+      "max_age_days": 400,
+      "sha256": "a93487c906aac6dce16d51922cc2a27167b2eefb0a8176179e772e10a5a9742f",
+      "source_url": "https://nasdaqbaltic.com/statistics/en/calendar?holidays=1",
+      "status": "ok"
+    },
+    "XTKS": {
+      "bytes": 33290,
+      "fetched_at": "2026-11-29T06:21:17Z",
+      "max_age_days": 400,
+      "sha256": "320a558fa9aa34469e57ae419bd22f430d2560c73dd03d21d13589f4ecd56831",
+      "source_url": "https://www.jpx.co.jp/english/corporate/about-jpx/calendar/index.html",
+      "status": "ok"
+    },
+    "XTSE": {
+      "bytes": 65193,
+      "fetched_at": "2026-11-29T06:21:19Z",
+      "max_age_days": 400,
+      "sha256": "a5a7cf367156b07d876899aebaf0d75d7cee6103cdd32a3015075872c6b36e67",
+      "source_url": "https://www.tsx.com/en/trading/calendars-and-trading-hours/calendar",
+      "status": "ok"
+    },
+    "XWAR": {
+      "bytes": 85258,
+      "fetched_at": "2026-11-29T06:21:31Z",
+      "max_age_days": 400,
+      "sha256": "1f9682e2bfddf395d4339418a78383a6189aaa7361ef273f3bf857b5f5a1d383",
+      "source_url": "https://www.gpw.pl/session-details",
+      "status": "ok"
+    },
     "XWBO": {
       "bytes": 98460,
       "fetched_at": "2026-10-03T22:26:17Z",
       "max_age_days": 400,
       "sha256": "f5a8164932fcbfcae2e58947010bd92457e1c7753ca32877b943a6f077233901",
       "source_url": "https://www.wienerborse.at/uploads/u/cms/files/trading/stock-exchange-holidays-2026-en.pdf",
+      "status": "ok"
+    },
+    "XZAG": {
+      "bytes": 79393,
+      "fetched_at": "2026-11-29T06:21:55Z",
+      "max_age_days": 400,
+      "sha256": "071b93db2b8b14460713e339f98c12576e8818ea5593f6fa525729ec379d3faf",
+      "source_url": "https://zse.hr/en/trading-calendar-in-2026/3260",
       "status": "ok"
     }
   },
