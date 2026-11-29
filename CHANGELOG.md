@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Fixed
+
+- XMAD fetcher reads BME's calendar page after its 2027 rewording (4e2.1; live check run 46227206993, issue #26: "ParseError: No holidays found for XMAD"). The page now says "has set the trading calendar." with no year, and states each year in a "2026 Trading Calendar" / "2027 Trading Calendar" heading. A block's year comes from that heading or from the old "trading calendar for YYYY" sentence, in the visible text only; dates with no stated year raise ParseError instead of a guess. The hidden-element drop, the weekday guard and merge_holiday_rows are unchanged. New fixture `tests/fixtures/xmad_calendar_2026-11-29.html` (the maintainer's Firefox save, unchanged) gives the 12 rows of the maintainer's print; the 2026-11-22 fixture gives the same 7 rows as before.
+
 ## [2.42.0] - 2026-11-29
 
 ### Changed

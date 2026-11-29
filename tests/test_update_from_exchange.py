@@ -1799,6 +1799,15 @@ It has agreed to consider the following days as non-trading days for operational
 # saying "trading calendar for 2026", whose closures carry 2027 weekdays.
 # (4b3 built a fixture from a WebFetch paraphrase of this page; replaced.)
 BME_MADRID_REAL_HTML = (Path(__file__).resolve().parent / "fixtures" / "xmad_calendar_2026-11-22.html").read_text(encoding="utf-8")
+# 4e2.1: BME's page as saved by the maintainer in Firefox ("Web Page, HTML
+# only") on 2026-11-29, unchanged. Its sentence lost "for YYYY" ("has set the
+# trading calendar."); "2026 Trading Calendar" and "2027 Trading Calendar"
+# headings carry the years. The live check failed on this version of the
+# page with "ParseError: No holidays found for XMAD" (run 46227206993, #26).
+BME_MADRID_2026_11_29_HTML = (Path(__file__).resolve().parent / "fixtures" / "xmad_calendar_2026-11-29.html").read_text(encoding="utf-8")
+# The same markup with the dates' year headings unlabelled: no year stated.
+BME_MADRID_NO_YEAR_HTML = BME_MADRID_2026_11_29_HTML.replace(
+    ">2026 Trading Calendar<", ">Trading Calendar<").replace(">2027 Trading Calendar<", ">Trading Calendar<")
 # The same markup with the draft unhidden, as if BME published it unchanged.
 BME_MADRID_REAL_UNHIDDEN_HTML = BME_MADRID_REAL_HTML.replace(
     'id="container-a8cccbd951" class="cmp-container hidden ', 'id="container-a8cccbd951" class="cmp-container ')
@@ -2022,6 +2031,81 @@ class TestBMEMadridDuplicates:
                 assert ex.is_holiday(h.date), h.date
             else:
                 assert ex.is_early_close(h.date) and ex.early_close_time(h.date) == h.early_close_time, h.date
+
+
+class TestBMEMadridYearHeadings:
+    """XMAD: the live check failed on 2026-11-29 with 'ParseError: No holidays
+    found for XMAD' (run 46227206993, issue #26). BME had dropped "for YYYY"
+    from its sentence and put each year in a "YYYY Trading Calendar" heading
+    (4e2.1). The maintainer's print of the page (2026-11-29 21:05) lists the
+    rows asserted below."""
+
+    PRINTED_ROWS = [
+        ("2026-01-01", "closed", None), ("2026-04-03", "closed", None),
+        ("2026-04-06", "closed", None), ("2026-05-01", "closed", None),
+        ("2026-12-25", "closed", None),
+        ("2026-12-24", "early_close", "14:00"), ("2026-12-31", "early_close", "14:00"),
+        ("2027-01-01", "closed", None), ("2027-03-26", "closed", None),
+        ("2027-03-29", "closed", None),
+        ("2027-12-24", "early_close", "14:00"), ("2027-12-31", "early_close", "14:00")]
+
+    def test_the_page_states_years_only_in_headings(self):
+        from bs4 import BeautifulSoup
+        text = BeautifulSoup(BME_MADRID_2026_11_29_HTML, "html.parser").get_text("\n", strip=True)
+        assert "has set the trading calendar." in text
+        assert "trading calendar for 20" not in text
+        assert '<h3 class="cmp-title__text ">2026 Trading Calendar</h3>' in BME_MADRID_2026_11_29_HTML
+        assert '<h3 class="cmp-title__text ">2027 Trading Calendar</h3>' in BME_MADRID_2026_11_29_HTML
+
+    def test_new_page_gives_exactly_the_printed_rows(self):
+        rows = BMEMadridFetcher().parse_html(BME_MADRID_2026_11_29_HTML)
+        assert [(h.date, h.status, h.early_close_time) for h in rows] == self.PRINTED_ROWS
+
+    def test_old_page_rows_unchanged(self):
+        rows = BMEMadridFetcher().parse_html(BME_MADRID_REAL_HTML)
+        assert [(h.date, h.status, h.early_close_time) for h in rows] == self.PRINTED_ROWS[:7]
+
+    def test_dates_without_a_stated_year_raise(self):
+        assert ">2026 Trading Calendar<" not in BME_MADRID_NO_YEAR_HTML
+        with pytest.raises(ParseError, match="states no year"):
+            BMEMadridFetcher().parse_html(BME_MADRID_NO_YEAR_HTML)
+
+    def test_footnote_dates_are_not_rows(self):
+        # "January 6, May 6, June 25 and December 6" (Nasdaq Helsinki-referenced
+        # contracts) and "December 24 and 31" are prose, not the page's rows.
+        dates = {h.date for h in BMEMadridFetcher().parse_html(BME_MADRID_2026_11_29_HTML)}
+        assert not {"2027-01-06", "2027-05-06", "2027-06-25", "2027-12-06"} & dates
+
+    def test_weekday_guard_applies_to_heading_years(self):
+        html = BME_MADRID_2026_11_29_HTML.replace(">2027 Trading Calendar<", ">2028 Trading Calendar<")
+        with pytest.raises(ParseError, match="they fit 2027"):
+            BMEMadridFetcher().parse_html(html)
+
+    def test_a_hidden_heading_states_no_year(self):
+        # Hidden elements are dropped before the years are read.
+        html = BME_MADRID_NO_YEAR_HTML.replace(
+            "<body", '<body><div class="cmp-container hidden"><h3>2026 Trading Calendar</h3></div><span', 1)
+        with pytest.raises(ParseError, match="states no year"):
+            BMEMadridFetcher().parse_html(html)
+
+    @patch('time.sleep')
+    @patch('requests.get')
+    def test_fetch_passes_on_the_new_page(self, mock_get, _sleep):
+        mock_response = Mock()
+        mock_response.text = BME_MADRID_2026_11_29_HTML
+        mock_response.raise_for_status = Mock()
+        mock_get.return_value = mock_response
+        assert len(BMEMadridFetcher().fetch().holidays) == 12
+
+    @patch('time.sleep')
+    @patch('requests.get')
+    def test_fetch_raises_when_no_year_is_stated(self, mock_get, _sleep):
+        mock_response = Mock()
+        mock_response.text = BME_MADRID_NO_YEAR_HTML
+        mock_response.raise_for_status = Mock()
+        mock_get.return_value = mock_response
+        with pytest.raises(ParseError):
+            BMEMadridFetcher().fetch()
 
 
 class TestSaudiExchangeFetcher:

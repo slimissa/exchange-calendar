@@ -3371,14 +3371,14 @@ class BMEMadridFetcher(ExchangeFetcher):
        ("BME Non-Trading Day" / "BME Early Trading Close"), matching the
        precedent set by HKEXFetcher for its unnamed CSV source.
 
-    2. CURRENT YEAR ONLY. The page states "BME... has set the trading
-       calendar for 2026" and lists only that year -- no multi-year table
-       like NYSE, XETR, or the Saudi Exchange page. `fetch()` will only ever
-       return the current calendar year's dates; there is no forward
-       coverage. This fetcher is marked `current_year_only = True` as a
-       class attribute so callers/schedulers can treat it differently from
-       multi-year fetchers (e.g. re-run it more frequently, or don't expect
-       next year's data to appear until BME actually publishes it).
+    2. ONLY THE YEARS BME HAS SET. Until November 2026 the page said "BME...
+       has set the trading calendar for 2026" and listed that year only. On
+       2026-11-29 (4e2.1) it said "has set the trading calendar." with no
+       year, followed by "2026 Trading Calendar" and "2027 Trading Calendar"
+       headings. There is no multi-year table like NYSE, XETR, or the Saudi
+       Exchange page; next year's dates appear only once BME publishes them.
+       The class keeps `current_year_only = True` (no code reads it; the
+       docs in docs/FETCHERS.md describe it).
 
     Full closures and early closes are distinguished by page position: dates
     listed before the "will trade until 14:00" sentence are full closures;
@@ -3390,7 +3390,12 @@ class BMEMadridFetcher(ExchangeFetcher):
 
     current_year_only = True
 
-    YEAR_RE = re.compile(r'trading calendar for\s+(\d{4})')
+    # Where a block's year is stated on the page, in its visible text only:
+    # the pre-2026-11-29 sentence "has set the trading calendar for YYYY", or
+    # the section heading "YYYY Trading Calendar" (an <h3> on its own line
+    # since 2026-11-29, 4e2.1). Never the URL, the fetch date or arithmetic.
+    YEAR_RE = re.compile(r'trading calendar for\s+(\d{4})'
+                         r'|^(\d{4})\s+Trading Calendar$', re.MULTILINE)
     DATE_RE = re.compile(
         r'(\d{1,2})(?:st|nd|rd|th)\s+of\s+([A-Z][a-z]+)'
         r'(?:\s+(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b)?')
@@ -3460,12 +3465,15 @@ class BMEMadridFetcher(ExchangeFetcher):
         return rows
 
     def parse_html(self, html: str) -> List[HolidayEntry]:
-        """Each "has set the trading calendar for YYYY" sentence opens a block
-        parsed with its own year and its own early-close sentence (4b3: the
-        page carried two blocks, and dates from the second were read with the
-        first block's year and split at its marker, so 2026-01-01 appeared as
-        both a closure and an early close). Rows listed in more than one block
-        are merged by merge_holiday_rows (identical: one; differing: ParseError)."""
+        """Each statement of a year in the visible text (YEAR_RE: the sentence
+        "has set the trading calendar for YYYY" or a "YYYY Trading Calendar"
+        heading) opens a block parsed with that year and its own early-close
+        sentence (4b3: the page carried two blocks, and dates from the second
+        were read with the first block's year and split at its marker, so
+        2026-01-01 appeared as both a closure and an early close). Rows listed
+        in more than one block are merged by merge_holiday_rows (identical:
+        one; differing: ParseError). A page that lists dates but states no
+        year raises ParseError: the year is never guessed (4e2.1)."""
         if not html:
             return []
 
@@ -3482,11 +3490,18 @@ class BMEMadridFetcher(ExchangeFetcher):
 
         starts = list(self.YEAR_RE.finditer(page_text))
         if not starts:
+            # 4e2.1: BME dropped "for YYYY" from its sentence on 2026-11-29.
+            # Dates with no stated year are refused, not read with a guess.
+            if self.DATE_RE.search(page_text):
+                raise ParseError(
+                    "XMAD: the page lists dates but states no year (neither "
+                    "'trading calendar for YYYY' nor a 'YYYY Trading Calendar' "
+                    "heading in its visible text); no row is taken from it.")
             return []
         rows: List[HolidayEntry] = []
         for i, m in enumerate(starts):
             end = starts[i + 1].start() if i + 1 < len(starts) else len(page_text)
-            rows += self._parse_block(page_text[m.start():end], int(m.group(1)))
+            rows += self._parse_block(page_text[m.start():end], int(m.group(1) or m.group(2)))
         return merge_holiday_rows(rows, "XMAD")
 
     @retry(max_attempts=3, delay=2.0, backoff=2.0, exceptions=(FetchError,))

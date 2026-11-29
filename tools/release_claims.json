@@ -2032,5 +2032,10 @@
     {"file": "tools/check_recheck_dates.py", "contains": "WARN_DAYS = 14"},
     {"file": "requirements-dev.txt", "contains": "-r requirements.txt"},
     {"file": "tests/test_generate_checksums.py"}
+  ],
+  "2.42.1": [
+    {"file": "tests/fixtures/xmad_calendar_2026-11-29.html", "contains": "<h3 class=\"cmp-title__text \">2027 Trading Calendar</h3>"},
+    {"file": "tools/update_from_exchange.py", "contains": "r'|^(\\d{4})\\s+Trading Calendar$', re.MULTILINE)"},
+    {"file": "CHANGELOG.md", "contains": "XMAD fetcher reads BME's calendar page after its 2027 rewording"}
   ]
 }
