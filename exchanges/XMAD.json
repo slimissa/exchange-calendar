@@ -803,6 +803,12 @@
         "status": "closed"
       },
       {
+        "date": "2027-03-29",
+        "name": "Easter Monday",
+        "source_url": "https://www.bolsasymercados.es/en/bme-exchange/trading/trading-calendar.html",
+        "status": "closed"
+      },
+      {
         "date": "2027-12-24",
         "early_close_time": "14:00",
         "name": "Christmas Eve",
@@ -936,7 +942,7 @@
   },
   "mic": "XMAD",
   "name": "Bolsa de Madrid",
-  "note": "2010-2024 sourced from exchange_calendars only (backfill; not independently verified). 2025-2029: exchange_calendars + exchange_publications. Lead for 2027 (4b5, not data): BME's trading-calendar page (https://www.bolsasymercados.es/en/bme-exchange/trading/trading-calendar.html, saved 2026-11-22) holds a hidden block (class 'cmp-container hidden'), also headed 'has set the trading calendar for 2026', listing non-trading days '1st of January Friday', '26th of March Friday', '29th of March Monday' (weekdays of 2027) and the 14:00 early closes '24th of December Thursday', '31st of December Thursday' (weekdays of 2026: in 2027 both are Fridays). A draft that mixes years, not a publication; the fetcher skips hidden blocks. Its 2027 dates agree with the registry: 2027-01-01 and 2027-03-26 closed (explicit rows), 2027-03-29 closed by the Easter Monday recurrence rule (no explicit row), 24 and 31 December 2027 early close 14:00. 2027 rows change only when BME publishes its 2027 calendar. Regular hours (4b6): 09:00-17:35 from 2026-11-23, under ADR 0014 section 8 (BME Spanish Stock Exchange Hours and Circular 1/2026: open session 9:00-17:30, closing auction 17:30-17:35 with a random end of at most 30 seconds, trading at last 17:35-17:45). The 2010 entry (09:00-17:30) is kept and unconfirmed. Post-market (sessions and extended_hours) is now the trading-at-last phase, 17:35-17:45.",
+  "note": "2010-2024 sourced from exchange_calendars only (backfill; not independently verified). 2025-2029: exchange_calendars + exchange_publications. 2027 (4e2.1): BME's 'Stock Exchange Calendar' page (https://www.bolsasymercados.es/en/bme-exchange/trading/trading-calendar.html, saved and printed by the maintainer 2026-11-29) says 'BME ... has set the trading calendar.' and lists under '2027 Trading Calendar' the non-trading days '1st of January Friday', '26th of March Friday', '29th of March Monday', then 'On 24 and 31 December the BME markets will trade until 14:00 hrs CET.*' ('24th of December Friday', '31st of December Friday'). The registry agrees on every date; 2027-03-29 (Easter Monday) is now an explicit row citing the page (it was already closed by the Easter Monday rule). The asterisk's note suspends only contracts whose underlying's reference market is Xetra or Nasdaq Helsinki (all day on 24 and 31 December; also 6 January, 6 May, 25 June and 6 December for Nasdaq Helsinki): not a market closure, not recorded. The page's hidden draft block of 2026-11-22 (4b5) is superseded. Regular hours (4b6): 09:00-17:35 from 2026-11-23, under ADR 0014 section 8 (BME Spanish Stock Exchange Hours and Circular 1/2026: open session 9:00-17:30, closing auction 17:30-17:35 with a random end of at most 30 seconds, trading at last 17:35-17:45). The 2010 entry (09:00-17:30) is kept and unconfirmed. Post-market (sessions and extended_hours) is now the trading-at-last phase, 17:35-17:45.",
   "regular_hours": [
     {
       "close": "17:30",
@@ -992,6 +998,16 @@
         },
         {
           "from": "2025-01-01",
+          "source": "exchange_calendars + exchange_publications",
+          "to": "2026-12-31"
+        },
+        {
+          "from": "2027-01-01",
+          "source": "BME Exchange, 'Stock Exchange Calendar' page, section '2027 Trading Calendar' (https://www.bolsasymercados.es/en/bme-exchange/trading/trading-calendar.html; saved and printed by the maintainer 2026-11-29): non-trading days 1 January, 26 March and 29 March 2027; 'On 24 and 31 December the BME markets will trade until 14:00 hrs CET.'",
+          "to": "2027-12-31"
+        },
+        {
+          "from": "2028-01-01",
           "source": "exchange_calendars + exchange_publications",
           "to": "2029-12-31"
         }

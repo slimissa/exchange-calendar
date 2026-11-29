@@ -2097,6 +2097,20 @@ class TestBMEMadridYearHeadings:
         mock_get.return_value = mock_response
         assert len(BMEMadridFetcher().fetch().holidays) == 12
 
+    def test_new_page_rows_agree_with_the_registry(self):
+        # 4e2.1 data: every printed row is an explicit entry with the same status.
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "wrappers" / "python"))
+        from exchange_calendar import CalendarRegistry
+        ex = CalendarRegistry().get("XMAD")
+        explicit = {e["date"]: e for e in json.loads(
+            (Path(__file__).resolve().parent.parent / "exchanges" / "XMAD.json").read_text())["holidays"]["explicit"]}
+        for date, status, time in self.PRINTED_ROWS:
+            assert explicit[date]["status"] == status, date
+            if status == "closed":
+                assert ex.is_holiday(date), date
+            else:
+                assert ex.is_early_close(date) and ex.early_close_time(date) == time, date
+
     @patch('time.sleep')
     @patch('requests.get')
     def test_fetch_raises_when_no_year_is_stated(self, mock_get, _sleep):

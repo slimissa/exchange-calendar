@@ -102,10 +102,15 @@ class TestXMADOpenOnSpanishHolidays:
     def test_easter_monday_is_a_closure(self, explicit_dates):
         """Easter Monday — BME CLOSED (Instrucciones Operativas 52/2024 and
         65/2025: Monday 2025-04-21 and Monday 2026-04-06 are non-business days).
-        2026 is an explicit entry citing the instruction; 2025 and later years
-        come from the easter_offset rule."""
+        2026 is an explicit entry citing the instruction, 2027 one citing BME's
+        trading-calendar page (4e2.1: '29th of March Monday' under '2027 Trading
+        Calendar'); 2025 and 2028 onward come from the easter_offset rule."""
         assert explicit_dates["2026-04-06"]["name"] == "Easter Monday"
         assert "bolsasymercados.es" in explicit_dates["2026-04-06"]["source_url"]
+        assert explicit_dates["2027-03-29"]["name"] == "Easter Monday"
+        assert explicit_dates["2027-03-29"]["status"] == "closed"
+        assert explicit_dates["2027-03-29"]["source_url"] == (
+            "https://www.bolsasymercados.es/en/bme-exchange/trading/trading-calendar.html")
 
     def test_easter_monday_in_built_calendar(self):
         root = Path(__file__).resolve().parent.parent
@@ -180,6 +185,34 @@ class TestXMADClosed2026:
 
     def test_christmas_day(self, explicit_dates):
         assert "2026-12-25" in explicit_dates
+
+
+class TestXMADClosed2027:
+    """BME's trading-calendar page, '2027 Trading Calendar' (maintainer's save
+    and print of 2026-11-29, 4e2.1): '1st of January Friday', '26th of March
+    Friday', '29th of March Monday'; 24 and 31 December until 14:00."""
+
+    def test_printed_closures_are_explicit(self, explicit_dates):
+        for d in ("2027-01-01", "2027-03-26", "2027-03-29"):
+            assert explicit_dates[d]["status"] == "closed", d
+
+    def test_printed_early_closes(self, explicit_dates):
+        for d in ("2027-12-24", "2027-12-31"):
+            assert explicit_dates[d]["status"] == "early_close", d
+            assert explicit_dates[d]["early_close_time"] == "14:00", d
+
+    def test_no_other_2027_explicit_row(self, explicit_dates):
+        assert sorted(d for d in explicit_dates if d.startswith("2027")) == [
+            "2027-01-01", "2027-03-26", "2027-03-29", "2027-12-24", "2027-12-31"]
+
+    def test_2027_coverage_span_cites_the_page(self, xmad):
+        spans = xmad["verification"]["coverage"]["sources"]
+        span = next(s for s in spans if s["from"] == "2027-01-01")
+        assert span["to"] == "2027-12-31"
+        assert "trading-calendar.html" in span["source"] and "2026-11-29" in span["source"]
+        assert not span.get("unconfirmed")
+        # verification.last_checked is one date for all 74 files
+        # (check_verification); the page's print date lives in the label.
 
 
 # ──────────────────────────────────────────────────────────────
