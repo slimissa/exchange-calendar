@@ -1,128 +1,24 @@
 {
-  "ad_hoc_closures": [],
   "code": "XIST",
-  "confidence": {
-    "2010": {
-      "last_verified": null,
-      "level": "low",
-      "note": "backfilled from exchange_calendars; not independently verified",
-      "source": "manual"
+  "name": "Borsa Istanbul",
+  "mic": "XIST",
+  "timezone": "Europe/Istanbul",
+  "weekend_days": [
+    5,
+    6
+  ],
+  "regular_hours": [
+    {
+      "close": "18:00",
+      "effective_from": "2010-01-01",
+      "open": "10:00"
     },
-    "2011": {
-      "last_verified": null,
-      "level": "low",
-      "note": "backfilled from exchange_calendars; not independently verified",
-      "source": "manual"
-    },
-    "2012": {
-      "last_verified": null,
-      "level": "low",
-      "note": "backfilled from exchange_calendars; not independently verified",
-      "source": "manual"
-    },
-    "2013": {
-      "last_verified": null,
-      "level": "low",
-      "note": "backfilled from exchange_calendars; not independently verified",
-      "source": "manual"
-    },
-    "2014": {
-      "last_verified": null,
-      "level": "low",
-      "note": "backfilled from exchange_calendars; not independently verified",
-      "source": "manual"
-    },
-    "2015": {
-      "last_verified": null,
-      "level": "low",
-      "note": "backfilled from exchange_calendars; not independently verified",
-      "source": "manual"
-    },
-    "2016": {
-      "last_verified": null,
-      "level": "low",
-      "note": "backfilled from exchange_calendars; not independently verified",
-      "source": "manual"
-    },
-    "2017": {
-      "last_verified": null,
-      "level": "low",
-      "note": "backfilled from exchange_calendars; not independently verified",
-      "source": "manual"
-    },
-    "2018": {
-      "last_verified": null,
-      "level": "low",
-      "note": "backfilled from exchange_calendars; not independently verified",
-      "source": "manual"
-    },
-    "2019": {
-      "last_verified": null,
-      "level": "low",
-      "note": "backfilled from exchange_calendars; not independently verified",
-      "source": "manual"
-    },
-    "2020": {
-      "last_verified": null,
-      "level": "low",
-      "note": "backfilled from exchange_calendars; not independently verified",
-      "source": "manual"
-    },
-    "2021": {
-      "last_verified": null,
-      "level": "low",
-      "note": "backfilled from exchange_calendars; not independently verified",
-      "source": "manual"
-    },
-    "2022": {
-      "last_verified": null,
-      "level": "low",
-      "note": "backfilled from exchange_calendars; not independently verified",
-      "source": "manual"
-    },
-    "2023": {
-      "last_verified": null,
-      "level": "low",
-      "note": "backfilled from exchange_calendars; not independently verified",
-      "source": "manual"
-    },
-    "2024": {
-      "last_verified": null,
-      "level": "low",
-      "note": "backfilled from exchange_calendars; not independently verified",
-      "source": "manual"
-    },
-    "2025": {
-      "last_verified": null,
-      "level": "medium",
-      "source": "manual"
-    },
-    "2026": {
-      "last_verified": "2026-10-01",
-      "level": "high",
-      "source": "fetcher"
-    },
-    "2027": {
-      "last_verified": null,
-      "level": "medium",
-      "note": "predicted",
-      "source": "manual"
-    },
-    "2028": {
-      "last_verified": null,
-      "level": "medium",
-      "note": "predicted",
-      "source": "manual"
-    },
-    "2029": {
-      "last_verified": null,
-      "level": "medium",
-      "note": "predicted",
-      "source": "manual"
+    {
+      "close": "18:07",
+      "effective_from": "2026-11-22",
+      "open": "10:00"
     }
-  },
-  "country": "Türkiye",
-  "country_code": "TR",
+  ],
   "extended_hours": {
     "after_hours": {
       "close": "18:10",
@@ -133,10 +29,22 @@
       "open": "09:40"
     }
   },
-  "fetcher_status": "implemented",
-  "generation_range": [
-    "2010-01-01",
-    "2029-12-31"
+  "sessions": [
+    {
+      "close": "10:00",
+      "open": "09:40",
+      "type": "pre_market"
+    },
+    {
+      "close": "18:07",
+      "open": "10:00",
+      "type": "regular"
+    },
+    {
+      "close": "18:10",
+      "open": "18:07",
+      "type": "post_market"
+    }
   ],
   "holidays": {
     "explicit": [
@@ -1260,13 +1168,13 @@
       },
       {
         "date": "2025-03-31",
-        "name": "Ramazan Bayramı (Eid al-Fitr) - Day 2",
+        "name": "Ramazan Bayram\u0131 (Eid al-Fitr) - Day 2",
         "source_url": "https://borsaistanbul.com/files/Duyuru-31449.pdf",
         "status": "closed"
       },
       {
         "date": "2025-04-01",
-        "name": "Ramazan Bayramı (Eid al-Fitr) - Day 3",
+        "name": "Ramazan Bayram\u0131 (Eid al-Fitr) - Day 3",
         "source_url": "https://borsaistanbul.com/files/Duyuru-31449.pdf",
         "status": "closed"
       },
@@ -1284,26 +1192,26 @@
       },
       {
         "date": "2025-05-19",
-        "name": "Commemoration of Atatürk, Youth and Sports Day",
+        "name": "Commemoration of Atat\u00fcrk, Youth and Sports Day",
         "source_url": "https://www.borsaistanbul.com/en/sayfa/2501/trading-hours-and-calendar",
         "status": "closed"
       },
       {
         "date": "2025-06-05",
         "early_close_time": "13:00",
-        "name": "Kurban Bayramı Eve (Arefe)",
+        "name": "Kurban Bayram\u0131 Eve (Arefe)",
         "source_url": "https://borsaistanbul.com/files/Duyuru-31449.pdf",
         "status": "early_close"
       },
       {
         "date": "2025-06-06",
-        "name": "Kurban Bayramı (Eid al-Adha) - Day 1",
+        "name": "Kurban Bayram\u0131 (Eid al-Adha) - Day 1",
         "source_url": "https://borsaistanbul.com/files/Duyuru-31449.pdf",
         "status": "closed"
       },
       {
         "date": "2025-06-09",
-        "name": "Kurban Bayramı (Eid al-Adha) - Day 4",
+        "name": "Kurban Bayram\u0131 (Eid al-Adha) - Day 4",
         "source_url": "https://borsaistanbul.com/files/Duyuru-31449.pdf",
         "status": "closed"
       },
@@ -1328,84 +1236,243 @@
       },
       {
         "date": "2026-01-01",
-        "name": "New Year's Day",
-        "source_url": "https://www.borsaistanbul.com/en/sayfa/2501/trading-hours-and-calendar",
-        "status": "closed"
+        "name": "New Year\u2019s Day , Thursday",
+        "status": "closed",
+        "source_url": "https://www.borsaistanbul.com/files/equity-market-2026-holiday-schedule.pdf"
+      },
+      {
+        "date": "2026-01-02",
+        "name": "will take place on Friday",
+        "status": "closed",
+        "source_url": "https://www.borsaistanbul.com/files/equity-market-2026-holiday-schedule.pdf"
+      },
+      {
+        "date": "2026-01-05",
+        "name": "202 will take place on Monday, 5",
+        "status": "closed",
+        "source_url": "https://www.borsaistanbul.com/files/equity-market-2026-holiday-schedule.pdf"
       },
       {
         "date": "2026-03-19",
-        "early_close_time": "13:00",
-        "name": "Ramazan Bayramı Eve (Arefe)",
-        "source_url": "https://borsaistanbul.com/files/41625-sayili-duyurumuz-hk.-turkce-04122025.pdf",
-        "status": "early_close"
+        "name": "On , Thursday There will be no settlement of trades on Thursday, March 19, 2026",
+        "status": "closed",
+        "source_url": "https://www.borsaistanbul.com/files/equity-market-2026-holiday-schedule.pdf"
       },
       {
         "date": "2026-03-20",
-        "name": "Ramazan Bayramı (Eid al-Fitr) - Day 1",
-        "source_url": "https://borsaistanbul.com/files/41625-sayili-duyurumuz-hk.-turkce-04122025.pdf",
-        "status": "closed"
+        "name": "Ramadan Feast , Friday Markets will be closed on",
+        "status": "closed",
+        "source_url": "https://www.borsaistanbul.com/files/equity-market-2026-holiday-schedule.pdf"
+      },
+      {
+        "date": "2026-03-21",
+        "name": "Saturday March 20, 2026 Friday Settlement of trades to be executed on Wednesday, March 18, 2026",
+        "status": "closed",
+        "source_url": "https://www.borsaistanbul.com/files/equity-market-2026-holiday-schedule.pdf"
+      },
+      {
+        "date": "2026-03-22",
+        "name": "Sunday March 21, 2026 Saturday and and Thursday, March 19, 2026 will take place on Tuesday, March 24",
+        "status": "closed",
+        "source_url": "https://www.borsaistanbul.com/files/equity-market-2026-holiday-schedule.pdf"
+      },
+      {
+        "date": "2026-03-23",
+        "name": "of Ramadan Feast-Half day) take place on Monday",
+        "status": "closed",
+        "source_url": "https://www.borsaistanbul.com/files/equity-market-2026-holiday-schedule.pdf"
+      },
+      {
+        "date": "2026-04-21",
+        "name": "Settlement of trades to be executed on Tuesday, , will",
+        "status": "closed",
+        "source_url": "https://www.borsaistanbul.com/files/equity-market-2026-holiday-schedule.pdf"
+      },
+      {
+        "date": "2026-04-22",
+        "name": "23, Thursday. Settlement of trades to be executed on Wednesday, , 2026",
+        "status": "closed",
+        "source_url": "https://www.borsaistanbul.com/files/equity-market-2026-holiday-schedule.pdf"
       },
       {
         "date": "2026-04-23",
-        "name": "National Sovereignty and Children's Day",
-        "source_url": "https://www.borsaistanbul.com/en/sayfa/2501/trading-hours-and-calendar",
-        "status": "closed"
+        "name": "Thursday",
+        "status": "closed",
+        "source_url": "https://www.borsaistanbul.com/files/equity-market-2026-holiday-schedule.pdf"
+      },
+      {
+        "date": "2026-04-24",
+        "name": "take place on Friday",
+        "status": "closed",
+        "source_url": "https://www.borsaistanbul.com/files/equity-market-2026-holiday-schedule.pdf"
+      },
+      {
+        "date": "2026-04-27",
+        "name": "will take place on Monday",
+        "status": "closed",
+        "source_url": "https://www.borsaistanbul.com/files/equity-market-2026-holiday-schedule.pdf"
+      },
+      {
+        "date": "2026-04-29",
+        "name": "Settlement of trades to be executed on Wednesday",
+        "status": "closed",
+        "source_url": "https://www.borsaistanbul.com/files/equity-market-2026-holiday-schedule.pdf"
+      },
+      {
+        "date": "2026-04-30",
+        "name": "1, Friday. Settlement of trades to be executed on Thursday, , 2026 will",
+        "status": "closed",
+        "source_url": "https://www.borsaistanbul.com/files/equity-market-2026-holiday-schedule.pdf"
       },
       {
         "date": "2026-05-01",
-        "name": "Labour Day",
-        "source_url": "https://www.borsaistanbul.com/en/sayfa/2501/trading-hours-and-calendar",
-        "status": "closed"
+        "name": "Labor and Solidarity Day , Friday",
+        "status": "closed",
+        "source_url": "https://www.borsaistanbul.com/files/equity-market-2026-holiday-schedule.pdf"
+      },
+      {
+        "date": "2026-05-04",
+        "name": "will take place on Monday",
+        "status": "closed",
+        "source_url": "https://www.borsaistanbul.com/files/equity-market-2026-holiday-schedule.pdf"
+      },
+      {
+        "date": "2026-05-05",
+        "name": "take place on Tuesday",
+        "status": "closed",
+        "source_url": "https://www.borsaistanbul.com/files/equity-market-2026-holiday-schedule.pdf"
+      },
+      {
+        "date": "2026-05-15",
+        "name": "Settlement of trades to be executed on Friday, , will take",
+        "status": "closed",
+        "source_url": "https://www.borsaistanbul.com/files/equity-market-2026-holiday-schedule.pdf"
+      },
+      {
+        "date": "2026-05-18",
+        "name": "Settlement of trades to be executed on Monday, , will",
+        "status": "closed",
+        "source_url": "https://www.borsaistanbul.com/files/equity-market-2026-holiday-schedule.pdf"
       },
       {
         "date": "2026-05-19",
-        "name": "Commemoration of Atatürk, Youth and Sports Day",
-        "source_url": "https://www.borsaistanbul.com/en/sayfa/2501/trading-hours-and-calendar",
-        "status": "closed"
+        "name": "Tuesday",
+        "status": "closed",
+        "source_url": "https://www.borsaistanbul.com/files/equity-market-2026-holiday-schedule.pdf"
+      },
+      {
+        "date": "2026-05-20",
+        "name": "place on Wednesday",
+        "status": "closed",
+        "source_url": "https://www.borsaistanbul.com/files/equity-market-2026-holiday-schedule.pdf"
+      },
+      {
+        "date": "2026-05-21",
+        "name": "take place on Thursday",
+        "status": "closed",
+        "source_url": "https://www.borsaistanbul.com/files/equity-market-2026-holiday-schedule.pdf"
+      },
+      {
+        "date": "2026-05-22",
+        "name": "Settlement of trades to be executed on Friday, , will take",
+        "status": "closed",
+        "source_url": "https://www.borsaistanbul.com/files/equity-market-2026-holiday-schedule.pdf"
       },
       {
         "date": "2026-05-26",
-        "early_close_time": "13:00",
-        "name": "Kurban Bayramı Eve (Arefe)",
-        "source_url": "https://borsaistanbul.com/files/41625-sayili-duyurumuz-hk.-turkce-04122025.pdf",
-        "status": "early_close"
+        "name": "On , Tuesday",
+        "status": "closed",
+        "source_url": "https://www.borsaistanbul.com/files/equity-market-2026-holiday-schedule.pdf"
       },
       {
         "date": "2026-05-27",
-        "name": "Kurban Bayramı (Eid al-Adha) - Day 1",
-        "source_url": "https://borsaistanbul.com/files/41625-sayili-duyurumuz-hk.-turkce-04122025.pdf",
-        "status": "closed"
+        "name": "Wednesday place on Monday, June 1, 2026",
+        "status": "closed",
+        "source_url": "https://www.borsaistanbul.com/files/equity-market-2026-holiday-schedule.pdf"
       },
       {
         "date": "2026-05-28",
-        "name": "Kurban Bayramı (Eid al-Adha) - Day 2",
-        "source_url": "https://borsaistanbul.com/files/41625-sayili-duyurumuz-hk.-turkce-04122025.pdf",
-        "status": "closed"
+        "name": "Thursday",
+        "status": "closed",
+        "source_url": "https://www.borsaistanbul.com/files/equity-market-2026-holiday-schedule.pdf"
       },
       {
         "date": "2026-05-29",
-        "name": "Kurban Bayramı (Eid al-Adha) - Day 3",
-        "source_url": "https://borsaistanbul.com/files/41625-sayili-duyurumuz-hk.-turkce-04122025.pdf",
-        "status": "closed"
+        "name": "Friday Settlement of trades to be executed on Monday, May 25, 2026 and",
+        "status": "closed",
+        "source_url": "https://www.borsaistanbul.com/files/equity-market-2026-holiday-schedule.pdf"
+      },
+      {
+        "date": "2026-05-30",
+        "name": "Saturday Tuesday, May 26, 2026 will take place on Tuesday, June 2, 2026",
+        "status": "closed",
+        "source_url": "https://www.borsaistanbul.com/files/equity-market-2026-holiday-schedule.pdf"
+      },
+      {
+        "date": "2026-07-13",
+        "name": "Settlement of trades to be executed on Monday, , will",
+        "status": "closed",
+        "source_url": "https://www.borsaistanbul.com/files/equity-market-2026-holiday-schedule.pdf"
+      },
+      {
+        "date": "2026-07-14",
+        "name": "Settlement of trades to be executed on Tuesday, , will",
+        "status": "closed",
+        "source_url": "https://www.borsaistanbul.com/files/equity-market-2026-holiday-schedule.pdf"
       },
       {
         "date": "2026-07-15",
-        "name": "Democracy and National Unity Day",
-        "source_url": "https://www.borsaistanbul.com/en/sayfa/2501/trading-hours-and-calendar",
-        "status": "closed"
+        "name": "Wednesday",
+        "status": "closed",
+        "source_url": "https://www.borsaistanbul.com/files/equity-market-2026-holiday-schedule.pdf"
+      },
+      {
+        "date": "2026-07-16",
+        "name": "take place on Thursday",
+        "status": "closed",
+        "source_url": "https://www.borsaistanbul.com/files/equity-market-2026-holiday-schedule.pdf"
+      },
+      {
+        "date": "2026-07-17",
+        "name": "take place on Friday",
+        "status": "closed",
+        "source_url": "https://www.borsaistanbul.com/files/equity-market-2026-holiday-schedule.pdf"
+      },
+      {
+        "date": "2026-08-30",
+        "name": "Victory Day , Sunday",
+        "status": "closed",
+        "source_url": "https://www.borsaistanbul.com/files/equity-market-2026-holiday-schedule.pdf"
+      },
+      {
+        "date": "2026-10-26",
+        "name": "Settlement of trades to be executed on Monday",
+        "status": "closed",
+        "source_url": "https://www.borsaistanbul.com/files/equity-market-2026-holiday-schedule.pdf"
       },
       {
         "date": "2026-10-28",
-        "early_close_time": "13:00",
-        "name": "Republic Day Eve",
-        "source_url": "https://www.borsaistanbul.com/en/sayfa/2501/trading-hours-and-calendar",
-        "status": "early_close"
+        "name": "On , There will be no settlement of trades on Wednesday, October 28",
+        "status": "closed",
+        "source_url": "https://www.borsaistanbul.com/files/equity-market-2026-holiday-schedule.pdf"
       },
       {
         "date": "2026-10-29",
-        "name": "Republic Day",
-        "source_url": "https://www.borsaistanbul.com/en/sayfa/2501/trading-hours-and-calendar",
-        "status": "closed"
+        "name": "Thursday",
+        "status": "closed",
+        "source_url": "https://www.borsaistanbul.com/files/equity-market-2026-holiday-schedule.pdf"
+      },
+      {
+        "date": "2026-10-30",
+        "name": "Republic Day will take place on Friday",
+        "status": "closed",
+        "source_url": "https://www.borsaistanbul.com/files/equity-market-2026-holiday-schedule.pdf"
+      },
+      {
+        "date": "2026-11-02",
+        "name": "BIST Holiday",
+        "status": "closed",
+        "source_url": "https://www.borsaistanbul.com/files/equity-market-2026-holiday-schedule.pdf"
       },
       {
         "date": "2027-01-01",
@@ -1416,25 +1483,25 @@
       {
         "date": "2027-03-08",
         "early_close_time": "13:00",
-        "name": "Ramazan Bayramı Eve (Arefe)",
+        "name": "Ramazan Bayram\u0131 Eve (Arefe)",
         "source_url": "https://www.cnnturk.com/turkiye/2027-resmi-tatiller-takvimi-dini-bayramlar-resmi-tatil-gunler-ne-zaman-2027-ramazan-ve-kurban-bayrami-tarihleri-3447415",
         "status": "early_close"
       },
       {
         "date": "2027-03-09",
-        "name": "Ramazan Bayramı (Eid al-Fitr) - Day 1",
+        "name": "Ramazan Bayram\u0131 (Eid al-Fitr) - Day 1",
         "source_url": "https://www.cnnturk.com/turkiye/2027-resmi-tatiller-takvimi-dini-bayramlar-resmi-tatil-gunler-ne-zaman-2027-ramazan-ve-kurban-bayrami-tarihleri-3447415",
         "status": "closed"
       },
       {
         "date": "2027-03-10",
-        "name": "Ramazan Bayramı (Eid al-Fitr) - Day 2",
+        "name": "Ramazan Bayram\u0131 (Eid al-Fitr) - Day 2",
         "source_url": "https://www.cnnturk.com/turkiye/2027-resmi-tatiller-takvimi-dini-bayramlar-resmi-tatil-gunler-ne-zaman-2027-ramazan-ve-kurban-bayrami-tarihleri-3447415",
         "status": "closed"
       },
       {
         "date": "2027-03-11",
-        "name": "Ramazan Bayramı (Eid al-Fitr) - Day 3",
+        "name": "Ramazan Bayram\u0131 (Eid al-Fitr) - Day 3",
         "source_url": "https://www.cnnturk.com/turkiye/2027-resmi-tatiller-takvimi-dini-bayramlar-resmi-tatil-gunler-ne-zaman-2027-ramazan-ve-kurban-bayrami-tarihleri-3447415",
         "status": "closed"
       },
@@ -1446,19 +1513,19 @@
       },
       {
         "date": "2027-05-17",
-        "name": "Kurban Bayramı (Eid al-Adha) - Day 2",
+        "name": "Kurban Bayram\u0131 (Eid al-Adha) - Day 2",
         "source_url": "https://www.cnnturk.com/turkiye/2027-resmi-tatiller-takvimi-dini-bayramlar-resmi-tatil-gunler-ne-zaman-2027-ramazan-ve-kurban-bayrami-tarihleri-3447415",
         "status": "closed"
       },
       {
         "date": "2027-05-18",
-        "name": "Kurban Bayramı (Eid al-Adha) - Day 3",
+        "name": "Kurban Bayram\u0131 (Eid al-Adha) - Day 3",
         "source_url": "https://www.cnnturk.com/turkiye/2027-resmi-tatiller-takvimi-dini-bayramlar-resmi-tatil-gunler-ne-zaman-2027-ramazan-ve-kurban-bayrami-tarihleri-3447415",
         "status": "closed"
       },
       {
         "date": "2027-05-19",
-        "name": "Commemoration of Atatürk, Youth and Sports Day",
+        "name": "Commemoration of Atat\u00fcrk, Youth and Sports Day",
         "source_url": "https://www.borsaistanbul.com/en/sayfa/2501/trading-hours-and-calendar",
         "status": "closed"
       },
@@ -1484,13 +1551,13 @@
       {
         "date": "2028-02-25",
         "early_close_time": "13:00",
-        "name": "Ramazan Bayramı Eve (Arefe)",
+        "name": "Ramazan Bayram\u0131 Eve (Arefe)",
         "source_url": "https://www.borsaistanbul.com/en/sayfa/2501/trading-hours-and-calendar",
         "status": "early_close"
       },
       {
         "date": "2028-02-28",
-        "name": "Ramazan Bayramı (Eid al-Fitr) - Day 3",
+        "name": "Ramazan Bayram\u0131 (Eid al-Fitr) - Day 3",
         "source_url": "https://www.borsaistanbul.com/en/sayfa/2501/trading-hours-and-calendar",
         "status": "closed"
       },
@@ -1503,25 +1570,25 @@
       {
         "date": "2028-05-04",
         "early_close_time": "13:00",
-        "name": "Kurban Bayramı Eve (Arefe)",
+        "name": "Kurban Bayram\u0131 Eve (Arefe)",
         "source_url": "https://www.borsaistanbul.com/en/sayfa/2501/trading-hours-and-calendar",
         "status": "early_close"
       },
       {
         "date": "2028-05-05",
-        "name": "Kurban Bayramı (Eid al-Adha) - Day 2",
+        "name": "Kurban Bayram\u0131 (Eid al-Adha) - Day 2",
         "source_url": "https://www.borsaistanbul.com/en/sayfa/2501/trading-hours-and-calendar",
         "status": "closed"
       },
       {
         "date": "2028-05-08",
-        "name": "Kurban Bayramı (Eid al-Adha) - Day 5",
+        "name": "Kurban Bayram\u0131 (Eid al-Adha) - Day 5",
         "source_url": "https://www.borsaistanbul.com/en/sayfa/2501/trading-hours-and-calendar",
         "status": "closed"
       },
       {
         "date": "2028-05-19",
-        "name": "Commemoration of Atatürk, Youth and Sports Day",
+        "name": "Commemoration of Atat\u00fcrk, Youth and Sports Day",
         "source_url": "https://www.borsaistanbul.com/en/sayfa/2501/trading-hours-and-calendar",
         "status": "closed"
       },
@@ -1547,25 +1614,25 @@
       {
         "date": "2029-02-13",
         "early_close_time": "13:00",
-        "name": "Ramazan Bayramı Eve (Arefe)",
+        "name": "Ramazan Bayram\u0131 Eve (Arefe)",
         "source_url": "https://www.borsaistanbul.com/en/sayfa/2501/trading-hours-and-calendar",
         "status": "early_close"
       },
       {
         "date": "2029-02-14",
-        "name": "Ramazan Bayramı (Eid al-Fitr) - Day 1",
+        "name": "Ramazan Bayram\u0131 (Eid al-Fitr) - Day 1",
         "source_url": "https://www.borsaistanbul.com/en/sayfa/2501/trading-hours-and-calendar",
         "status": "closed"
       },
       {
         "date": "2029-02-15",
-        "name": "Ramazan Bayramı (Eid al-Fitr) - Day 2",
+        "name": "Ramazan Bayram\u0131 (Eid al-Fitr) - Day 2",
         "source_url": "https://www.borsaistanbul.com/en/sayfa/2501/trading-hours-and-calendar",
         "status": "closed"
       },
       {
         "date": "2029-02-16",
-        "name": "Ramazan Bayramı (Eid al-Fitr) - Day 3",
+        "name": "Ramazan Bayram\u0131 (Eid al-Fitr) - Day 3",
         "source_url": "https://www.borsaistanbul.com/en/sayfa/2501/trading-hours-and-calendar",
         "status": "closed"
       },
@@ -1577,25 +1644,25 @@
       },
       {
         "date": "2029-04-24",
-        "name": "Kurban Bayramı (Eid al-Adha) - Day 1",
+        "name": "Kurban Bayram\u0131 (Eid al-Adha) - Day 1",
         "source_url": "https://www.borsaistanbul.com/en/sayfa/2501/trading-hours-and-calendar",
         "status": "closed"
       },
       {
         "date": "2029-04-25",
-        "name": "Kurban Bayramı (Eid al-Adha) - Day 2",
+        "name": "Kurban Bayram\u0131 (Eid al-Adha) - Day 2",
         "source_url": "https://www.borsaistanbul.com/en/sayfa/2501/trading-hours-and-calendar",
         "status": "closed"
       },
       {
         "date": "2029-04-26",
-        "name": "Kurban Bayramı (Eid al-Adha) - Day 3",
+        "name": "Kurban Bayram\u0131 (Eid al-Adha) - Day 3",
         "source_url": "https://www.borsaistanbul.com/en/sayfa/2501/trading-hours-and-calendar",
         "status": "closed"
       },
       {
         "date": "2029-04-27",
-        "name": "Kurban Bayramı (Eid al-Adha) - Day 4",
+        "name": "Kurban Bayram\u0131 (Eid al-Adha) - Day 4",
         "source_url": "https://www.borsaistanbul.com/en/sayfa/2501/trading-hours-and-calendar",
         "status": "closed"
       },
@@ -1654,7 +1721,7 @@
         "day": 19,
         "effective_from": "2025-01-01",
         "month": 5,
-        "name": "Commemoration of Atatürk, Youth and Sports Day",
+        "name": "Commemoration of Atat\u00fcrk, Youth and Sports Day",
         "rule": "fixed_date",
         "status": "closed"
       },
@@ -1684,95 +1751,9 @@
       }
     ]
   },
-  "mic": "XIST",
-  "name": "Borsa Istanbul",
-  "note": "2010-2024 sourced from exchange_calendars only (backfill; not independently verified). 2025-2029: exchange_calendars + exchange_publications. Half-day closes in 2010-2024 are exchange_calendars' 12:30; the 2025-2029 half days carry 13:00, which this backfill does not change. Regular hours (4b5): 10:00-18:07 from 2026-11-22, under ADR 0014 section 8 (Borsa Istanbul closing-session page: price determination and closing session transactions 18:05-18:07; trades at closing price 18:08-18:10, post-market). The page dates the closing session's introduction (2 March 2012) but not its current times. The 2010 entry (10:00-18:00) is kept and unconfirmed.",
-  "regular_hours": [
-    {
-      "close": "18:00",
-      "effective_from": "2010-01-01",
-      "open": "10:00"
-    },
-    {
-      "close": "18:07",
-      "effective_from": "2026-11-22",
-      "open": "10:00"
-    }
-  ],
-  "sessions": [
-    {
-      "close": "10:00",
-      "open": "09:40",
-      "type": "pre_market"
-    },
-    {
-      "close": "18:07",
-      "open": "10:00",
-      "type": "regular"
-    },
-    {
-      "close": "18:10",
-      "open": "18:07",
-      "type": "post_market"
-    }
-  ],
-  "timezone": "Europe/Istanbul",
-  "verification": {
-    "basis": "divergence_report",
-    "class": "reference_compared",
-    "coverage": {
-      "from": "2010-01-01",
-      "ranges": [
-        "trading_days"
-      ],
-      "sources": [
-        {
-          "from": "2010-01-01",
-          "sampled": null,
-          "source": "exchange_calendars",
-          "to": "2024-12-31"
-        },
-        {
-          "from": "2025-01-01",
-          "source": "exchange_calendars + exchange_publications",
-          "to": "2029-12-31"
-        }
-      ],
-      "to": "2029-12-31"
-    },
-    "hours": [
-      {
-        "checked_on": "2026-11-22",
-        "close": "18:00",
-        "close_rule": "continuous_end",
-        "effective_from": "2010-01-01",
-        "note": "Borsa Istanbul's closing-session page read on 2026-11-22 ends the closing session at 18:07 and dates the closing session from 2 March 2012, but not these times; the registry's 18:00 is the end of continuous trading. Leads: the equity session was 09:35-17:30 with trades at closing price to 17:40 until 14 November 2016 (a bank notice, not a Borsa document), so this 2010 entry's hours are also unproven for 2010-2016. Settled by Borsa Istanbul announcements dating the 2012 closing session times and the 2016 move.",
-        "open": "10:00",
-        "recheck_date": "2027-02-19",
-        "segment": "Borsa Istanbul Equity Market: main trading session (continuous auction) followed by the closing session",
-        "source_title": "Borsa Istanbul, Closing Session (saved by the maintainer as a PDF print, 2026-11-22)",
-        "source_url": "https://www.borsaistanbul.com/en/closing-session",
-        "status": "unconfirmed"
-      },
-      {
-        "checked_on": "2026-11-22",
-        "close": "18:07",
-        "close_rule": "closing_auction_end",
-        "effective_from": "2026-11-22",
-        "note": "'On March 2, 2012, Borsa İstanbul introduced \"closing session\".' 'Phases of Closing Session: Order collection phase – (4 minutes, 18:01 – 18:05); Price determination & closing session transactions phase – (2 minutes, 18:05–18:07); Trades at closing price/ single price phase – (2 minutes, 18:08 – 18:10)'. 'The determined closing session price is the closing price for the relevant equity.' Close 18:07, the end of the price-determination and closing-session-transactions phase (ADR 0013); the 18:08-18:10 phase trades only at the closing price and is not regular hours. Warrants, ETFs and rights coupons are not in the closing session; shares are, so the main index's group follows it (ADR 0014 security groups). The page does not give the continuous session; the open stays 10:00. The page dates the closing session's introduction (2 March 2012), not these times: the equity session was moved by an hour in November 2016 (a bank notice lead, 09:35-17:30 before), so 18:01-18:07 cannot be carried back to 2012. In force at least since 2026-11-22; start undated; earlier entry's end unknown (ADR 0014 section 8). Modelled post-market: 18:07-18:10 (extended_hours.after_hours and the post_market session start at the regular close, as the validator requires; the trades-at-closing-price phase itself runs 18:08-18:10).",
-        "open": "10:00",
-        "segment": "Borsa Istanbul Equity Market: main trading session (continuous auction) followed by the closing session",
-        "source_title": "Borsa Istanbul, Closing Session (saved by the maintainer as a PDF print, 2026-11-22)",
-        "source_url": "https://www.borsaistanbul.com/en/closing-session",
-        "status": "verified",
-        "verified_from": "2026-11-22"
-      }
-    ],
-    "last_checked": "2026-11-21",
-    "reference_note": "Compared in docs/DIVERGENCE.md with exchange_calendars and pandas_market_calendars."
-  },
-  "weekend_days": [
-    5,
-    6
+  "ad_hoc_closures": [],
+  "generation_range": [
+    "2010-01-01",
+    "2029-12-31"
   ]
 }
