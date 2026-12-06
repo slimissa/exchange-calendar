@@ -1,128 +1,24 @@
 {
-  "ad_hoc_closures": [],
   "code": "XMAD",
-  "confidence": {
-    "2010": {
-      "last_verified": null,
-      "level": "low",
-      "note": "backfilled from exchange_calendars; not independently verified",
-      "source": "manual"
+  "name": "BME (Bolsa de Madrid)",
+  "mic": "XMAD",
+  "timezone": "Europe/Madrid",
+  "weekend_days": [
+    5,
+    6
+  ],
+  "regular_hours": [
+    {
+      "close": "17:30",
+      "effective_from": "2010-01-01",
+      "open": "09:00"
     },
-    "2011": {
-      "last_verified": null,
-      "level": "low",
-      "note": "backfilled from exchange_calendars; not independently verified",
-      "source": "manual"
-    },
-    "2012": {
-      "last_verified": null,
-      "level": "low",
-      "note": "backfilled from exchange_calendars; not independently verified",
-      "source": "manual"
-    },
-    "2013": {
-      "last_verified": null,
-      "level": "low",
-      "note": "backfilled from exchange_calendars; not independently verified",
-      "source": "manual"
-    },
-    "2014": {
-      "last_verified": null,
-      "level": "low",
-      "note": "backfilled from exchange_calendars; not independently verified",
-      "source": "manual"
-    },
-    "2015": {
-      "last_verified": null,
-      "level": "low",
-      "note": "backfilled from exchange_calendars; not independently verified",
-      "source": "manual"
-    },
-    "2016": {
-      "last_verified": null,
-      "level": "low",
-      "note": "backfilled from exchange_calendars; not independently verified",
-      "source": "manual"
-    },
-    "2017": {
-      "last_verified": null,
-      "level": "low",
-      "note": "backfilled from exchange_calendars; not independently verified",
-      "source": "manual"
-    },
-    "2018": {
-      "last_verified": null,
-      "level": "low",
-      "note": "backfilled from exchange_calendars; not independently verified",
-      "source": "manual"
-    },
-    "2019": {
-      "last_verified": null,
-      "level": "low",
-      "note": "backfilled from exchange_calendars; not independently verified",
-      "source": "manual"
-    },
-    "2020": {
-      "last_verified": null,
-      "level": "low",
-      "note": "backfilled from exchange_calendars; not independently verified",
-      "source": "manual"
-    },
-    "2021": {
-      "last_verified": null,
-      "level": "low",
-      "note": "backfilled from exchange_calendars; not independently verified",
-      "source": "manual"
-    },
-    "2022": {
-      "last_verified": null,
-      "level": "low",
-      "note": "backfilled from exchange_calendars; not independently verified",
-      "source": "manual"
-    },
-    "2023": {
-      "last_verified": null,
-      "level": "low",
-      "note": "backfilled from exchange_calendars; not independently verified",
-      "source": "manual"
-    },
-    "2024": {
-      "last_verified": null,
-      "level": "low",
-      "note": "backfilled from exchange_calendars; not independently verified",
-      "source": "manual"
-    },
-    "2025": {
-      "last_verified": null,
-      "level": "medium",
-      "source": "manual"
-    },
-    "2026": {
-      "last_verified": null,
-      "level": "medium",
-      "source": "manual"
-    },
-    "2027": {
-      "last_verified": null,
-      "level": "medium",
-      "note": "predicted",
-      "source": "manual"
-    },
-    "2028": {
-      "last_verified": null,
-      "level": "medium",
-      "note": "predicted",
-      "source": "manual"
-    },
-    "2029": {
-      "last_verified": null,
-      "level": "medium",
-      "note": "predicted",
-      "source": "manual"
+    {
+      "close": "17:35",
+      "effective_from": "2026-11-23",
+      "open": "09:00"
     }
-  },
-  "country": "Spain",
-  "country_code": "ES",
+  ],
   "extended_hours": {
     "after_hours": {
       "close": "17:45",
@@ -133,10 +29,30 @@
       "open": "08:30"
     }
   },
-  "fetcher_status": "implemented",
-  "generation_range": [
-    "2010-01-01",
-    "2029-12-31"
+  "sessions": [
+    {
+      "close": "09:00",
+      "open": "08:30",
+      "type": "pre_market"
+    },
+    {
+      "close": "17:35",
+      "open": "09:00",
+      "type": "regular"
+    },
+    {
+      "at": "09:00",
+      "type": "auction"
+    },
+    {
+      "at": "17:30",
+      "type": "auction"
+    },
+    {
+      "close": "17:45",
+      "open": "17:35",
+      "type": "post_market"
+    }
   ],
   "holidays": {
     "explicit": [
@@ -748,79 +664,91 @@
       },
       {
         "date": "2026-01-01",
-        "name": "New Year's Day",
-        "source_url": "https://www.bolsasymercados.es/en/trading-calendar",
-        "status": "closed"
+        "name": "BME Non-Trading Day",
+        "status": "closed",
+        "source_url": "https://www.bolsasymercados.es/en/bme-exchange/trading/trading-calendar.html",
+        "note": "Source page gives no holiday name for this date -- generic label used"
       },
       {
         "date": "2026-04-03",
-        "name": "Good Friday",
-        "source_url": "https://www.bolsasymercados.es/en/trading-calendar",
-        "status": "closed"
+        "name": "BME Non-Trading Day",
+        "status": "closed",
+        "source_url": "https://www.bolsasymercados.es/en/bme-exchange/trading/trading-calendar.html",
+        "note": "Source page gives no holiday name for this date -- generic label used"
       },
       {
         "date": "2026-04-06",
-        "name": "Easter Monday",
-        "source_url": "https://www.bolsasymercados.es/bme-exchange/docs/regula/sbolsas/esp/instrucc/2025/2025-65-IO-CALENDARIO-DE-SESIONES-2026.pdf",
-        "status": "closed"
+        "name": "BME Non-Trading Day",
+        "status": "closed",
+        "source_url": "https://www.bolsasymercados.es/en/bme-exchange/trading/trading-calendar.html",
+        "note": "Source page gives no holiday name for this date -- generic label used"
       },
       {
         "date": "2026-05-01",
-        "name": "Labour Day",
-        "source_url": "https://www.bolsasymercados.es/en/trading-calendar",
-        "status": "closed"
+        "name": "BME Non-Trading Day",
+        "status": "closed",
+        "source_url": "https://www.bolsasymercados.es/en/bme-exchange/trading/trading-calendar.html",
+        "note": "Source page gives no holiday name for this date -- generic label used"
       },
       {
         "date": "2026-12-24",
+        "name": "BME Early Trading Close",
+        "status": "early_close",
+        "source_url": "https://www.bolsasymercados.es/en/bme-exchange/trading/trading-calendar.html",
         "early_close_time": "14:00",
-        "name": "Christmas Eve",
-        "source_url": "https://www.bolsasymercados.es/en/trading-calendar",
-        "status": "early_close"
+        "note": "Source page gives no holiday name for this date -- generic label used"
       },
       {
         "date": "2026-12-25",
-        "name": "Christmas Day",
-        "source_url": "https://www.bolsasymercados.es/en/trading-calendar",
-        "status": "closed"
+        "name": "BME Non-Trading Day",
+        "status": "closed",
+        "source_url": "https://www.bolsasymercados.es/en/bme-exchange/trading/trading-calendar.html",
+        "note": "Source page gives no holiday name for this date -- generic label used"
       },
       {
         "date": "2026-12-31",
+        "name": "BME Early Trading Close",
+        "status": "early_close",
+        "source_url": "https://www.bolsasymercados.es/en/bme-exchange/trading/trading-calendar.html",
         "early_close_time": "14:00",
-        "name": "New Year's Eve",
-        "source_url": "https://www.bolsasymercados.es/en/trading-calendar",
-        "status": "early_close"
+        "note": "Source page gives no holiday name for this date -- generic label used"
       },
       {
         "date": "2027-01-01",
-        "name": "New Year's Day",
-        "source_url": "https://www.bolsasymercados.es/en/trading-calendar",
-        "status": "closed"
+        "name": "BME Non-Trading Day",
+        "status": "closed",
+        "source_url": "https://www.bolsasymercados.es/en/bme-exchange/trading/trading-calendar.html",
+        "note": "Source page gives no holiday name for this date -- generic label used"
       },
       {
         "date": "2027-03-26",
-        "name": "Good Friday",
-        "source_url": "https://www.bolsasymercados.es/en/trading-calendar",
-        "status": "closed"
+        "name": "BME Non-Trading Day",
+        "status": "closed",
+        "source_url": "https://www.bolsasymercados.es/en/bme-exchange/trading/trading-calendar.html",
+        "note": "Source page gives no holiday name for this date -- generic label used"
       },
       {
         "date": "2027-03-29",
-        "name": "Easter Monday",
+        "name": "BME Non-Trading Day",
+        "status": "closed",
         "source_url": "https://www.bolsasymercados.es/en/bme-exchange/trading/trading-calendar.html",
-        "status": "closed"
+        "note": "Source page gives no holiday name for this date -- generic label used"
       },
       {
         "date": "2027-12-24",
+        "name": "BME Early Trading Close",
+        "status": "early_close",
+        "source_url": "https://www.bolsasymercados.es/en/bme-exchange/trading/trading-calendar.html",
         "early_close_time": "14:00",
-        "name": "Christmas Eve",
-        "source_url": "https://www.bolsasymercados.es/en/trading-calendar",
-        "status": "early_close"
+        "note": "Source page gives no holiday name for this date -- generic label used"
       },
       {
         "date": "2027-12-31",
+        "name": "BME Early Trading Close",
+        "status": "early_close",
+        "source_url": "https://www.bolsasymercados.es/en/bme-exchange/trading/trading-calendar.html",
         "early_close_time": "14:00",
-        "name": "New Year's Eve",
-        "source_url": "https://www.bolsasymercados.es/en/trading-calendar",
-        "status": "early_close"
+        "note": "Source page gives no holiday name for this date -- generic label used"
       },
       {
         "date": "2028-04-14",
@@ -940,113 +868,9 @@
       }
     ]
   },
-  "mic": "XMAD",
-  "name": "Bolsa de Madrid",
-  "note": "2010-2024 sourced from exchange_calendars only (backfill; not independently verified). 2025-2029: exchange_calendars + exchange_publications. 2027 (4e2.1): BME's 'Stock Exchange Calendar' page (https://www.bolsasymercados.es/en/bme-exchange/trading/trading-calendar.html, saved and printed by the maintainer 2026-11-29) says 'BME ... has set the trading calendar.' and lists under '2027 Trading Calendar' the non-trading days '1st of January Friday', '26th of March Friday', '29th of March Monday', then 'On 24 and 31 December the BME markets will trade until 14:00 hrs CET.*' ('24th of December Friday', '31st of December Friday'). The registry agrees on every date; 2027-03-29 (Easter Monday) is now an explicit row citing the page (it was already closed by the Easter Monday rule). The asterisk's note suspends only contracts whose underlying's reference market is Xetra or Nasdaq Helsinki (all day on 24 and 31 December; also 6 January, 6 May, 25 June and 6 December for Nasdaq Helsinki): not a market closure, not recorded. The page's hidden draft block of 2026-11-22 (4b5) is superseded. Regular hours (4b6): 09:00-17:35 from 2026-11-23, under ADR 0014 section 8 (BME Spanish Stock Exchange Hours and Circular 1/2026: open session 9:00-17:30, closing auction 17:30-17:35 with a random end of at most 30 seconds, trading at last 17:35-17:45). The 2010 entry (09:00-17:30) is kept and unconfirmed. Post-market (sessions and extended_hours) is now the trading-at-last phase, 17:35-17:45.",
-  "regular_hours": [
-    {
-      "close": "17:30",
-      "effective_from": "2010-01-01",
-      "open": "09:00"
-    },
-    {
-      "close": "17:35",
-      "effective_from": "2026-11-23",
-      "open": "09:00"
-    }
-  ],
-  "sessions": [
-    {
-      "close": "09:00",
-      "open": "08:30",
-      "type": "pre_market"
-    },
-    {
-      "close": "17:35",
-      "open": "09:00",
-      "type": "regular"
-    },
-    {
-      "at": "09:00",
-      "type": "auction"
-    },
-    {
-      "at": "17:30",
-      "type": "auction"
-    },
-    {
-      "close": "17:45",
-      "open": "17:35",
-      "type": "post_market"
-    }
-  ],
-  "timezone": "Europe/Madrid",
-  "verification": {
-    "basis": "divergence_report",
-    "class": "reference_compared",
-    "coverage": {
-      "from": "2010-01-01",
-      "ranges": [
-        "trading_days"
-      ],
-      "sources": [
-        {
-          "from": "2010-01-01",
-          "sampled": null,
-          "source": "exchange_calendars",
-          "to": "2024-12-31"
-        },
-        {
-          "from": "2025-01-01",
-          "source": "exchange_calendars + exchange_publications",
-          "to": "2026-12-31"
-        },
-        {
-          "from": "2027-01-01",
-          "source": "BME Exchange, 'Stock Exchange Calendar' page, section '2027 Trading Calendar' (https://www.bolsasymercados.es/en/bme-exchange/trading/trading-calendar.html; saved and printed by the maintainer 2026-11-29): non-trading days 1 January, 26 March and 29 March 2027; 'On 24 and 31 December the BME markets will trade until 14:00 hrs CET.'",
-          "to": "2027-12-31"
-        },
-        {
-          "from": "2028-01-01",
-          "source": "exchange_calendars + exchange_publications",
-          "to": "2029-12-31"
-        }
-      ],
-      "to": "2029-12-31"
-    },
-    "hours": [
-      {
-        "checked_on": "2026-11-23",
-        "close": "17:30",
-        "close_rule": "continuous_end",
-        "effective_from": "2010-01-01",
-        "note": "BME's hours page and Circular 1/2026 (read 2026-11-23) end the SIBE closing auction at 17:35; the registry's 17:30 is the end of the open session, and no BME document read gives when the 17:30-17:35 closing auction began. Settled by the Sociedad de Bolsas circular that introduced it.",
-        "open": "09:00",
-        "recheck_date": "2027-02-19",
-        "segment": "SIBE main trading (Bolsa de Madrid equities, IBEX 35 constituents): open session and closing auction",
-        "source_title": "BME Exchange, Spanish Stock Exchange Hours (SIBE tab; saved by the maintainer as a PDF print, 2026-11-23); BME Circular 1/2026, Operating rules of the Spanish Stock Exchange Interconnection (Madrid, 12 January 2026)",
-        "source_url": "https://www.bolsasymercados.es/en/bme-exchange/trading-hours.html",
-        "status": "unconfirmed"
-      },
-      {
-        "checked_on": "2026-11-23",
-        "close": "17:35",
-        "close_rule": "closing_auction_end",
-        "effective_from": "2026-11-23",
-        "note": "SIBE 'Open': 'Opening Auction From 8:30 h to 9:00 h'; 'Market Open From 9:00 h to 17:30 h'; 'Closing Auction From 17:30 h to 17:35 h'; 'Trading At Last From 17:35 h to 17:45 h'. BME Circular 1/2026, 'Operating rules of the Spanish Stock Exchange Interconnection' (Madrid, 12 January 2026), 3.2.1.2: 'From 9am to 5.30pm when continuous trading is carried out'; 3.2.1.4: 'From 5.30pm to 5.35pm ... The auction shall end at any time within a random period of at most 30 seconds from 5.35pm.'; 3.2.1.5: Trading at Last 'lasting for 10 minutes until 17:45'. Open 09:00; close 17:35: seconds of jitter after a stated time give the stated minute (ADR 0013). Trading at Last is not regular hours. Neither document dates the schedule: the circular consolidates Circular 1/2021 of 17 March and later amendments, and its 'THIRD. Date of application' leaves entry into force to an Operating Instruction. In force at least since 2026-11-23; start undated; earlier entry's end unknown (ADR 0014 section 8).",
-        "open": "09:00",
-        "segment": "SIBE main trading (Bolsa de Madrid equities, IBEX 35 constituents): open session and closing auction",
-        "source_title": "BME Exchange, Spanish Stock Exchange Hours (SIBE tab; saved by the maintainer as a PDF print, 2026-11-23); BME Circular 1/2026, Operating rules of the Spanish Stock Exchange Interconnection (Madrid, 12 January 2026)",
-        "source_url": "https://www.bolsasymercados.es/en/bme-exchange/trading-hours.html",
-        "status": "verified",
-        "verified_from": "2026-11-23"
-      }
-    ],
-    "last_checked": "2026-11-21",
-    "reference_note": "Compared in docs/DIVERGENCE.md with exchange_calendars and pandas_market_calendars."
-  },
-  "weekend_days": [
-    5,
-    6
+  "ad_hoc_closures": [],
+  "generation_range": [
+    "2010-01-01",
+    "2029-12-31"
   ]
 }

@@ -1,5 +1,13 @@
 {
   "fetches": {
+    "XAMS": {
+      "bytes": 561745,
+      "fetched_at": "2026-12-06T06:32:09Z",
+      "max_age_days": 400,
+      "sha256": "319dffbd96728bf75b0ddcaab9d0505421555b386f6d29d15f32181e830b6055",
+      "source_url": "https://www.euronext.com/en/trading/trading-hours-holidays",
+      "status": "ok"
+    },
     "XBUD": {
       "bytes": 152441,
       "fetched_at": "2026-10-03T22:26:37Z",
@@ -24,6 +32,38 @@
       "source_url": "https://www.borsaistanbul.com/files/equity-market-2026-holiday-schedule.pdf",
       "status": "ok"
     },
+    "XLON": {
+      "bytes": 20070,
+      "fetched_at": "2026-12-06T06:32:09Z",
+      "max_age_days": 400,
+      "sha256": "d699abfad684b428392302cd9f3fd32f3550ff11ede9e6870954e5ea9046dd2c",
+      "source_url": "https://www.gov.uk/bank-holidays.json",
+      "status": "ok"
+    },
+    "XNAS": {
+      "bytes": 76782,
+      "fetched_at": "2026-12-06T06:32:09Z",
+      "max_age_days": 400,
+      "sha256": "38ed060ee9f911fc5aa21c6fccbfd4be23cb7451f8926ab7497c930e7bcedba9",
+      "source_url": "https://ir.theice.com/press/news-details/2025/NYSE-Group-Announces-2026-2027-and-2028-Holiday-and-Early-Closings-Calendar/default.aspx",
+      "status": "ok"
+    },
+    "XNYS": {
+      "bytes": 76782,
+      "fetched_at": "2026-12-06T06:32:09Z",
+      "max_age_days": 400,
+      "sha256": "38ed060ee9f911fc5aa21c6fccbfd4be23cb7451f8926ab7497c930e7bcedba9",
+      "source_url": "https://ir.theice.com/press/news-details/2025/NYSE-Group-Announces-2026-2027-and-2028-Holiday-and-Early-Closings-Calendar/default.aspx",
+      "status": "ok"
+    },
+    "XPAR": {
+      "bytes": 561745,
+      "fetched_at": "2026-12-06T06:32:10Z",
+      "max_age_days": 400,
+      "sha256": "319dffbd96728bf75b0ddcaab9d0505421555b386f6d29d15f32181e830b6055",
+      "source_url": "https://www.euronext.com/en/trading/trading-hours-holidays",
+      "status": "ok"
+    },
     "XSWX": {
       "bytes": 350322,
       "fetched_at": "2026-11-07T22:45:52Z",
@@ -40,6 +80,12 @@
       "source_url": "https://www.wienerborse.at/uploads/u/cms/files/trading/stock-exchange-holidays-2026-en.pdf",
       "status": "ok"
     }
+  },
+  "meta": {
+    "schema_version": "1.0.0"
+  }
+}
+}
   },
   "meta": {
     "schema_version": "1.0.0"
