@@ -228,20 +228,20 @@ def test_merge_preserves_out_of_window_holidays(tmp_path):
     holidays.explicit wholesale, so the removal guard saw future-year
     entries as removed and blocked every update.
 
-    The fix scopes the fetcher's authority to the years it actually
-    covers: within those years, its silence is a deletion; outside,
-    its silence is silence.
+    4e2.3 (U2): silence is never a deletion, inside the fetched years
+    either; a row the fetch lacks is kept and reported "not on page".
+    The code is XTST, not XIST: XIST is report-only (D8).
     """
     import sys
     from pathlib import Path
     sys.path.insert(0, str(Path(__file__).parent.parent / "tools"))
     from update_from_exchange import (  # type: ignore
-        RegistryUpdater, ExchangeData, HolidayEntry,
+        RegistryUpdater, ExchangeData, HolidayEntry, plan_explicit_update,
     )
 
     current = {
-        "code": "XIST",
-        "mic": "XIST",
+        "code": "XTST",
+        "mic": "XTST",
         "name": "Borsa Istanbul",
         "timezone": "Europe/Istanbul",
         "regular_hours": {"open": "09:30", "close": "18:00"},
@@ -258,11 +258,10 @@ def test_merge_preserves_out_of_window_holidays(tmp_path):
     }
 
     # Fetcher returns one 2026 holiday. Its silence about 2026-01-01
-    # is a deletion that must propagate. Its silence about 2027-2029
-    # is not a deletion — those years are outside its window.
+    # (inside its window) and about 2027-2029 (outside) deletes nothing.
     fetched = ExchangeData(
-        code="XIST",
-        mic="XIST",
+        code="XTST",
+        mic="XTST",
         name="Borsa Istanbul",
         timezone="Europe/Istanbul",
         regular_open="09:30",
@@ -291,11 +290,11 @@ def test_merge_preserves_out_of_window_holidays(tmp_path):
     assert "2028-01-01" in dates, "2028 holiday must survive the merge"
     assert "2029-01-01" in dates, "2029 holiday must survive the merge"
 
-    # Deleted: 2026-01-01 was in current, not in the fetch, and 2026
-    # is inside the fetched window. Silence is a deletion here.
-    assert "2026-01-01" not in dates, (
-        "in-window deletion must propagate"
-    )
+    # Kept (U2): 2026-01-01 is in current, not in the fetch, and 2026
+    # is inside the fetched window. Silence is not a deletion.
+    assert "2026-01-01" in dates, "U2: an unlisted in-window row is kept"
+    plan = plan_explicit_update("XTST", current, [h.to_dict() for h in fetched.holidays])
+    assert [r["date"] for r in plan.kept_not_on_page] == ["2026-01-01"]
 
     # Added: came from the fetch.
     assert "2026-03-20" in dates
@@ -304,10 +303,10 @@ def test_merge_preserves_out_of_window_holidays(tmp_path):
     assert dates == sorted(dates), "output must be sorted"
 
 
-def test_merge_deletes_in_window_holiday_when_source_drops_it(tmp_path):
-    """A two-year fetcher must be able to remove a holiday from either
-    year it covers. This is the counter-test to the preserve rule:
-    preservation applies only outside the fetched window."""
+def test_merge_keeps_in_window_holiday_when_source_drops_it(tmp_path):
+    """Until 4e2.3 a two-year fetcher removed a holiday from either year it
+    covered. U2 (2026-12-07): a row the fetch lacks is kept and reported
+    "not on page", inside the fetched years as outside them."""
     import sys
     from pathlib import Path
     sys.path.insert(0, str(Path(__file__).parent.parent / "tools"))
@@ -347,8 +346,8 @@ def test_merge_deletes_in_window_holiday_when_source_drops_it(tmp_path):
     result = updater.generate_exchange_json(fetched, current)
     dates = [h["date"] for h in result["holidays"]["explicit"]]
 
-    # 2027 is inside the fetched window: 2027-01-01 removed.
-    assert "2027-01-01" not in dates
+    # 2027 is inside the fetched window: 2027-01-01 kept (U2).
+    assert "2027-01-01" in dates
     # 2028 is outside: preserved.
     assert "2028-01-01" in dates
     assert "2027-04-01" in dates
@@ -3368,11 +3367,9 @@ class TestRegistryUpdater:
         assert "2026-12-25" in changes[0]
     
     def test_generate_exchange_json_new(self, registry_updater, sample_exchange_data):
-        result = registry_updater.generate_exchange_json(sample_exchange_data)
-        
-        assert result["code"] == "XNYS"
-        assert result["timezone"] == "America/New_York"
-        assert len(result["holidays"]["explicit"]) == len(sample_exchange_data.holidays)
+        # D3 (4e2.3): no file is built for an exchange without a current file.
+        with pytest.raises(ValueError, match="D3"):
+            registry_updater.generate_exchange_json(sample_exchange_data)
     
     def test_generate_exchange_json_replaces_within_fetched_years(self, registry_updater, sample_exchange_data):
         """Phase 1.1 (v2.9.1): fetched holidays replace current within
@@ -3571,7 +3568,9 @@ class TestMergeSemantics:
         base.update(extra)
         return base
 
-    def test_replaces_stale_name(self):
+    def test_keeps_curated_name(self):
+        # U1 (4e2.3): same date, status and times -> the existing row is kept
+        # byte for byte; until 4e2.3 the fetched name replaced it.
         cur = self._current([
             {"date": "2025-01-01", "name": "New Year", "status": "closed"},
         ])
@@ -3580,7 +3579,8 @@ class TestMergeSemantics:
                          status="closed", source_url="x"),
         ])
         out = RegistryUpdater.__new__(RegistryUpdater).generate_exchange_json(fetched, cur)
-        assert out["holidays"]["explicit"][0]["name"] == "New Year's Day"
+        assert out["holidays"]["explicit"] == [
+            {"date": "2025-01-01", "name": "New Year", "status": "closed"}]
 
     def test_replaces_stale_status(self):
         cur = self._current([
@@ -3595,7 +3595,8 @@ class TestMergeSemantics:
         assert out["holidays"]["explicit"][0]["status"] == "early_close"
         assert out["holidays"]["explicit"][0]["early_close_time"] == "13:00"
 
-    def test_propagates_deletion(self):
+    def test_keeps_row_the_fetch_lacks(self):
+        # U2 (4e2.3): until 4e2.3 the deletion propagated.
         cur = self._current([
             {"date": "2025-01-01", "name": "New Year", "status": "closed"},
             {"date": "2025-07-04", "name": "Independence", "status": "closed"},
@@ -3606,14 +3607,15 @@ class TestMergeSemantics:
         ])
         out = RegistryUpdater.__new__(RegistryUpdater).generate_exchange_json(fetched, cur)
         dates = {e["date"] for e in out["holidays"]["explicit"]}
-        assert dates == {"2025-01-01"}
+        assert dates == {"2025-01-01", "2025-07-04"}
 
     def test_sorts_by_date(self):
         fetched = self._fetch([
             HolidayEntry(date="2025-07-04", name="B", status="closed", source_url="x"),
             HolidayEntry(date="2025-01-01", name="A", status="closed", source_url="x"),
         ])
-        out = RegistryUpdater.__new__(RegistryUpdater).generate_exchange_json(fetched, None)
+        # 4e2.3: against an existing file (D3: no output without one).
+        out = RegistryUpdater.__new__(RegistryUpdater).generate_exchange_json(fetched, self._current([]))
         assert [e["date"] for e in out["holidays"]["explicit"]] == ["2025-01-01", "2025-07-04"]
 
     def test_preserves_recurrence_rules(self):

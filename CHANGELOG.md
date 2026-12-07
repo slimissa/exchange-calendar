@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Fixed
+
+- The automated updater writes only `holidays.explicit` and keeps curated rows (4e2.3; maintainer rules U1-U6 and D1-D8 of 2026-12-07; session 4e2.2 found that every write deleted `verification`, `note`, `confidence`, `country`, `country_code` and `fetcher_status` and overwrote names and URLs, PR #21).
+  - For an existing file only `holidays.explicit` is written; every other key, at top level and inside `holidays`, is copied unchanged (D1), and the file is written in the repo's canonical form, so a run that changes no row leaves it byte-identical (D2). A new exchange is reported, never created (D3).
+  - Per fetched row: same date, status and times keeps the existing row byte for byte (U1); a row the fetch lacks is kept and reported "not on page" (U2); a date a recurrence rule already answers identically (U3) or one on the exchange's weekend days (D4) adds nothing; an early close or delayed open without its time is refused as a fetcher defect (D5); anything else is written as fetched and flagged "needs evidence" (U4). The XIST and XSTC fetchers are report-only (D8).
+  - The run writes a per-MIC summary (added / changed / kept (not on page) / covered by rule / covered by weekend / refused) to `logs/update-summary.md`; the update workflow passes it to the PR as `body-path` (U6). Nothing else in the workflow changed, and it stays disabled until this release.
+  - Six tests of the old mirror semantics (in-window deletion, replaced names, a file built for a new exchange) now assert U1, U2 and D3. New `tests/test_updater_rules.py`, incl. the XMAD 2026-11-29 fixture against the real file (zero writes) and every real file fed its own rows (byte-identical). Replaying PR #21's 15 files writes only XBRV (5 rows), XCOL (1) and XNSA (4), each flagged; no other key changes; validate.py and check_verification pass on the result.
+
 ## [2.42.1] - 2026-11-29
 
 ### Fixed

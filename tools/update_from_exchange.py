@@ -6662,6 +6662,234 @@ class ExchangeFetcherRegistry:
         return iter(self.fetchers.values())
 
 
+# ── Session 4e2.3: what the automated updater may write (U1-U6, D1-D8) ──
+#
+# Maintainer rules of 2026-12-07. For an existing exchange file the updater
+# writes ONLY holidays.explicit (D1); every other key, at top level and inside
+# holidays, is copied unchanged from the current file. Per fetched row:
+#   U1  same date, status and times as an existing explicit row -> nothing
+#       (the existing row is kept byte for byte);
+#   U2  an existing explicit row of a fetched year that the fetch lacks is kept
+#       and reported "not on page";
+#   U3  a date the registry already answers identically through a recurrence
+#       rule adds no row ("covered by rule");
+#   D4  a date on one of the exchange's weekend_days adds no row ("covered by
+#       weekend");
+#   D5  an early_close without early_close_time, or a delayed_open without
+#       delayed_open_time, is refused (a fetcher defect);
+#   U4  any other new row, or a row that differs in status or time, is written
+#       as the fetcher gives it and flagged "needs evidence".
+# D3: an exchange without a current file is reported only. D8: the fetchers
+# listed in REPORT_ONLY_FETCHERS are report-only. D2: files are written in the
+# repo's canonical form (canonical_exchange_json). U6: summary_markdown().
+
+ROW_TIME_FIELDS = ("early_close_time", "delayed_open_time")
+
+# D8 (2026-12-07): rows from these fetchers are listed in the PR body and never
+# written, until each fetcher is fixed against a saved page.
+REPORT_ONLY_FETCHERS = {
+    "XIST": "reads settlement-date prose as closures (session 4e2.2, PR #21 triage)",
+    "XSTC": "names rows 'From' from a date-range sentence (session 4e2.2, PR #21 triage)",
+}
+
+
+def canonical_exchange_json(data: Dict[str, Any]) -> str:
+    """The repo's one serialisation of exchanges/*.json (D2): the form of
+    tools/derive_confidence.py, tools/derive_verification.py and
+    tools/migrate_sessions.py. A file read and re-serialised unchanged is
+    byte-identical."""
+    return json.dumps(data, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+
+
+def _row_key(row: Dict[str, Any]) -> Tuple[Any, ...]:
+    """What U1 compares: status and the two time fields."""
+    return (row.get("status", "closed"),) + tuple(row.get(f) for f in ROW_TIME_FIELDS)
+
+
+def _row_defect(row: Dict[str, Any]) -> Optional[str]:
+    """D5: a status that needs a time but has none."""
+    status = row.get("status", "closed")
+    if status == "early_close" and not row.get("early_close_time"):
+        return "early_close without early_close_time"
+    if status == "delayed_open" and not row.get("delayed_open_time"):
+        return "delayed_open without delayed_open_time"
+    return None
+
+
+def _describe(row: Dict[str, Any]) -> str:
+    times = " ".join(row[f] for f in ROW_TIME_FIELDS if row.get(f))
+    status = row.get("status", "closed") + (f" {times}" if times else "")
+    return f"{row.get('date')} {status} \"{row.get('name', '')}\""
+
+
+@dataclass
+class ExplicitPlan:
+    """What one fetch may do to one exchange's holidays.explicit."""
+    mic: str
+    explicit: List[Dict[str, Any]] = field(default_factory=list)
+    added: List[Dict[str, Any]] = field(default_factory=list)
+    changed: List[Tuple[Dict[str, Any], Dict[str, Any]]] = field(default_factory=list)
+    kept_not_on_page: List[Dict[str, Any]] = field(default_factory=list)
+    covered_by_rule: List[Dict[str, Any]] = field(default_factory=list)
+    covered_by_weekend: List[Dict[str, Any]] = field(default_factory=list)
+    refused: List[Tuple[Dict[str, Any], str]] = field(default_factory=list)
+    unchanged: int = 0
+    report_only: Optional[str] = None
+
+    @property
+    def writes(self) -> bool:
+        """True when the file would change. Never for a report-only fetcher."""
+        return self.report_only is None and bool(self.added or self.changed)
+
+    def lines(self) -> List[str]:
+        """The U6 groups for this exchange, as Markdown list items."""
+        out: List[str] = []
+        flag = " (needs evidence)"
+        if self.report_only:
+            out.append(f"- **report only (D8)**: {self.report_only}; nothing below is written")
+            flag = ""
+        for row in self.added:
+            out.append(f"- added{flag}: {_describe(row)} <{row.get('source_url', '')}>")
+        for old, new in self.changed:
+            out.append(f"- changed{flag}: {_describe(old)} -> {_describe(new)} <{new.get('source_url', '')}>")
+        for row in self.kept_not_on_page:
+            out.append(f"- kept (not on page): {_describe(row)}")
+        for row in self.covered_by_rule:
+            out.append(f"- covered by rule: {_describe(row)}")
+        for row in self.covered_by_weekend:
+            out.append(f"- covered by weekend: {_describe(row)}")
+        for row, why in self.refused:
+            out.append(f"- refused ({why}): {_describe(row)} <{row.get('source_url', '')}>")
+        return out
+
+
+def plan_explicit_update(mic: str, current: Dict[str, Any],
+                         fetched_rows: List[Dict[str, Any]]) -> ExplicitPlan:
+    """Apply U1-U4, D4, D5 and D8 to one exchange (see the block comment above).
+
+    ``fetched_rows`` are row dicts (HolidayEntry.to_dict() output, or explicit
+    rows taken from a file). The window is the set of years the fetched rows
+    cover; explicit rows outside it are not looked at. The returned
+    ``explicit`` is the current list with changed rows replaced in place and
+    added rows inserted before the first later-dated row, so the order and
+    bytes of every untouched row are kept.
+    """
+    plan = ExplicitPlan(mic=mic.upper(), report_only=REPORT_ONLY_FETCHERS.get(mic.upper()))
+    holidays = current.get("holidays") or {}
+    current_explicit = list(holidays.get("explicit") or [])
+    by_date = {row.get("date"): i for i, row in enumerate(current_explicit)
+               if isinstance(row, dict)}
+    weekend = set(current.get("weekend_days", [5, 6]))
+
+    try:
+        from generate_dates import expand_exchange
+        generated = {g["date"]: g for g in expand_exchange(current)}
+    except (ImportError, ValueError, KeyError, TypeError):
+        generated = {}
+
+    seen: Dict[str, Dict[str, Any]] = {}
+    window = set()
+    explicit = list(current_explicit)
+    for row in sorted(fetched_rows, key=lambda r: r.get("date", "")):
+        date = row.get("date", "")
+        window.add(date[:4])
+        if date in seen:
+            if _row_key(seen[date]) != _row_key(row):
+                plan.refused.append((row, "two fetched rows for one date disagree"))
+            continue
+        seen[date] = row
+        defect = _row_defect(row)
+        if defect:
+            plan.refused.append((row, f"fetcher defect: {defect}"))
+            continue
+        if date in by_date:
+            existing = current_explicit[by_date[date]]
+            if _row_key(existing) == _row_key(row):
+                plan.unchanged += 1                       # U1
+            else:
+                plan.changed.append((existing, row))      # U4
+            continue
+        try:
+            on_weekend = datetime.strptime(date, "%Y-%m-%d").weekday() in weekend
+        except ValueError:
+            plan.refused.append((row, "unreadable date"))
+            continue
+        if on_weekend:
+            plan.covered_by_weekend.append(row)           # D4
+        elif date in generated and _row_key(generated[date]) == _row_key(row):
+            plan.covered_by_rule.append(row)              # U3
+        else:
+            plan.added.append(row)                        # U4
+
+    fetched_dates = set(seen)
+    plan.kept_not_on_page = [r for r in current_explicit
+                             if isinstance(r, dict) and str(r.get("date", ""))[:4] in window
+                             and r.get("date") not in fetched_dates]   # U2
+
+    if plan.report_only is None:
+        replace = {old.get("date"): new for old, new in plan.changed}
+        explicit = [replace.get(r.get("date"), r) if isinstance(r, dict) else r
+                    for r in current_explicit]
+        for row in plan.added:
+            pos = next((i for i, r in enumerate(explicit)
+                        if isinstance(r, dict) and str(r.get("date", "")) > row["date"]),
+                       len(explicit))
+            explicit.insert(pos, row)
+    plan.explicit = explicit
+    return plan
+
+
+def apply_explicit_plan(current: Dict[str, Any], plan: ExplicitPlan) -> Dict[str, Any]:
+    """D1: a copy of the current file whose only difference is
+    holidays.explicit. Every other key is the current file's own object."""
+    out = dict(current)
+    holidays = dict(current.get("holidays") or {})
+    holidays["explicit"] = plan.explicit
+    out["holidays"] = holidays
+    return out
+
+
+def summary_markdown(results: Dict[str, Tuple["FetchStatus", Optional[str]]],
+                     plans: Dict[str, ExplicitPlan]) -> str:
+    """U6: the PR body. Every exchange with something to say, grouped:
+    added / changed / kept (not on page) / covered by rule / covered by
+    weekend / refused, plus report-only (D8), new exchanges (D3) and
+    failures."""
+    out = ["## Automated exchange calendar update", "",
+           "Written by `tools/update_from_exchange.py` under the maintainer's rules "
+           "U1-U6 and D1-D8 (2026-12-07): only `holidays.explicit` is written; "
+           "rows marked *needs evidence* must be checked against the exchange's "
+           "own page before merging.", ""]
+    written = sorted(m for m, p in plans.items() if p.writes)
+    out.append(f"Files written: {', '.join(written) if written else 'none'}.")
+    out.append("")
+    for mic in sorted(set(results) | set(plans)):
+        status, message = results.get(mic, (None, None))
+        plan = plans.get(mic)
+        lines = plan.lines() if plan else []
+        if status is not None and status.value == "new_exchange":
+            lines = [f"- new exchange: no file exists; nothing written (D3). {message or ''}".rstrip()]
+        elif status is not None and status.value in ("failed", "validation_error",
+                                                     "blocked_by_removal", "rate_limited"):
+            lines = [f"- {status.value}: {message or ''}".rstrip()] + lines
+        if not lines:
+            continue
+        out.append(f"### {mic}")
+        out.extend(lines)
+        out.append("")
+    unchanged = sorted(m for m, (s, _) in results.items()
+                       if s is not None and s.value == "unchanged"
+                       and not (plans.get(m) and plans[m].lines()))
+    if unchanged:
+        out.append(f"Unchanged: {', '.join(unchanged)}.")
+        out.append("")
+    out += ["### Review checklist",
+            "- [ ] Every *needs evidence* row checked against the exchange's page (saved and cited)",
+            "- [ ] No key other than `holidays.explicit` changed in any file",
+            "- [ ] Schema validation and tests pass on this branch", ""]
+    return "\n".join(out)
+
+
 class RegistryUpdater:
     """Updates the registry with fetched data"""
     
@@ -6681,6 +6909,8 @@ class RegistryUpdater:
         if cache_dir is None:
             cache_dir = self.registry_dir / ".cache"
         self.cache_manager = CacheManager(cache_dir) if use_cache else None
+        # 4e2.3: the ExplicitPlan of every exchange processed, for the U6 summary.
+        self.plans: Dict[str, ExplicitPlan] = {}
     
     def load_current_exchange(self, mic: str) -> Optional[Dict[str, Any]]:
         """Load current exchange data from registry"""
@@ -6689,7 +6919,7 @@ class RegistryUpdater:
             return None
         
         try:
-            with open(exchange_file, 'r') as f:
+            with open(exchange_file, 'r', encoding='utf-8') as f:
                 return json.load(f)
         except json.JSONDecodeError as e:
             logger.error(f"Invalid JSON in {exchange_file}: {e}")
@@ -6701,159 +6931,56 @@ class RegistryUpdater:
         fetched: ExchangeData,
         ) -> Tuple[bool, List[str]]:
         """
-        Compare current and fetched holidays.
+        (has_changes, human-readable lines) for one fetch, from
+        plan_explicit_update (4e2.3, rules U1-U4, D4, D5, D8).
 
-        Returns (has_changes, human_readable_change_list). Detects
-        additions, removals, and field-level corrections (name, status,
-        early_close_time) — the three cases the mirror semantics in
-        generate_exchange_json can propagate.
+        has_changes is True only when the file would be written: a row added
+        or changed (U4). Names, URLs and notes of rows that match on date,
+        status and times are not changes (U1); rows the fetch lacks are kept
+        (U2). A new exchange (no current file) reports "New exchange"; D3
+        keeps it from being written.
         """
         if current is None:
             return True, [f"New exchange: {len(fetched.holidays)} holidays"]
-
-        current_by_date = {
-            h["date"]: h
-            for h in (current.get("holidays", {}).get("explicit") or [])
-        }
-        fetched_by_date = {h.date: h.to_dict() for h in fetched.holidays}
-
-        # v2.9.1: compare only within the fetched year window. Holidays
-        # outside it are preserved by generate_exchange_json and must
-        # not surface as additions or removals here, or every call
-        # reports a spurious change and the UNCHANGED idle path never
-        # fires.
-        fetched_years = {d[:4] for d in fetched_by_date}
-        current_in_window = {
-            d: h for d, h in current_by_date.items()
-            if d[:4] in fetched_years
-        }
-
-        added = sorted(set(fetched_by_date) - set(current_in_window))
-        removed = sorted(set(current_in_window) - set(fetched_by_date))
-
-        modified = []
-        for date in sorted(set(current_by_date) & set(fetched_by_date)):
-            cur = current_by_date[date]
-            new = fetched_by_date[date]
-            for field in ("name", "status", "early_close_time"):
-                if cur.get(field) != new.get(field):
-                    modified.append(
-                        f"{date} {field}: {cur.get(field)!r} -> {new.get(field)!r}"
-                    )
-
+        plan = plan_explicit_update(fetched.mic or fetched.code, current,
+                                    [h.to_dict() for h in fetched.holidays])
         changes: List[str] = []
-        if added:
-            preview = ", ".join(added[:5]) + ("..." if len(added) > 5 else "")
-            changes.append(f"Added {len(added)} date(s): {preview}")
-        if removed:
-            preview = ", ".join(removed[:5]) + ("..." if len(removed) > 5 else "")
-            changes.append(f"Removed {len(removed)} date(s): {preview}")
-        if modified:
-            preview = "; ".join(modified[:3]) + ("..." if len(modified) > 3 else "")
-            changes.append(f"Modified {len(modified)} field(s): {preview}")
+        if plan.report_only is None:
+            if plan.added:
+                dates = [r["date"] for r in plan.added]
+                preview = ", ".join(dates[:5]) + ("..." if len(dates) > 5 else "")
+                changes.append(f"Added {len(dates)} date(s): {preview}")
+            if plan.changed:
+                dates = [new["date"] for _, new in plan.changed]
+                preview = ", ".join(dates[:5]) + ("..." if len(dates) > 5 else "")
+                changes.append(f"Changed {len(dates)} date(s): {preview}")
+        return plan.writes, changes
 
-        return bool(changes), changes
-    
     def generate_exchange_json(
         self,
         data: ExchangeData,
         current: Optional[Dict[str, Any]] = None,
         ) -> Dict[str, Any]:
         """
-        Produce the on-disk exchange JSON for a successful fetch.
+        The on-disk exchange JSON for a successful fetch (4e2.3).
 
-        Semantics (Phase 1.1, refined at v2.9.1): the fetcher is the
-        source of truth for ``holidays.explicit`` **for the years the
-        fetched data covers**. Within that window, the existing list
-        is replaced, not merged — deletions propagate, field
-        corrections propagate. Holidays outside the fetched year
-        window are preserved from ``current``, so single-year fetchers
-        (XIST, XMAD, XKUW, XBUD, XWBO, XDFM) do not silently delete
-        future-year data they have no way to reproduce.
+        D1: only holidays.explicit can differ from ``current``; every other
+        key, at top level and inside holidays, is the current file's own
+        value (code, name, mic, timezone, regular_hours, verification, note,
+        confidence, country, country_code, fetcher_status, ...). Rows follow
+        plan_explicit_update (U1-U4, D4, D5, D8). D3: there is no output for
+        an exchange without a current file.
 
-        Fields the fetcher does not produce (``extended_hours``,
-        ``sessions``, ``ad_hoc_closures``, ``recurrence_rules``,
-        ``generation_range``) are preserved from ``current`` when present,
-        otherwise defaulted.
+        Before 4e2.3 this rebuilt the file from a fixed key list, deleting
+        every other key, and replaced the explicit rows of the fetched years
+        with the fetched rows (session 4e2.2, PR #21).
         """
-        # Fetched holidays are authoritative for their own years.
-        # Sort for determinism.
-        fetched = sorted(
-            (h.to_dict() for h in data.holidays),
-            key=lambda e: e["date"],
-        )
-        fetched_years = {h["date"][:4] for h in fetched}
-
-        # Preserve current holidays outside the fetched year window.
-        # A fetcher that returns 2026-only data cannot speak to 2027+
-        # entries, so silence about those years is not a deletion.
-        current_holidays = (current or {}).get("holidays", {})
-        current_explicit = current_holidays.get("explicit", []) or []
-        preserved = [
-            h for h in current_explicit
-            if isinstance(h, dict)
-            and isinstance(h.get("date"), str)
-            and len(h["date"]) >= 4
-            and h["date"][:4] not in fetched_years
-        ]
-
-        explicit = sorted(
-            preserved + fetched,
-            key=lambda e: e["date"],
-        )
-
-        # Preserve recurrence_rules from current if present — fetchers do
-        # not produce them.
-        recurrence_rules = current_holidays.get("recurrence_rules", [])
-
-        def _regular_hours():
-            """The fetched hours, unless the file already dates them.
-
-            A dated list (the hours changed over time) is the maintainer's
-            record and a fetcher only knows today's hours, so the list is
-            kept. If today's hours no longer match its latest entry, say so
-            instead of guessing the date the change took effect.
-            """
-            fetched = {"open": data.regular_open, "close": data.regular_close}
-            existing = (current or {}).get("regular_hours")
-            if isinstance(existing, list) and existing:
-                latest = max(existing, key=lambda e: e["effective_from"])
-                if (latest["open"], latest["close"]) != (fetched["open"], fetched["close"]):
-                    logging.warning(
-                        "%s: fetched regular hours %s-%s differ from the latest dated "
-                        "entry (%s from %s); add a new entry with its effective_from",
-                        data.code, fetched["open"], fetched["close"],
-                        f'{latest["open"]}-{latest["close"]}', latest["effective_from"])
-                return existing
-            return fetched
-
-        def _preserved(key: str, default):
-            if current and key in current:
-                return current[key]
-            return default
-
-        return {
-            "code": data.code,
-            "name": data.name,
-            "mic": data.mic,
-            "timezone": data.timezone,
-            "weekend_days": _preserved("weekend_days", [5, 6]),
-            "regular_hours": _regular_hours(),
-            "extended_hours": _preserved("extended_hours", {}),
-            "sessions": _preserved("sessions", []),
-            "holidays": {
-                "explicit": explicit,
-                "recurrence_rules": recurrence_rules,
-            },
-            "ad_hoc_closures": _preserved("ad_hoc_closures", []),
-            "generation_range": _preserved(
-                "generation_range",
-                [
-                    datetime.now().strftime("%Y-01-01"),
-                    (datetime.now() + timedelta(days=365 * 5)).strftime("%Y-12-31"),
-                ],
-            ),
-        }
+        if current is None:
+            raise ValueError(
+                f"{data.code}: no current file; a new exchange is reported only (D3)")
+        plan = plan_explicit_update(data.mic or data.code, current,
+                                    [h.to_dict() for h in data.holidays])
+        return apply_explicit_plan(current, plan)
 
     def update_exchange(
         self,
@@ -6915,10 +7042,15 @@ class RegistryUpdater:
         # Compare with current
         current_data = self.load_current_exchange(mic)
         has_changes, change_details = self.compare_holidays(current_data, fetched_data)
+        if current_data is not None:
+            self.plans[mic] = plan_explicit_update(
+                mic, current_data, [h.to_dict() for h in fetched_data.holidays])
 
         if current_data is None:
+            # D3 (4e2.3): reported only; no file is created.
             status = FetchStatus.NEW_EXCHANGE
-            message = f"New exchange: {fetcher.name}"
+            message = (f"New exchange: {fetcher.name}; "
+                       f"{len(fetched_data.holidays)} rows fetched, no file written (D3)")
         elif has_changes:
             status = FetchStatus.UPDATED
             message = "; ".join(change_details)
@@ -6933,7 +7065,7 @@ class RegistryUpdater:
             from check_removed_entries import (
                 diff_removals, has_removals, format_removals,
             )
-            merged = self.generate_exchange_json(fetched_data, current_data)
+            merged = apply_explicit_plan(current_data, self.plans[mic])
             removals = diff_removals({mic: current_data}, {mic: merged})
             if has_removals(removals):
                 report = format_removals(removals)
@@ -6942,23 +7074,21 @@ class RegistryUpdater:
                     logger.error(f"  {line}")
                 return FetchStatus.BLOCKED_BY_REMOVAL, report
 
-        # Write if needed
-        if status in [FetchStatus.NEW_EXCHANGE, FetchStatus.UPDATED]:
+        # Write if needed. 4e2.3: only UPDATED writes (D3: a new exchange is
+        # reported only), only holidays.explicit differs (D1), and the file
+        # is written in the repo's canonical form (D2).
+        if status == FetchStatus.UPDATED:
             if not dry_run:
-                # Create backup
-                if current_data is not None:
-                    backup = self.transaction_manager.create_backup(mic)
-                    if backup:
-                        logger.debug(f"Created backup: {backup.name}")
-                
-                # Write new data (merge with existing)
-                exchange_json = self.generate_exchange_json(fetched_data, current_data)
+                backup = self.transaction_manager.create_backup(mic)
+                if backup:
+                    logger.debug(f"Created backup: {backup.name}")
+
+                exchange_json = apply_explicit_plan(current_data, self.plans[mic])
                 output_file = self.exchanges_dir / f"{mic.upper()}.json"
-                
+
                 try:
-                    with open(output_file, 'w') as f:
-                        json.dump(exchange_json, f, indent=2)
-                        f.write('\n')
+                    output_file.write_text(canonical_exchange_json(exchange_json),
+                                           encoding="utf-8")
                     logger.info(f"Wrote {output_file}")
                 except IOError as e:
                     logger.error(f"Failed to write {output_file}: {e}")
@@ -7063,6 +7193,18 @@ class RegistryUpdater:
         
         logger.info(f"\nResults saved to {results_file}")
 
+    def write_summary(self, results: Dict[str, Tuple[FetchStatus, Optional[str]]],
+                      path: Optional[Path] = None) -> Path:
+        """Write the U6 summary (the PR body) and return its path. Default:
+        logs/update-summary.md (logs/ is git-ignored, so the PR action never
+        commits it; .github/workflows/update-exchange.yml reads it as
+        body-path)."""
+        path = Path(path) if path else self.registry_dir / "logs" / "update-summary.md"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(summary_markdown(results, self.plans), encoding="utf-8")
+        logger.info(f"Summary written to {path}")
+        return path
+
 
 def main():
     """Main entry point"""
@@ -7133,6 +7275,11 @@ Examples:
         help='Verbose output',
         action='store_true'
     )
+    parser.add_argument(
+        '--summary-out',
+        help='Where to write the U6 summary (default: logs/update-summary.md)',
+        default=None
+    )
     
     args = parser.parse_args()
     
@@ -7163,6 +7310,7 @@ Examples:
     if args.exchange:
         mic = args.exchange.upper()
         status, message = updater.update_exchange(mic, args.dry_run, args.force)
+        updater.write_summary({mic: (status, message)}, args.summary_out)
         if status in [FetchStatus.FAILED, FetchStatus.VALIDATION_ERROR]:
             sys.exit(1)
         if status == FetchStatus.BLOCKED_BY_REMOVAL:
@@ -7174,6 +7322,7 @@ Examples:
             args.workers
         )
         updater.print_summary(results)
+        updater.write_summary(results, args.summary_out)
         
         # Check for failures
         failures = sum(

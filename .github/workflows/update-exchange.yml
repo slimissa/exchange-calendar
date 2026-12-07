@@ -172,18 +172,10 @@ jobs:
           branch: automated/update-exchange-data
           delete-branch: true
           title: "📅 Automated exchange calendar update"
-          body: |
-            ## Automated Exchange Calendar Update
-
-            ${{ steps.update.outputs.update_exit == '3' && format('⚠️ {0}', steps.blocked.outputs.blocked_summary) || '' }}
-
-            ### Validation
-            - ✅ Schema validation passed
-            - ✅ All tests passed
-            
-            ### Review Checklist
-            - [ ] Verify holiday dates are correct
-            - [ ] Check source URLs are valid
+          # 4e2.3 (U6): the updater's per-MIC summary (added / changed / kept
+          # (not on page) / covered by rule / covered by weekend / refused).
+          # logs/ is git-ignored, so the action does not commit the file.
+          body-path: logs/update-summary.md
           labels: |
             automated
             data-update

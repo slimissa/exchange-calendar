@@ -2039,5 +2039,11 @@
     {"file": "CHANGELOG.md", "contains": "XMAD fetcher reads BME's calendar page after its 2027 rewording"},
     {"file": "exchanges/XMAD.json", "contains": "2027 (4e2.1): BME's 'Stock Exchange Calendar' page"},
     {"file": "tests/cross_language_queries.json", "contains": "is_open_xmad_2027_03_29_1200"}
+  ],
+  "2.43.0": [
+    {"file": "tools/update_from_exchange.py", "contains": "def plan_explicit_update(mic: str, current: Dict[str, Any],"},
+    {"file": ".github/workflows/update-exchange.yml", "contains": "body-path: logs/update-summary.md"},
+    {"file": "tests/test_updater_rules.py"},
+    {"file": "CHANGELOG.md", "contains": "The automated updater writes only `holidays.explicit` and keeps curated rows"}
   ]
 }
