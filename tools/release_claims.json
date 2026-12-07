@@ -2046,6 +2046,8 @@
     {"file": "tests/test_updater_rules.py"},
     {"file": "CHANGELOG.md", "contains": "The automated updater writes only `holidays.explicit` and keeps curated rows"},
     {"file": "tools/update_from_exchange.py", "contains": "_FETCHER_MANIFEST_LOCK = threading.Lock()"},
-    {"file": "tests/test_fetcher_manifest_concurrency.py"}
+    {"file": "tests/test_fetcher_manifest_concurrency.py"},
+    {"file": ".github/workflows/live-fetcher-check.yml", "contains": "STABLE_EXCLUDE: XHKG,XSHG,XNSA,XKUW,XSAU,XSWX,XBUL,XMOS"},
+    {"file": "docs/phase-4f-schema-backlog.md", "contains": "- **XMOS back to the stable live check.**"}
   ]
 }

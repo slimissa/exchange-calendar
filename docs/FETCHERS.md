@@ -200,6 +200,16 @@ years, worse than every other year-specific source in this registry. Format
 is prose, not a table, and gives no per-day holiday name — only a combined
 closure-date list, labeled generically as "Russian Public Holiday."
 
+**CI tier (4e2.3, 2026-12-07): CI-unreachable job, informational.** The
+scheduled live check failed on XMOS as TRANSIENT ("FetchError: Failed to
+fetch MOEX page") in two consecutive runs, 46227206993 (2026-11-29) and
+47612398523 (2026-12-06), which escalates issue #26. XMOS moved from the
+stable (blocking) job to `live-check-ci-unreachable` in
+`.github/workflows/live-fetcher-check.yml` (`STABLE_EXCLUDE`). Its
+`fetcher_status` stays `implemented`, as XSWX's does: the page was not shown
+to refuse GitHub runners, only to fail from them twice. It moves back after
+two consecutive informational passes (backlog, 4e2.3).
+
 <a id="xwbo"></a>
 ## Vienna (XWBO)
 

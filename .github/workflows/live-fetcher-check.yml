@@ -47,6 +47,10 @@ env:
   # and should not fail the job.
   TIER2_MICS_BUILT: 'XTSE,XMAD,XSAU'
   # Tier 3 fetchers built so far (2026-08-29): XDFM, XKUW, XMOS.
+  # XMOS runs in the CI-unreachable job since 4e2.3 (in STABLE_EXCLUDE):
+  # "FetchError: Failed to fetch MOEX page" (TRANSIENT) in two consecutive
+  # scheduled runs, 46227206993 and 47612398523. Move it back to the stable
+  # job after two consecutive informational passes (backlog, 4e2.3).
   TIER3_MICS_BUILT: 'XDFM,XKUW,XMOS'
   # Tier 4 fetchers built so far (2026-08-31): XWBO, XWAR, XPRA, XBUD,
   # XDUB, XBRU, XLIS, XOSL (last four via the shared EuronextFetcher).
@@ -98,7 +102,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-      STABLE_EXCLUDE: XHKG,XSHG,XNSA,XKUW,XSAU,XSWX,XBUL
+      STABLE_EXCLUDE: XHKG,XSHG,XNSA,XKUW,XSAU,XSWX,XBUL,XMOS
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -167,14 +171,14 @@ jobs:
         run: |
           python -m pip install playwright
           python -m playwright install --with-deps chromium
-      - name: Run live fetcher check (XHKG, XSHG, XNSA, XSWX, XBUL)
+      - name: Run live fetcher check (XHKG, XSHG, XNSA, XSWX, XBUL, XMOS)
         continue-on-error: true
         run: |
           set +e
-          python tools/live_fetcher_check.py --only XHKG,XSHG,XNSA,XSWX,XBUL
+          python tools/live_fetcher_check.py --only XHKG,XSHG,XNSA,XSWX,XBUL,XMOS
           rc=$?
           if [ $rc -ne 0 ]; then
-            echo "::warning::CI-unreachable fetchers failed (expected from GitHub runners, or XSWX and XBUL not yet verified from CI): XHKG, XSHG, XNSA, XSWX, XBUL"
+            echo "::warning::CI-unreachable fetchers failed (expected from GitHub runners, or XSWX and XBUL not yet verified from CI; XMOS: MOEX page unreachable from GitHub runners in runs 46227206993 and 47612398523): XHKG, XSHG, XNSA, XSWX, XBUL, XMOS"
           fi
           exit 0
 

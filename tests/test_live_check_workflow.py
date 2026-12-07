@@ -81,3 +81,15 @@ def test_xbul_xist_xswx_are_placed_once():
     stable_exclude = LIVE["jobs"]["live-check-stable"]["env"]["STABLE_EXCLUDE"].split(",")
     assert "XIST" not in stable_exclude  # a stable implemented fetcher
     assert {"XSWX", "XBUL"} <= set(stable_exclude)
+
+
+def test_xmos_runs_in_the_ci_unreachable_job():
+    # 4e2.3 (D9): TRANSIENT in two consecutive scheduled runs
+    # (46227206993, 47612398523); informational until two passes.
+    stable_exclude = LIVE["jobs"]["live-check-stable"]["env"]["STABLE_EXCLUDE"].split(",")
+    assert "XMOS" in stable_exclude
+    runs = "\n".join(s.get("run", "") for s in _steps("live-check-ci-unreachable"))
+    assert "--only XHKG,XSHG,XNSA,XSWX,XBUL,XMOS" in runs
+    assert LIVE["jobs"]["live-check-ci-unreachable"]["continue-on-error"] is True
+    assert sum(t.count("XMOS") for t in tc.tier_lists(LIVE_TEXT)) == 1   # still in one tier
+    assert "46227206993" in LIVE_TEXT and "47612398523" in LIVE_TEXT

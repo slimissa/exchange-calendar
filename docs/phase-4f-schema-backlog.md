@@ -145,6 +145,10 @@ trigger.
   (ADR 0016 R9). (4e2)
 - **API: expose `predicted`.** No wrapper offers predicted-ness as API; the
   stored field passes through only (ADR 0016 R12). (4e2)
+- **XMOS back to the stable live check.** XMOS runs in the informational
+  CI-unreachable job since 2026-12-07 (TRANSIENT "Failed to fetch MOEX page"
+  in runs 46227206993 and 47612398523). Move it back to the stable
+  (blocking) job after two consecutive informational passes. (4e2.3)
 
 ## Phase 4h (backfill without a reference library)
 
