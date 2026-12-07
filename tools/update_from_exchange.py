@@ -22,11 +22,14 @@ from email.policy import default
 import hashlib
 import json
 import logging
+import os
 import pickle
 from pydoc import html, text
 import re
 import shutil
 import sys
+import tempfile
+import threading
 import time
 from abc import ABC, abstractmethod
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -59,6 +62,9 @@ except ImportError:
 _FETCHER_MANIFEST_PATH = (
     Path(__file__).resolve().parent.parent / "fetcher_manifest.json"
 )
+# D6 (4e2.3): one writer at a time. update_all runs fetchers in threads and
+# each successful fetch records itself here.
+_FETCHER_MANIFEST_LOCK = threading.Lock()
 
 try:
     import aiohttp
@@ -395,13 +401,22 @@ class ExchangeFetcher(ABC):
         No-op when the manifest does not exist, when content is not
         bytes, or when FETCHER_MANIFEST_DISABLE is set (the autouse
         test fixture sets it).
+
+        D6 (4e2.3): the read-modify-write runs under _FETCHER_MANIFEST_LOCK,
+        and the new content goes to a unique temporary file in the
+        manifest's directory, renamed over the manifest with os.replace.
+        Before 4e2.3 every thread wrote the one file
+        fetcher_manifest.json.tmp without a lock (PR #21's manifest was
+        not valid JSON).
         """
-        import os
         if os.environ.get("FETCHER_MANIFEST_DISABLE"):
             return
         if not isinstance(content, (bytes, bytearray)):
             return
+        with _FETCHER_MANIFEST_LOCK:
+            self._record_manifest_locked(bytes(content) if content else b"", status)
 
+    def _record_manifest_locked(self, b: bytes, status: str) -> None:
         manifest_path = _FETCHER_MANIFEST_PATH
         if not manifest_path.exists():
             return
@@ -410,7 +425,6 @@ class ExchangeFetcher(ABC):
         except (json.JSONDecodeError, OSError):
             return
 
-        b = bytes(content) if content else b""
         entry = {
             "fetched_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "source_url": self.source_url,
@@ -434,9 +448,22 @@ class ExchangeFetcher(ABC):
                 return
 
         manifest.setdefault("fetches", {})[self.mic] = entry
-        tmp = manifest_path.with_suffix(".json.tmp")
-        tmp.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
-        tmp.replace(manifest_path)
+        fd, tmp_name = tempfile.mkstemp(dir=manifest_path.parent,
+                                        prefix=".fetcher_manifest.", suffix=".tmp")
+        try:
+            with os.fdopen(fd, "w") as f:
+                f.write(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
+                f.flush()
+                os.fsync(f.fileno())
+            # mkstemp creates 0600; keep the manifest's own mode.
+            os.chmod(tmp_name, manifest_path.stat().st_mode & 0o777)
+            os.replace(tmp_name, manifest_path)
+        except BaseException:
+            try:
+                os.unlink(tmp_name)
+            except OSError:
+                pass
+            raise
 
     def __init__(
         self,

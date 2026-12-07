@@ -120,7 +120,7 @@
     "tools/schema_audit.py": "8917e67fb81a5a167888e1aac17bfa6240391f5dc0fd4608192ff83ea30b7bc7",
     "tools/summarize_blocked.py": "f254a99299359c380398b5debe714f77747d967a3543cc39dd6eca0d8a4f6c26",
     "tools/update_facts.py": "8d400d57c73ab9753f53e7f29c173cb381dd5015d18ccfd4b4032ac22e403a23",
-    "tools/update_from_exchange.py": "03e0989e0316728ae04fc3e14d77017af843a154d912fbcf22e56ad4fb9722a1",
+    "tools/update_from_exchange.py": "b23ad99c5bc0a9de00e268da8fa7bfbbe14e8391ccd759d54e48d1f44fd931ce",
     "tools/validate.py": "4611fa93098ebe5ed24e8ddfe06fc806718813902084746afadbe862ef5a0b1d",
     "tools/verify_checksums.py": "ce94243ab814f1f44cb9c35a3aee998a14ced75aaaaf08d8c037d87440beb78d",
     "tools/wrapper_test_counts.py": "56bed51c5502493ad85f05235f4b28709559f23c0c3fd6c15320bcfeb54809c3"

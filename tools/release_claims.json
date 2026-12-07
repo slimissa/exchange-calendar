@@ -2044,6 +2044,8 @@
     {"file": "tools/update_from_exchange.py", "contains": "def plan_explicit_update(mic: str, current: Dict[str, Any],"},
     {"file": ".github/workflows/update-exchange.yml", "contains": "body-path: logs/update-summary.md"},
     {"file": "tests/test_updater_rules.py"},
-    {"file": "CHANGELOG.md", "contains": "The automated updater writes only `holidays.explicit` and keeps curated rows"}
+    {"file": "CHANGELOG.md", "contains": "The automated updater writes only `holidays.explicit` and keeps curated rows"},
+    {"file": "tools/update_from_exchange.py", "contains": "_FETCHER_MANIFEST_LOCK = threading.Lock()"},
+    {"file": "tests/test_fetcher_manifest_concurrency.py"}
   ]
 }
