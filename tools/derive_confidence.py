@@ -26,6 +26,10 @@ Rule (for each year Y appearing in an exchange's explicit holidays):
         level          = "medium"
         note           = "predicted"  if Y > current year
 
+The year-level note "predicted" is not the holiday entry flag `predicted`
+(ADR 0016 R1: a date derived from a rule or a precedent, no notice read);
+both keep their 2.x values (R9).
+
 The schema's confidence.source enum is fetcher | manual | predicted, so a
 backfilled year stays source "manual" and says what it is in `note`.
 

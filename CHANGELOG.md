@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Changed
+
+- `predicted` is described as ADR 0016 defines it (4e3; R1, R11): a date or time derived from a rule or a precedent with no exchange notice for that year read, never verified (R2), on every prediction (R3), held on doubt once past with no notice (R5), with the " (predicted)" name suffix on `true` and not on `false` (R7). The moon-sighting-only wording is gone from `schema.json` and `docs/exchange_schema.md`. Schema 2.3.2 -> 2.3.3, description only: no field, type, default or enum changed, so no exchange file, export or wrapper changes. The README schema badge and schema mentions follow; `tests/test_hours_evidence.py` asserts 2.3.3.
+  - CONTRIBUTING tier 4 links ADR 0016 and states the R5 lifecycle. README's `unpublished` row and `docs/VERIFICATION_CONTRACT.md` say that `unpublished` is a triage verdict about a year, not the entry flag (R1); `docs/exchange_schema.md` and `tools/derive_confidence.py`'s docstring say the same of the year-level confidence note `predicted` (R9). No value is renamed.
+
 ## [2.43.0] - 2026-12-07
 
 ### Fixed

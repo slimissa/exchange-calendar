@@ -201,7 +201,7 @@
               },
               "predicted": {
                 "default": false,
-                "description": "True when this date is a calculated/estimated moon-sighting-dependent date (e.g. Islamic-calendar holidays) that has not yet been confirmed by an official announcement, and may still shift by a day. For backward compatibility, many existing entries instead encode this as a '(predicted)' suffix on `name` rather than this field -- both forms are currently accepted, but new entries should prefer this structured field since it's queryable without string-parsing `name`.",
+                "description": "True when this entry's date or time was derived from a rule or a precedent and no exchange notice for that year has been read (ADR 0016 R1): an Islamic or lunar date computed before the moon is sighted, a holiday projected from a standing rule, a half day projected from an earlier year's notice. It records how the value was produced, not the evidence for it: a predicted entry is never verified (R2), and once its date has passed with no notice read it must be held on doubt in its coverage span (R5). Every prediction carries the field (R3). An entry with predicted: true carries the ' (predicted)' suffix on `name` and an entry with predicted: false does not (R7, tools/validate.py M6; the suffix is retired in v3). An explicit false means the entry was entered from a notice that was read (R6). This flag is not the year-level confidence note 'predicted' and not the divergence-triage verdict 'unpublished' (R1, R9).",
                 "type": "boolean"
               },
               "source_url": {
@@ -899,5 +899,5 @@
   ],
   "title": "Exchange Calendar Entry",
   "type": "object",
-  "version": "2.3.2"
+  "version": "2.3.3"
 }

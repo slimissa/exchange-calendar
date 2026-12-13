@@ -2049,5 +2049,13 @@
     {"file": "tests/test_fetcher_manifest_concurrency.py"},
     {"file": ".github/workflows/live-fetcher-check.yml", "contains": "STABLE_EXCLUDE: XHKG,XSHG,XNSA,XKUW,XSAU,XSWX,XBUL,XMOS"},
     {"file": "docs/phase-4f-schema-backlog.md", "contains": "- **XMOS back to the stable live check.**"}
+  ],
+  "2.43.1": [
+    {"file": "schema.json", "contains": "\"version\": \"2.3.3\""},
+    {"file": "schema.json", "contains": "derived from a rule or a precedent and no exchange notice for that year has been read (ADR 0016 R1)"},
+    {"file": "docs/exchange_schema.md", "contains": "derived from a rule or a precedent and no exchange notice for that year has been read (ADR 0016 R1)"},
+    {"file": "CONTRIBUTING.md", "contains": "with no exchange notice for that year read ([ADR 0016](./docs/decisions/0016-predicted-entries.md) R1)"},
+    {"file": "docs/VERIFICATION_CONTRACT.md", "contains": "a verdict about the year, not the entry flag `predicted`"},
+    {"file": "README.md", "contains": "badge/schema-2.3.3-green"}
   ]
 }

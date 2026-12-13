@@ -27,7 +27,7 @@ These are kinds of evidence, not a ranking. The rules above are applied in the o
 ## What this does not mean
 
 - **Not the exchange's own calendar**, except `source_verified` (and a fetcher behind a `reference_compared` class, which the class does not report).
-- **Not every year.** The comparison covers 2024 to 2029 (session times for six exchanges cover 1990 to 2029). The registry answers only inside `generation_range`, and values for years the exchange has not published are predictions. The six `Historical Holiday` backfills before 2024 are copied from `exchange_calendars` and have no independent check.
+- **Not every year.** The comparison covers 2024 to 2029 (session times for six exchanges cover 1990 to 2029). The registry answers only inside `generation_range`, and its values for years the exchange has not published rest on rules and precedents, not on a notice. A disagreement in such a year is triaged `unpublished`: a verdict about the year, not the entry flag `predicted` ([ADR 0016](./decisions/0016-predicted-entries.md) R1), which marks a single holiday entry derived from a rule or a precedent with no notice read. The six `Historical Holiday` backfills before 2024 are copied from `exchange_calendars` and have no independent check.
 - **Not a date.** `last_checked` is the day the class was derived, not the day the calendar was verified.
 
 A consumer who needs more confidence than the class permits must verify the date independently.

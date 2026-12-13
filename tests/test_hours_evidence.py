@@ -195,7 +195,7 @@ HOURS_SCHEMA = SCHEMA["properties"]["verification"]["properties"]["hours"]
 
 
 def test_schema_version_is_2_3_1():
-    assert SCHEMA["version"] == "2.3.2"
+    assert SCHEMA["version"] == "2.3.3"
 
 
 def test_schema_accepts_good_evidence():

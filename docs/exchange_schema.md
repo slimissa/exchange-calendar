@@ -332,7 +332,7 @@ Array of dated holiday entries.
 | `delayed_open_time` | string | Conditional | `HH:MM` — required when status is `delayed_open` |
 | `source_url` | string | Recommended | Official exchange source |
 | `weekend_exception` | boolean | Optional. Set true when a real, sourced holiday legitimately falls on this exchange's `weekend_days` |
-| `predicted` | boolean | Optional. True when a moon-sighting-dependent date is calculated, not confirmed |
+| `predicted` | boolean | Optional. True when the entry's date or time was derived from a rule or a precedent and no exchange notice for that year has been read (ADR 0016 R1): a lunar date computed before the moon is sighted, a holiday projected from a standing rule, a half day projected from an earlier year's notice. It records how the value was produced, not the evidence: a predicted entry is never verified (R2), and once its date has passed with no notice read it must be held on doubt in its coverage span (R5). Every prediction carries the field (R3). `predicted: true` goes with the ` (predicted)` name suffix and `predicted: false` without it (R7, `tools/validate.py` M6); an explicit `false` means the entry was entered from a notice that was read (R6). Not the year-level confidence note `predicted` and not the triage verdict `unpublished` (R1, R9) |
 
 #### `recurrence_rules` (Optional)
 
@@ -366,7 +366,9 @@ authored (`tools/derive_confidence.py`).
 
 - Keys are four-digit year strings.
 - Values are objects with `source`, `level`, `last_verified` and an
-  optional `note`. No other keys.
+  optional `note`. No other keys. The `note` `predicted` (every year after
+  the current one) and the reserved `source` `predicted` are year-level
+  statements, not the holiday entry flag `predicted` (ADR 0016 R9).
 - `source`: `fetcher`, `manual` or `predicted` (`predicted` is
   reserved, unused).
 - `level`: `high`, `medium` or `low` (`low` is reserved, unused).
