@@ -59,9 +59,9 @@ Every number below comes from a one-line command in the audit that accompanies t
 | **The reference is thinner than it looks** | `pandas_market_calendars` serves 46 of the exchanges both libraries cover straight from `exchange_calendars`. For those, "two references" is one reference counted twice. |
 | **Verification class as a field** | The field is `verification.class` (schema 2.2.0); see [`docs/VERIFICATION_CONTRACT.md`](./docs/VERIFICATION_CONTRACT.md) for the class definitions. The 50 / 24 split is a separate reading of the divergence report; [Section 7](#7-the-coverage-boundary) says how |
 | **Per-year confidence** | 564 exchange-year rows: 560 `medium` (source `manual`), 4 `high` (source `fetcher`: XBUD, XDFM, XIST, XWBO for 2026) |
-| **Divergence** | 62,738 trading days compared, 2024-2029; all available sources agree on 62,465 (99.6%). 273 disagreeing days remain, every one classified: 213 unpublished, 62 library error, 1 convention difference. Unclassified: 0. |
-| **What 99.6% is not** | Agreement with a library is not agreement with the exchange. 213 of the 273 are future dates (2027-2029) the exchange has not published; the registry value there is a prediction. |
-| **Registry errors found by the comparison** | 410 dates across 41 exchanges, recorded in `docs/divergence_triage.json` as `registry_error`, all fixed |
+| **Divergence** | At v2.43.0 ([`docs/DIVERGENCE.md`](./docs/DIVERGENCE.md), regenerated weekly): 73,724 trading days compared, 2024-2029; all available sources agree on 73,440 (99.6%). 284 disagreeing days remain: 184 triaged `unpublished`, 80 library error, 1 convention difference, and 19 held by the exchange's `contradicted_by` (XNSE 2024-11-01; 18 XSHG days of 2027). Unclassified: 0. |
+| **What 99.6% is not** | Agreement with a library is not agreement with the exchange. 184 of the 284 are triaged `unpublished` (one in 2025, the rest in 2027-2029): the exchange has not published that year, and the registry value there rests on a rule or a precedent, not on a notice. The verdict is about the year, not the entry flag `predicted` ([ADR 0016](./docs/decisions/0016-predicted-entries.md) R1). |
+| **Registry errors found by the comparison** | 411 dates across 41 exchanges, recorded in `docs/divergence_triage.json` as `registry_error`, all fixed |
 | **Coverage window** | `generation_range` ends 2029-12-31; it starts in 2010 or earlier for 50 exchanges (XASX, XHKG, XLON, XNAS, XNYS from 1990; XTKS from 1997), in 2021 for XSAU and in 2025 for 23 ([Known limitations](#23-known-limitations)) |
 | **Sessions in the data** | 74 `regular`, 30 `pre_market`, 29 `post_market`, 22 `auction`, 11 `lunch_break` |
 | **Flat exports** | 29 files: 4 SQL (one per dialect, all five tables in each), 20 CSV/TSV (5 tables × 4 dialects), 5 Parquet (one per table) |
@@ -85,7 +85,7 @@ Every trading system, quant library and fintech app keeps its own exchange holid
 
 **Correctness has a boundary, and the registry draws it.** A calendar is a claim, and most of what a calendar claims about is the future. The registry does not say "all 74 exchanges are verified". It says:
 
-- For **50 of 74** exchanges an external reference library has the calendar, and the comparison for 2024-2029 is public in `docs/DIVERGENCE.md`. 30 of those 50 show no disagreement. The other 20 show 273 disagreeing days, each classified.
+- For **50 of 74** exchanges an external reference library has the calendar, and the comparison for 2024-2029 is public in `docs/DIVERGENCE.md`. At v2.43.0, 28 of those 50 show no disagreement. The other 22 show 284 disagreeing days, each covered by a triage verdict or by a `contradicted_by` entry.
 - For **24 of 74** no reference library knows the exchange. There the only checks are the exchange's own published pages (via a fetcher, for nine of them) or manual curation (for the rest).
 - A reference library is not the exchange. The report says so itself: a disagreement does not say which side is right, and nothing in it has been checked against the exchange's calendar unless the triage entry says so.
 
@@ -309,7 +309,7 @@ There are two shapes, and both are committed:
 "generation_range": ["1997-01-01", "2029-12-31"]
 ```
 
-`exchanges/XSAU.json` shows the other unusual case: a Thursday-Friday weekend (`"weekend_days": [4, 5]`) and a predicted Islamic date, `{"date": "2027-03-09", "name": "Eid al-Fitr (predicted)", "predicted": true, "status": "closed"}`.
+`exchanges/XSAU.json` shows the other unusual case: a Friday-Saturday weekend (`"weekend_days": [4, 5]`) and an Islamic holiday entered from the exchange's own page, with an explicit `predicted: false` ([ADR 0016](./docs/decisions/0016-predicted-entries.md) R6): `{"date": "2027-03-09", "name": "Eid al-Fitr Holiday", "predicted": false, "source_url": "https://www.saudiexchange.sa/wps/portal/saudiexchange/about-saudi-exchange/exchange-media-centre/events", "status": "closed"}`. `exchanges/DSMD.json` (the same weekend) still has the date as a prediction, derived with no notice read (R1), so it carries the flag and the name suffix (R7): `{"date": "2027-03-09", "name": "Eid al-Fitr (predicted)", "predicted": true, "source_url": "https://www.qe.com.qa/trading-calendar", "status": "closed"}`.
 
 ### Field reference
 
@@ -326,14 +326,14 @@ Counts are over the 74 exchange files. No top-level field is `null` in any file.
 | `regular_hours` | 74 | An object, or a list of objects with `effective_from` |
 | `sessions` | 74 | List of typed intervals; see [Enums](#enums) |
 | `extended_hours` | 30 | Legacy pre- and post-market block, kept beside `sessions` |
-| `holidays.explicit` | 74 | Dated entries: 6,290 in all (5,823 `closed`, 462 `early_close`, 5 `delayed_open`; 226 flagged `predicted`) |
-| `holidays.recurrence_rules` | 74 | 318 rules in all; see [Enums](#enums) |
+| `holidays.explicit` | 74 | Dated entries: 14,087 in all (13,123 `closed`, 957 `early_close`, 7 `delayed_open`; 296 flagged `predicted`) |
+| `holidays.recurrence_rules` | 74 | 319 rules in all; see [Enums](#enums) |
 | `ad_hoc_closures` | 74 | One-off closures. **Empty in all 74 files today** (0 rows) |
 | `confidence` | 74 | One row per year inside `generation_range`: 564 rows in all |
 
 ### `calendar.json`
 
-`calendar.json` carries one object per exchange, plus a `meta` object with `exchange_count` and `version`. The build step (`tools/build.py`) is a projection with one change to `holidays`: the object holds `explicit` (6,290 entries in all) and `generated` (54 in all, dates `tools/generate_dates.py` derives from recurrence rules), and `recurrence_rules` itself is not carried. The wrappers and every export read this shape.
+`calendar.json` carries one object per exchange, plus a `meta` object with `exchange_count` and `version`. The build step (`tools/build.py`) is a projection with one change to `holidays`: the object holds `explicit` (14,087 entries in all) and `generated` (55 in all, dates `tools/generate_dates.py` derives from recurrence rules), and `recurrence_rules` itself is not carried. The wrappers and every export read this shape.
 
 ### Coverage
 
@@ -348,11 +348,11 @@ Counts are over the 74 exchange files. No top-level field is `null` in any file.
 
 **`weekend_days`**: `[5, 6]` (Saturday-Sunday) or `[4, 5]` (Friday-Saturday: DSMD, XBAH, XCAI, XDHA, XKUW, XMUS, XSAU).
 
-**`holidays.*[].status`**: `closed` (5,823), `early_close` (462), `delayed_open` (5).
+**`holidays.*[].status`**: `closed` (13,123), `early_close` (957), `delayed_open` (7), counted over `holidays.explicit`.
 
 **`sessions[].type`**: `regular`, `pre_market`, `post_market`, `auction`, `lunch_break`.
 
-**`holidays.recurrence_rules[].rule`**: `fixed_date` (186), `easter_offset` (63), `fixed_with_weekend_adjustment` (26), `nth_weekday` (20), `fixed_with_sunday_observance` (13), `fixed_with_thursday_observance` (5), `last_weekday` (5). Rule semantics are in [`docs/recurrence_rules.md`](./docs/recurrence_rules.md).
+**`holidays.recurrence_rules[].rule`**: `fixed_date` (186), `easter_offset` (64), `fixed_with_weekend_adjustment` (26), `nth_weekday` (20), `fixed_with_sunday_observance` (13), `fixed_with_thursday_observance` (5), `last_weekday` (5). Rule semantics are in [`docs/recurrence_rules.md`](./docs/recurrence_rules.md).
 
 **`confidence[year].level`**: `medium` (560) and `high` (4). **`.source`**: `manual` (560) and `fetcher` (4).
 
@@ -403,7 +403,7 @@ A third caveat concerns the **historical backfill**. Six exchanges carry `Histor
 
 ### The limit
 
-A consumer querying a date can read the exchange's `fetcher_status` and the year's `confidence`, and can look the exchange up in the divergence report. A date for an exchange in the 24, or for any year after 2026, has no independent confirmation that this registry can show. For 2027-2029 the registry value is a prediction wherever the exchange has not published; 213 disagreeing days are recorded as `unpublished` with a `recheck_date` for that reason.
+A consumer querying a date can read the exchange's `fetcher_status` and the year's `confidence`, and can look the exchange up in the divergence report. A date for an exchange in the 24, or for any year after 2026, has no independent confirmation that this registry can show. For 2027-2029, wherever the exchange has not published, the registry value rests on a rule or a precedent, not on a notice; at v2.43.0, 184 disagreeing days are triaged `unpublished` with a `recheck_date` for that reason (a verdict about the year, not the entry flag `predicted`).
 
 ### The 74 exchanges
 
@@ -507,17 +507,17 @@ The table is generated by `tools/gen_readme_table.py` (`--check` is in the relea
 
 ### `holidays.explicit`
 
-A dated entry. All 6,290 entries have `status` `closed`, `early_close` or `delayed_open`:
+A dated entry. All 14,087 entries have `status` `closed`, `early_close` or `delayed_open`:
 
 ```json
 { "date": "2026-11-27", "name": "Day after Thanksgiving", "status": "early_close", "early_close_time": "13:00" }
 ```
 
-That is the NYSE entry the wrapper reads: `early_close_time("2026-11-27")` returns `13:00`. A `delayed_open` entry (5 in the registry) carries `delayed_open_time`. An entry can carry `predicted: true` (226 do) and `weekend_exception` for the few days the exchange trades on its weekend.
+That is the NYSE entry the wrapper reads: `early_close_time("2026-11-27")` returns `13:00`. A `delayed_open` entry (7 in the registry) carries `delayed_open_time`. An entry can carry `predicted: true` (296 do: a date or time derived from a rule or a precedent with no exchange notice for that year read, [ADR 0016](./docs/decisions/0016-predicted-entries.md) R1) and `weekend_exception` for the few days the exchange trades on its weekend.
 
 ### `holidays.recurrence_rules`
 
-318 rules, which `tools/build.py` expands with `tools/generate_dates.py` into `holidays.generated` in `calendar.json` (54 entries in all; the exchanges' explicit lists already carry most dated entries inside `generation_range`, and the exporters refuse a date that is both explicit and generated). Example from XNYS:
+319 rules, which `tools/build.py` expands with `tools/generate_dates.py` into `holidays.generated` in `calendar.json` (55 entries in all; the exchanges' explicit lists already carry most dated entries inside `generation_range`, and the exporters refuse a date that is both explicit and generated). Example from XNYS:
 
 ```json
 { "name": "Martin Luther King Jr. Day", "rule": "nth_weekday",
@@ -632,26 +632,28 @@ Parsing a SQL file with a library shows the syntax is plausible. It does not sho
 
 **What it compares.** For each exchange and year, the set of trading days. In the registry a trading day is a date that is not a `weekend_days` day and not a `closed` holiday or ad-hoc closure; `early_close` and `delayed_open` days are trading days, so half days are not disagreements. Only regular working days are compared: weekend dates are skipped for all three sources, because the libraries model one-off weekend sessions (Budget Day, Muhurat) that the registry does not. `--mode sessions` also compares open and close times, half days and the Tokyo lunch break; the weekly workflow runs it for nine exchanges (XNYS, XNAS, XLON, XTKS, XASX, XHKG, XIST, XMAD, XBKK).
 
-**What it reports at v2.23.13.**
+**What it reports at v2.43.0.**
 
-- 62,738 trading days compared across 2024-2029; **62,465 (99.6%)** are days on which every available source agrees.
-- 50 of 74 exchanges have at least one reference library; 24 have none; 30 of the 50 show no disagreement.
-- 273 days still disagree: 22 in 2025, 18 in 2026, 66 in 2027, 85 in 2028, 82 in 2029.
+- 73,724 trading days compared across 2024-2029; **73,440 (99.6%)** are days on which every available source agrees.
+- 50 of 74 exchanges have at least one reference library; 24 have none; 28 of the 50 show no disagreement.
+- 284 days still disagree: 9 in 2024, 20 in 2025, 27 in 2026, 67 in 2027, 78 in 2028, 83 in 2029.
 
 **The two references are mostly one.** `pandas_market_calendars` serves 46 of the exchanges both libraries cover straight from `exchange_calendars`, so for those the "two libraries" are one source counted twice. PMC has its own implementation for XBOM and XNSE only. The report states this in its own header: "effectively the registry is being compared against one reference for the rest." Coverage is also uneven: XNAS and XSGO exist only in `exchange_calendars`; XBOM, XNSE, XSES and XSHG exist only in PMC (and `exchange_calendars` stops at 2026 for XBOM, XSES and XSHG).
 
 **How disagreements are classified.** Every disagreeing date needs a verdict in [`docs/divergence_triage.json`](./docs/divergence_triage.json), which cites the exchange's own publication:
 
-| Verdict | Meaning | Dates |
+| Verdict | Meaning | Dates listed |
 |---------|---------|------:|
-| `registry_error` | The registry was wrong; fixed. The fixed dates no longer appear as disagreements | 410 (41 exchanges) |
-| `library_error` | The registry matches the exchange; the libraries are wrong | 62 |
+| `registry_error` | The registry was wrong; fixed. The fixed dates no longer appear as disagreements | 411 (41 exchanges) |
+| `library_error` | The registry matches the exchange; the libraries are wrong | 91 (16 exchanges) |
 | `convention_difference` | Both defensible; sources use different conventions | 1 |
-| `unpublished` | The exchange or government has not published that year, so the date cannot be checked yet; carries `recheck_date`. A verdict about the year, not the entry flag `predicted` ([ADR 0016](./docs/decisions/0016-predicted-entries.md) R1): the registry's value may be a predicted entry, a date from a recurrence rule or a plain trading day, and only an entry carries the flag | 213 |
+| `unpublished` | The exchange or government has not published that year, so the date cannot be checked yet; carries `recheck_date`. A verdict about the year, not the entry flag `predicted` ([ADR 0016](./docs/decisions/0016-predicted-entries.md) R1): the registry's value may be a predicted entry, a date from a recurrence rule or a plain trading day, and only an entry carries the flag | 198 (16 exchanges) |
 
-Unclassified disagreements are 0 for every year 2025-2029.
+**Dates listed** counts the date strings under each verdict in `docs/divergence_triage.json`, one per string; the triage file lists 198 dates as `unpublished`. A listed date can stop disagreeing (every fixed `registry_error` date, and any date the registry or a library has changed since), so the column does not count disagreeing days. Of the 284 days that disagree at v2.43.0, 184 carry `unpublished`, 80 `library_error` and 1 `convention_difference`. The other 19 carry no verdict; each is held by the exchange's `contradicted_by`, a date the exchange's own source supports against both libraries: XNSE 2024-11-01 and 18 XSHG days of 2027. One date, XSGO 2027-09-17, is listed under two verdicts (`library_error` and `unpublished`); the report shows the later entry, `unpublished`.
 
-**What this means.** The comparison found 410 registry errors, so the 100% rows in the summary are what remains after those fixes, not what the registry started with. Even NYSE had one: Christmas Day 2027 is observed on Friday 24 December and 2028 has no New Year's closure (fixed in 2.23.2). Of the 273 remaining days, 213 cannot be checked until the exchanges publish, and the report ends with that count.
+Unclassified disagreements are 0 for every year 2010-2029 once `contradicted_by` is counted (the report's "Triage coverage 2010-2029" table). The 2024-2029 table counts verdicts only, so it shows the 19 above as unclassified (1 in 2024, 18 in 2027).
+
+**What this means.** The comparison found 411 registry-error dates, so the 100% rows in the summary are what remains after those fixes, not what the registry started with. Even NYSE had one: Christmas Day 2027 is observed on Friday 24 December and 2028 has no New Year's closure (fixed in 2.23.2). Of the 284 days that disagree at v2.43.0, 184 cannot be checked until the exchanges publish.
 
 **Not claimed.** The engine does not run against the exchange itself. A `library_error` verdict is a hand check against a published page, not a program. The engine covers 2024-2029; the 1990-2023 backfill for six exchanges is not compared (see [Section 7](#7-the-coverage-boundary)). `docs/DIVERGENCE.md` is regenerated every Monday 08:00 UTC by the Divergence workflow, which opens a pull request when it changes.
 
@@ -1078,7 +1080,7 @@ Stated plainly, because a calendar is a claim and a claim needs its edges drawn.
 - **24 of 74 exchanges have no reference library.** For 15 of them nothing independent re-reads the dates: XATH, XBAH, XBEY, XCAI, XCAS, XDHA, XJKT, XMUS, XNAI, XTAD, XTUN, DSMD (no fetcher), plus XNSA, XKUW and XBUL (a fetcher that cannot run in CI).
 - **The two references are largely one.** PMC serves 46 of the exchanges both libraries cover from `exchange_calendars`; only XBOM and XNSE are PMC-native.
 - **A reference is not the exchange.** The 99.6% agreement is agreement with libraries. `library_error` verdicts are hand checks against published pages.
-- **213 disagreeing days are predictions** (2027-2029), recorded `unpublished` with a recheck date. They are not errors found; they are claims not yet checkable.
+- **184 disagreeing days (at v2.43.0) are in years the exchange has not published** (one in 2025, the rest in 2027-2029), triaged `unpublished` with a recheck date. The registry value there rests on a rule or a precedent; they are not errors found, they are claims not yet checkable. The verdict is about the year, not the entry flag `predicted` ([ADR 0016](./docs/decisions/0016-predicted-entries.md) R1).
 - **The class is not the 50 / 24 split.** The field is `verification.class` (schema 2.2.0); see [`docs/VERIFICATION_CONTRACT.md`](./docs/VERIFICATION_CONTRACT.md) for the class definitions. The split itself exists only in the divergence report and cannot be queried from the data or any wrapper.
 - **`confidence` is coarse.** 560 of 564 rows are `medium` / `manual` with `last_verified` null; 4 are `high` / `fetcher`. It does not say which dates are verified.
 - **The 2010-2024 backfills come from `exchange_calendars`** (1990-2023 for XNYS, XNAS, XLON, XASX, XHKG; 1997-2023 for XTKS) and are not independently verified, except the dates each exchange's note lists as corrected against its own documents. Every disagreement with the libraries in 2010-2029 is classified in [`docs/DIVERGENCE.md`](./docs/DIVERGENCE.md) (triage verdict or `contradicted_by`); agreement there is still agreement with a library.
@@ -1090,9 +1092,9 @@ Stated plainly, because a calendar is a claim and a claim needs its edges drawn.
   - **XKRX.** KRX's off-hours sessions, 08:00-09:00 and 15:40/16:00-20:00 KST (KRX, Trading Hours, read in session 4b9), are only partly modelled (the registry has 08:30-09:00 and 15:30-16:00): `is_open` / `in_session` return false 08:00-08:29 and 16:00-19:59 KST.
   - **Cause:** a session cannot yet carry a date (nor cross midnight, nor start on a weekend day), so adding one would rewrite every earlier year. Planned fix: "Dated sessions", the first item of Phase 4f ([`docs/phase-4f-schema-backlog.md`](./docs/phase-4f-schema-backlog.md)).
 - **The registry is a snapshot, not a history.** Holidays are not versioned per release; replaying a past state means checking out a tag.
-- **5 fetchers do not run in CI as reliable checks:** XHKG, XNSA and XSHG are CI-unreachable; XKUW and XSAU are blocked (HTTP 403 on 2026-09-17).
+- **8 fetchers do not run in CI as reliable checks** (`STABLE_EXCLUDE` in `.github/workflows/live-fetcher-check.yml`; only informational jobs run them): XHKG, XNSA and XSHG are `ci_unreachable`; XKUW and XSAU are `blocked` (HTTP 403 on 2026-09-17); XBUL is `blocked` (its robots.txt disallows all paths); XSWX (`implemented`, rendered with Playwright) runs only in the CI-unreachable job; XMOS (`implemented`) moved there in 4e2.3 after two consecutive transient failures from GitHub runners.
 - **29 exchanges are blocked** or have no fetcher ([`BLOCKED.md`](./BLOCKED.md)): 7 JS-rendered, 14 bot-walled, 3 PDF-grid, 5 dead-source, none behind a closed API. Of these, 7 were probed with the render fetcher (see [`BLOCKED.md`](./BLOCKED.md) for the per-exchange result); an eighth probe, XSWX, was resolved by it and is no longer blocked. Findings are dated snapshots, not permanent facts.
-- **Predicted Islamic and lunar dates.** 226 explicit entries are flagged `predicted`. Umm al-Qura dates (XSAU) can move by a day when the moon is sighted; ADR 0016 governs them: `tools/validate.py` warns 14 days before a predicted date and fails a past-due one that is not held on doubt.
+- **Predicted entries.** 296 explicit entries are flagged `predicted`: each date or time was derived from a rule or a precedent with no exchange notice for that year read (ADR 0016 R1), for example Islamic and lunar dates that can move by a day when the moon is sighted, holidays projected from a standing rule and half days projected from an earlier year's notice. ADR 0016 governs them: `tools/validate.py` warns 14 days before a predicted date and fails a past-due one that is not held on doubt.
 - **Source URLs expire.** Several sources are year-stamped; `docs/FETCHERS.md` lists them, and the first expiries are 2027-03-31 (XWBO, XBUD, XZAG) and 2027-06-01 (XDFM, XCAI, XMAD URLs).
 - **Only four fetchers have a freshness entry** in `fetcher_manifest.json` (XBUD, XDFM, XIST, XWBO).
 - **Ad-hoc closures are recorded for 7 exchanges** (XBDA, XBKK, XLIM, XRIS, XSGO, XTAI, XZAG) in `ad_hoc_closures`; a future unscheduled closure still needs a release.

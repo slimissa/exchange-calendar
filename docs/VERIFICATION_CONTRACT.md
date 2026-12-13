@@ -22,7 +22,7 @@ These are kinds of evidence, not a ranking. The rules above are applied in the o
 
 ## Compared is not verified
 
-`reference_compared` means we looked. `docs/DIVERGENCE.md` says what we found: at the time of writing 20 of the 50 exchanges with a reference library have at least one disagreement (the report's own line reads "Exchanges with no disagreement: 30 of 50", and it is regenerated every Monday). A disagreement does not say which side is right, and agreement is not confirmation: the two libraries are mostly one source, because `pandas_market_calendars` serves most shared exchanges straight from `exchange_calendars`.
+`reference_compared` means we looked. `docs/DIVERGENCE.md` says what we found: at the time of writing (v2.43.0) 22 of the 50 exchanges with a reference library have at least one disagreement (the report's own line reads "Exchanges with no disagreement: 28 of 50", and it is regenerated every Monday). A disagreement does not say which side is right, and agreement is not confirmation: the two libraries are mostly one source, because `pandas_market_calendars` serves most shared exchanges straight from `exchange_calendars`.
 
 ## What this does not mean
 

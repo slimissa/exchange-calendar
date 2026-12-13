@@ -195,11 +195,15 @@ the exchange's own archives, by hand. Their `generation_range` starts
   - **XKLS 16:50:** Bursa's trading-sessions page and trading manual refuse
     this sandbox; 16:50 (Closing, before Trading at Last 16:50-17:00) rests on
     a search snippet and broker republications, unconfirmed. (4c9, 4c10)
-  - **XNZE 2026-2027 abbreviated days:** NZX's memo "NZX Market Holidays -
-    2025/2027" lists them in an attachment that is robots-blocked
-    (api.nzx.com), and the Hours & Boards table (13:00 closing auction) is
-    client-rendered. The four dates are predicted early closes at 13:00,
-    unconfirmed, `recheck_date` 2026-12-15. (4c10)
+  - **XNZE abbreviated days, 13:00:** the Hours & Boards table (13:00
+    closing auction) is client-rendered, so the 13:00 end rests on a search
+    snippet. (4c10) The dates are settled for 2026: NZX's memo "NZX Market
+    Holidays - 2025/2027" (announcement 463713; its attachment is
+    robots-blocked, saved by the maintainer and read in 4d2) lists 24 and 31
+    December 2026 as abbreviated trading, and the data cites it with no
+    recheck date. 2027-12-24 and 2027-12-31 stay predicted until NZX's next
+    memo. (4e3; until then this line read "2026-2027 ... predicted,
+    unconfirmed, `recheck_date` 2026-12-15")
 - **The 17 disputed days:** XBOM (8) and XNSE (9), held in `contradicted_by`
   (151fc60). The BSE and NSE notices for those days are the primary source.
   The other `contradicted_by` entries (XBUD 4, XMOS 16, XSHG 18) are tracked

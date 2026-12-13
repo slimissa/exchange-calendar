@@ -12,8 +12,15 @@
   "fetchers_ci_unreachable": 3,
   "fetchers_implemented": 42,
   "fetchers_registered": 48,
+  "holidays_explicit": 14087,
+  "holidays_explicit_closed": 13123,
+  "holidays_explicit_delayed_open": 7,
+  "holidays_explicit_early_close": 957,
+  "holidays_generated": 55,
+  "holidays_predicted": 296,
   "parquet_files": 5,
   "sql_files": 4,
   "test_files_count": 74,
-  "tests_total": 6363
+  "tests_total": 6378,
+  "triage_unpublished_dates": 198
 }

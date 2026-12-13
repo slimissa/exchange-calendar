@@ -10,7 +10,10 @@ in the markdown against it, and `--check` here compares it against the tree.
 
 Sources
 -------
-    calendar.json            exchange count and fetcher_status counts
+    calendar.json            exchange count, fetcher_status counts and holiday
+                             entry counts
+    docs/divergence_triage.json
+                             dates triaged `unpublished`
     repository root          *.sql, *.csv, *.tsv and *.parquet export files
     tests/                   per-exchange test files, and the test count from
                              `pytest --collect-only -q`
@@ -37,6 +40,26 @@ Derived facts
                              History verified: every regular_hours entry has
                              `verified` evidence with verified_from equal to its
                              effective_from (schema 2.3.2, 4b3)
+    holidays_explicit        entries in holidays.explicit, all exchanges
+    holidays_explicit_closed, holidays_explicit_early_close,
+    holidays_explicit_delayed_open
+                             those entries by `status`
+    holidays_generated       entries in holidays.generated (dates build.py
+                             expands from recurrence rules)
+    holidays_predicted       explicit entries with `predicted: true` (ADR 0016
+                             R1: derived from a rule or a precedent, no
+                             exchange notice read; session 4e3, R13)
+    triage_unpublished_dates date strings listed in the `dates` of the
+                             docs/divergence_triage.json entries whose verdict
+                             is `unpublished`. Counting rule: one per listed
+                             string, so a date still listed after it stopped
+                             disagreeing still counts. It is not the number of
+                             disagreeing days that docs/DIVERGENCE.md reports
+                             as unpublished (that report is regenerated weekly
+                             from the reference libraries and is not a fact
+                             here). The verdict is about a year, not the entry
+                             flag `predicted` (ADR 0016 R1). Omitted when the
+                             triage file does not exist (minimal test trees).
     tests_total
 
 calendar.json must be current: run tools/build.py first. tests_total comes
@@ -128,6 +151,12 @@ def derive(root: Path = REPO_ROOT, with_tests: bool = True) -> dict:
     def n(pattern: str) -> int:
         return len(list(root.glob(pattern)))
 
+    explicit = [h for ex in exchanges for h in (ex.get("holidays") or {}).get("explicit", [])]
+    generated = [h for ex in exchanges for h in (ex.get("holidays") or {}).get("generated", [])]
+
+    def status(s: str) -> int:
+        return sum(1 for h in explicit if h.get("status") == s)
+
     facts = {
         "csv_tsv_files": n("*.csv") + n("*.tsv"),
         "exchanges_blocked_total": counts["blocked"] + counts["none"],
@@ -138,6 +167,12 @@ def derive(root: Path = REPO_ROOT, with_tests: bool = True) -> dict:
         "exchanges_hours_verified": sum(1 for ex in exchanges if _hours_verified(ex)),
         "exchanges_no_fetcher": counts["none"],
         "exchanges_total": len(exchanges),
+        "holidays_explicit": len(explicit),
+        "holidays_explicit_closed": status("closed"),
+        "holidays_explicit_delayed_open": status("delayed_open"),
+        "holidays_explicit_early_close": status("early_close"),
+        "holidays_generated": len(generated),
+        "holidays_predicted": sum(1 for h in explicit if h.get("predicted") is True),
         "fetchers_blocked": counts["blocked"],
         "fetchers_ci_unreachable": counts["ci_unreachable"],
         "fetchers_implemented": counts["implemented"],
@@ -146,6 +181,14 @@ def derive(root: Path = REPO_ROOT, with_tests: bool = True) -> dict:
         "sql_files": n("*.sql"),
         "test_files_count": n("tests/test_*_holidays.py"),
     }
+    triage_path = root / "docs" / "divergence_triage.json"
+    if triage_path.exists():
+        try:
+            entries = json.loads(triage_path.read_text(encoding="utf-8"))["entries"]
+            facts["triage_unpublished_dates"] = sum(
+                len(e["dates"]) for e in entries if e.get("verdict") == "unpublished")
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            raise FactsError(f"cannot read dates from {triage_path.name}: {exc}") from None
     if with_tests:
         facts["tests_total"] = count_tests(root)
     return dict(sorted(facts.items()))

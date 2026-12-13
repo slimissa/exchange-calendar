@@ -15,6 +15,9 @@ Tests that the prose-versus-facts gate:
        a scanned file contains no claim
     8. The real documents pass against the real docs/facts.json, and every
        default file carries at least one claim
+    9. Holiday entry counts (4e3, ADR 0016 R13): numbers with thousands
+       separators, each phrasing the README uses, and the triage count of
+       `unpublished` dates; a wrong predicted count fails
 
 Run:
     python3 -m pytest tests/test_check_doc_facts.py -v
@@ -160,6 +163,59 @@ class TestTestFiles:
     def test_word_count_is_read(self, tmp_path, capsys):
         root = tree(tmp_path, "Seventy-four exchange test files exist.\n")
         assert run(root, capsys)[0] == 0
+
+
+HOLIDAY_FACTS = {**FACTS, "holidays_explicit": 14087, "holidays_explicit_closed": 13123,
+                 "holidays_explicit_early_close": 957, "holidays_explicit_delayed_open": 7,
+                 "holidays_generated": 55, "holidays_predicted": 296,
+                 "triage_unpublished_dates": 198}
+
+
+class TestHolidayCounts:
+    """Session 4e3 (ADR 0016 R13): the README's holiday entry counts."""
+
+    @pytest.mark.parametrize("token,value", [("14,087", 14087), ("1,234,567", 1234567), ("296", 296)])
+    def test_thousands_separator(self, token, value):
+        assert cdf.to_int(token) == value
+
+    def test_every_phrasing_passes(self, tmp_path, capsys):
+        readme = (
+            "| `holidays.explicit` | 74 | Dated entries: 14,087 in all (13,123 `closed`, 957 `early_close`, "
+            "7 `delayed_open`; 296 flagged `predicted`) |\n"
+            "the object holds `explicit` (14,087 entries in all) and `generated` (55 in all, dates)\n"
+            "**`holidays.*[].status`**: `closed` (13,123), `early_close` (957), `delayed_open` (7).\n"
+            "A dated entry. All 14,087 entries have `status` `closed`.\n"
+            "A `delayed_open` entry (7 in the registry). An entry can carry `predicted: true` (296 do).\n"
+            "into `holidays.generated` in `calendar.json` (55 entries in all; more)\n"
+            "- **Predicted entries.** 296 explicit entries are flagged `predicted`: each.\n"
+            "| `unpublished` | Meaning | 198 (16 exchanges) |\n"
+            "the triage file lists 198 dates as `unpublished`.\n"
+        )
+        code, out, _ = run(tree(tmp_path, readme, HOLIDAY_FACTS), capsys)
+        assert code == 0 and "17 claim(s)" in out
+
+    def test_stale_predicted_count_fails(self, tmp_path, capsys):
+        root = tree(tmp_path, "- **Predicted entries.** 226 explicit entries are flagged `predicted`.\n",
+                    HOLIDAY_FACTS)
+        code, out, _ = run(root, capsys)
+        assert code == 1 and "says 226" in out and "holidays_predicted" in out
+
+    def test_stale_total_with_separator_fails(self, tmp_path, capsys):
+        root = tree(tmp_path, "Dated entries: 6,290 in all.\n", HOLIDAY_FACTS)
+        code, out, _ = run(root, capsys)
+        assert code == 1 and "says 6290" in out and "holidays_explicit" in out
+
+    def test_unpublished_row_is_read_from_the_last_cell(self, tmp_path, capsys):
+        root = tree(tmp_path, "| `unpublished` | Not published; carries `recheck_date` | 213 (16 exchanges) |\n",
+                    HOLIDAY_FACTS)
+        code, out, _ = run(root, capsys)
+        assert code == 1 and "says 213" in out and "triage_unpublished_dates" in out
+
+    def test_other_verdict_rows_are_not_claims(self, tmp_path, capsys):
+        root = tree(tmp_path, "| `library_error` | The libraries are wrong | 91 (16 exchanges) |\n"
+                              "Seventy-four exchange test files exist.\n", HOLIDAY_FACTS)
+        code, out, _ = run(root, capsys)
+        assert code == 0 and "1 claim(s)" in out
 
 
 class TestNotClaims:

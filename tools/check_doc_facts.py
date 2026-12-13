@@ -25,7 +25,11 @@ ninety-nine such as "Seventy-four" or "twenty") in front of or inside it. The
 phrases are listed in CLAIMS below. A bare "N exchanges" is NOT a claim: the
 README also says "67 exchanges" for the Saturday-Sunday week, which is a
 different number. Add a pattern to CLAIMS when you write a new kind of
-countable sentence.
+countable sentence. The holiday entry counts (session 4e3) are also read with
+thousands separators ("14,087"). The README's divergence figures (trading days
+compared, disagreeing days by verdict) come from docs/DIVERGENCE.md, which is
+regenerated weekly from the reference libraries; they are labelled with the
+version they were read at and are not facts here.
 
 Partition check
 ---------------
@@ -86,12 +90,15 @@ for _i, _t in enumerate(_TENS):
 
 # Longest words first so "seventy-four" wins over "seventy".
 NUM = r"(\d+|" + "|".join(sorted((re.escape(w) for w in WORDS), key=len, reverse=True)) + r")"
+# A number written with thousands separators ("14,087") or plain digits.
+NUMC = r"(\d{1,3}(?:,\d{3})+|\d+)"
 TICK = "`"
 
 
 def to_int(token: str) -> int:
     t = token.lower().replace(" ", "-")
-    return int(t) if t.isdigit() else WORDS[t]
+    digits = t.replace(",", "")
+    return int(digits) if digits.isdigit() else WORDS[t]
 
 
 # (fact name, expression over the facts, regex with the number as group 1)
@@ -132,6 +139,32 @@ CLAIMS: list[tuple[str, str, str]] = [
      r"History verified \(ADR 0014\): " + NUM + r" of\b"),
     ("parquet_files", "parquet_files",
      r"\b" + NUM + r" " + TICK + r"exchange_calendar\.TABLE\.parquet" + TICK + r" files"),
+    # Holiday entry counts (session 4e3, ADR 0016 R13).
+    ("holidays_explicit", "holidays_explicit", r"Dated entries: " + NUMC + r" in all\b"),
+    ("holidays_explicit", "holidays_explicit", TICK + r"explicit" + TICK + r" \(" + NUMC + r" entries in all\)"),
+    ("holidays_explicit", "holidays_explicit", r"\bAll " + NUMC + r" entries have " + TICK + r"status" + TICK),
+    ("holidays_explicit_closed", "holidays_explicit_closed", r"\b" + NUMC + r" " + TICK + r"closed" + TICK),
+    ("holidays_explicit_closed", "holidays_explicit_closed", TICK + r"closed" + TICK + r" \(" + NUMC + r"\)"),
+    ("holidays_explicit_early_close", "holidays_explicit_early_close",
+     r"\b" + NUMC + r" " + TICK + r"early_close" + TICK),
+    ("holidays_explicit_early_close", "holidays_explicit_early_close",
+     TICK + r"early_close" + TICK + r" \(" + NUMC + r"\)"),
+    ("holidays_explicit_delayed_open", "holidays_explicit_delayed_open",
+     r"\b" + NUMC + r" " + TICK + r"delayed_open" + TICK),
+    ("holidays_explicit_delayed_open", "holidays_explicit_delayed_open",
+     TICK + r"delayed_open" + TICK + r" (?:entry )?\(" + NUMC + r"(?: in the registry)?\)"),
+    ("holidays_generated", "holidays_generated", TICK + r"generated" + TICK + r" \(" + NUMC + r" in all\b"),
+    ("holidays_generated", "holidays_generated",
+     TICK + r"holidays\.generated" + TICK + r" in " + TICK + r"calendar\.json" + TICK + r" \(" + NUMC + r" entries in all\b"),
+    ("holidays_predicted", "holidays_predicted", r"\b" + NUMC + r" (?:explicit entries are )?flagged " + TICK + r"predicted" + TICK),
+    ("holidays_predicted", "holidays_predicted",
+     TICK + r"predicted: true" + TICK + r" \(" + NUMC + r" do\b"),
+    # Dates listed under the verdict `unpublished` in docs/divergence_triage.json
+    # (one per date string; not the disagreeing days of docs/DIVERGENCE.md).
+    ("triage_unpublished_dates", "triage_unpublished_dates",
+     r"\blists " + NUMC + r" dates as " + TICK + r"unpublished" + TICK),
+    ("triage_unpublished_dates", "triage_unpublished_dates",
+     r"^\| " + TICK + r"unpublished" + TICK + r" \|.*\| " + NUMC + r" \(\d+ exchanges\) \|\s*$"),
 ]
 COMPILED = [(name, expr, re.compile(rx, re.IGNORECASE)) for name, expr, rx in CLAIMS]
 

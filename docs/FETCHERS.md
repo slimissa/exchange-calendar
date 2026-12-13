@@ -26,7 +26,8 @@ Sources that will stop being current on a known trigger, or that already depend 
 | [XIST](#xist) | borsaistanbul.com `equity-market-{year}-holiday-schedule.pdf` | Year-specific URL built from `URL_TEMPLATE`; `fetch()` tries the current year, then the next, and merges what it finds (2026-11-19). A template is skipped by the URL gate; the freshness check in `fetcher_manifest.json` (`max_age_days` 400) still applies | Only if the naming changes: every candidate then 404s and the run FAILs with `SourceMissingError` |
 | [XHKG](#xhkg) | HKEX Stock Connect CSV, URL template `{year}-Calendar_csv_e.csv` | The note says the fetcher tries the current and the next year, and the template may need updating if HKEX changes its naming. The URL gate skips template URLs (warning only) | Confirm the 2027 CSV resolves once published; edit `BASE_PAGE_TEMPLATE` only if the naming changes |
 | [XMOS](#xmos) | moex.com news post (year-specific ID, no predictable pattern) | Each new year's schedule is a new post. No year token, so the URL gate cannot see it | Find the new post each year and update `source_url` |
-| [XMAD](#xmad), [XKUW](#xkuw), [XMEX](#xmex) | Respective exchange pages, `current_year_only = True` | The page shows only the current year, so there is no forward coverage; the page changes each January. XKUW is also blocked (HTTP 403 on 2026-09-17, see its section) | Annual refresh |
+| [XMAD](#xmad) | bolsasymercados.es trading-calendar page, `current_year_only = True` (no code reads it) | The page shows the years BME has set: only the current year until November 2026; since 2026-11-29 (4e2.1) 2026 and 2027, under "2026 Trading Calendar" and "2027 Trading Calendar" headings. A year appears only once BME publishes it | Look for the next year's heading each autumn |
+| [XKUW](#xkuw), [XMEX](#xmex) | Respective exchange pages, `current_year_only = True` | The page shows only the current year, so there is no forward coverage; the page changes each January. XKUW is also blocked (HTTP 403 on 2026-09-17, see its section) | Annual refresh |
 | [XBDA](#xbda) | bsx.com trading-hours-and-holidays page | The note records a table covering 2024 to 2027 | Look for a 2028 table during 2027 |
 | [XTSE](#xtse), [XSAU](#xsau) | tsx.com holiday page; Saudi Exchange table | Point-in-time claims: XTSE "2025 and 2026 both present at verification time"; XSAU "table spanning 2020 to 2029" (moot while XSAU is blocked) | Re-verify before relying on the year range |
 | [XDFM](#xdfm), XCAI, [XMAD](#xmad) | 8 `source_url` fields in `exchanges/*.json` (XDFM x5, XCAI x2, XMAD x1) that cite 2026 documents | URL gate: allowlisted until 2027-06-01 | Re-source, or teach the gate that an entry dated 2026 may cite a 2026 document |
@@ -119,7 +120,9 @@ issues, not actual TSX closures) in the same accordion widget.
 **XMAD note:** bolsasymercados.es gives no holiday names at all — only
 "Nth of Month / Weekday" pairs — and the page the fetcher reads
 (`bolsasymercados.es/en/bme-exchange/trading/trading-calendar.html`) shows
-only the current year, with no multi-year table. BME does publish multi-year
+only the years BME has set, with no multi-year table: the current year until
+November 2026, and 2026 and 2027 since 2026-11-29 (4e2.1), each under a
+"YYYY Trading Calendar" heading. BME does publish multi-year
 calendars elsewhere on `bolsasymercados.es`: its operational
 instructions (Instrucciones Operativas) cover 2022 (53/2021), 2024 (45/2023),
 2025 (52/2024) and 2026 (65/2025), and BLOCKED.md uses them as its tier-1

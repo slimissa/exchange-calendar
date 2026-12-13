@@ -2056,6 +2056,14 @@
     {"file": "docs/exchange_schema.md", "contains": "derived from a rule or a precedent and no exchange notice for that year has been read (ADR 0016 R1)"},
     {"file": "CONTRIBUTING.md", "contains": "with no exchange notice for that year read ([ADR 0016](./docs/decisions/0016-predicted-entries.md) R1)"},
     {"file": "docs/VERIFICATION_CONTRACT.md", "contains": "a verdict about the year, not the entry flag `predicted`"},
-    {"file": "README.md", "contains": "badge/schema-2.3.3-green"}
+    {"file": "README.md", "contains": "badge/schema-2.3.3-green"},
+    {"file": "docs/facts.json", "contains": "\"holidays_predicted\": 296"},
+    {"file": "docs/facts.json", "contains": "\"triage_unpublished_dates\": 198"},
+    {"file": "tools/check_doc_facts.py", "contains": "(\"holidays_predicted\", \"holidays_predicted\""},
+    {"file": "README.md", "contains": "296 explicit entries are flagged `predicted`"},
+    {"file": "README.md", "contains": "the triage file lists 198 dates as `unpublished`"},
+    {"file": "README.md", "contains": "- **8 fetchers do not run in CI as reliable checks**"},
+    {"file": "docs/FETCHERS.md", "contains": "since 2026-11-29 (4e2.1) 2026 and 2027"},
+    {"file": "docs/phase-4f-schema-backlog.md", "contains": "- **XNZE abbreviated days, 13:00:**"}
   ]
 }
