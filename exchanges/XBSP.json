@@ -51,6 +51,276 @@
   "holidays": {
     "explicit": [
       {
+        "date": "2021-01-01",
+        "name": "New Year's Day",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2021-02-15",
+        "name": "Carnival Washington’s birthday",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2021-02-16",
+        "name": "Carnival",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2021-04-02",
+        "name": "Good Friday",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2021-04-21",
+        "name": "Tiradentes Day",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2021-06-03",
+        "name": "Corpus Christi",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2021-09-07",
+        "name": "Independence Day",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2021-10-12",
+        "name": "Our Lady of Aparecida",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2021-11-02",
+        "name": "All Souls Day",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2021-11-15",
+        "name": "Proclamation of the Republic",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2021-12-24",
+        "name": "Christmas Eve",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2021-12-31",
+        "name": "Banks not open to the public but working internally (no trading session on B3)",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2022-02-28",
+        "name": "Carnival",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2022-03-01",
+        "name": "Carnival",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2022-04-15",
+        "name": "Good Friday",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2022-04-21",
+        "name": "Tiradentes Day",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2022-06-16",
+        "name": "Corpus Christi",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2022-09-07",
+        "name": "Independence Day of Brazil",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2022-10-12",
+        "name": "Our Lady of Aparecida",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2022-11-02",
+        "name": "All Souls Day",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2022-11-15",
+        "name": "Proclamation of the Republic",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2022-12-30",
+        "name": "Banks not open to the public but working internally (no trading session on B3)",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2023-02-20",
+        "name": "Carnival",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2023-02-21",
+        "name": "Carnival",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2023-04-07",
+        "name": "Good Friday",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2023-04-21",
+        "name": "Tiradentes Day",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2023-05-01",
+        "name": "Labor day",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2023-06-08",
+        "name": "Corpus Christi",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2023-09-07",
+        "name": "Independence Day of Brazil",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2023-10-12",
+        "name": "Our Lady of Aparecida",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2023-11-02",
+        "name": "All Souls Day",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2023-11-15",
+        "name": "Proclamation of the Republic",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2023-12-25",
+        "name": "Christmas day",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2023-12-29",
+        "name": "Banks not open to the public but working internally (no trading session on B3)",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2024-01-01",
+        "name": "New Year's Day",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2024-02-12",
+        "name": "Carnival",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2024-02-13",
+        "name": "Carnival",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2024-03-29",
+        "name": "Good Friday",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2024-05-01",
+        "name": "Labor Day",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2024-05-30",
+        "name": "Corpus Christi",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2024-11-15",
+        "name": "Proclamation of the Republic",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2024-11-20",
+        "name": "Black Consciousness Day",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2024-12-24",
+        "name": "Banks not open to the public but working internally (no trading session on B3)",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2024-12-25",
+        "name": "Christmas day",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
+        "date": "2024-12-31",
+        "name": "Banks not open to the public but working internally (no trading session on B3)",
+        "source_url": "https://b3.com.br/en_us/solutions/platforms/puma-trading-system/for-members-and-traders/trading-calendar/holidays/",
+        "status": "closed"
+      },
+      {
         "date": "2025-01-01",
         "name": "New Year's Day",
         "source_url": "https://www.b3.com.br/en_us/market-data/trading-calendar/",

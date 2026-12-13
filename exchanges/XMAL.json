@@ -173,9 +173,21 @@
         "status": "closed"
       },
       {
+        "date": "2026-12-24",
+        "name": "Christmas Eve",
+        "source_url": "https://www.borzamalta.com.mt/trading",
+        "status": "closed"
+      },
+      {
         "date": "2026-12-25",
         "name": "Christmas Day",
         "source_url": "https://www.borzamalta.com.mt/trading-calendar",
+        "status": "closed"
+      },
+      {
+        "date": "2026-12-31",
+        "name": "New Year's Eve",
+        "source_url": "https://www.borzamalta.com.mt/trading",
         "status": "closed"
       },
       {
@@ -257,9 +269,21 @@
         "status": "closed"
       },
       {
+        "date": "2027-12-24",
+        "name": "Christmas Eve",
+        "source_url": "https://www.borzamalta.com.mt/trading",
+        "status": "closed"
+      },
+      {
         "date": "2027-12-27",
         "name": "Christmas Day (observed)",
         "source_url": "https://www.borzamalta.com.mt/trading-calendar",
+        "status": "closed"
+      },
+      {
+        "date": "2027-12-31",
+        "name": "New Year's Eve",
+        "source_url": "https://www.borzamalta.com.mt/trading",
         "status": "closed"
       },
       {

@@ -945,6 +945,13 @@
         "status": "closed"
       },
       {
+        "date": "2024-03-28",
+        "name": "Helsinki Exchange Holiday",
+        "note": "Source gives a combined closure-date list per market, not individually named holidays",
+        "source_url": "https://www.nasdaq.com/european-market-activity/trading-hours",
+        "status": "closed"
+      },
+      {
         "date": "2024-03-29",
         "name": "Historical Holiday",
         "source_url": "https://github.com/gerrymanoim/exchange_calendars",
@@ -954,6 +961,13 @@
         "date": "2024-04-01",
         "name": "Historical Holiday",
         "source_url": "https://github.com/gerrymanoim/exchange_calendars",
+        "status": "closed"
+      },
+      {
+        "date": "2024-04-25",
+        "name": "Helsinki Exchange Holiday",
+        "note": "Source gives a combined closure-date list per market, not individually named holidays",
+        "source_url": "https://www.nasdaq.com/european-market-activity/trading-hours",
         "status": "closed"
       },
       {
@@ -969,9 +983,30 @@
         "status": "closed"
       },
       {
+        "date": "2024-05-20",
+        "name": "Helsinki Exchange Holiday",
+        "note": "Source gives a combined closure-date list per market, not individually named holidays",
+        "source_url": "https://www.nasdaq.com/european-market-activity/trading-hours",
+        "status": "closed"
+      },
+      {
+        "date": "2024-06-17",
+        "name": "Helsinki Exchange Holiday",
+        "note": "Source gives a combined closure-date list per market, not individually named holidays",
+        "source_url": "https://www.nasdaq.com/european-market-activity/trading-hours",
+        "status": "closed"
+      },
+      {
         "date": "2024-06-21",
         "name": "Historical Holiday",
         "source_url": "https://github.com/gerrymanoim/exchange_calendars",
+        "status": "closed"
+      },
+      {
+        "date": "2024-08-05",
+        "name": "Helsinki Exchange Holiday",
+        "note": "Source gives a combined closure-date list per market, not individually named holidays",
+        "source_url": "https://www.nasdaq.com/european-market-activity/trading-hours",
         "status": "closed"
       },
       {

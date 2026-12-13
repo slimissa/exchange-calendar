@@ -1367,17 +1367,17 @@
       },
       {
         "date": "2024-01-05",
-        "early_close_time": "13:00",
-        "name": "Historical Early Close",
-        "source_url": "https://github.com/gerrymanoim/exchange_calendars",
-        "status": "early_close"
+        "name": "Stockholm Exchange Holiday",
+        "note": "Source gives a combined closure-date list per market, not individually named holidays",
+        "source_url": "https://www.nasdaq.com/european-market-activity/trading-hours",
+        "status": "closed"
       },
       {
         "date": "2024-03-28",
-        "early_close_time": "13:00",
-        "name": "Historical Early Close",
-        "source_url": "https://github.com/gerrymanoim/exchange_calendars",
-        "status": "early_close"
+        "name": "Stockholm Exchange Holiday",
+        "note": "Source gives a combined closure-date list per market, not individually named holidays",
+        "source_url": "https://www.nasdaq.com/european-market-activity/trading-hours",
+        "status": "closed"
       },
       {
         "date": "2024-03-29",
@@ -1393,10 +1393,10 @@
       },
       {
         "date": "2024-04-30",
-        "early_close_time": "13:00",
-        "name": "Historical Early Close",
-        "source_url": "https://github.com/gerrymanoim/exchange_calendars",
-        "status": "early_close"
+        "name": "Stockholm Exchange Holiday",
+        "note": "Source gives a combined closure-date list per market, not individually named holidays",
+        "source_url": "https://www.nasdaq.com/european-market-activity/trading-hours",
+        "status": "closed"
       },
       {
         "date": "2024-05-01",
@@ -1406,10 +1406,10 @@
       },
       {
         "date": "2024-05-08",
-        "early_close_time": "13:00",
-        "name": "Historical Early Close",
-        "source_url": "https://github.com/gerrymanoim/exchange_calendars",
-        "status": "early_close"
+        "name": "Stockholm Exchange Holiday",
+        "note": "Source gives a combined closure-date list per market, not individually named holidays",
+        "source_url": "https://www.nasdaq.com/european-market-activity/trading-hours",
+        "status": "closed"
       },
       {
         "date": "2024-05-09",
@@ -1431,10 +1431,10 @@
       },
       {
         "date": "2024-11-01",
-        "early_close_time": "13:00",
-        "name": "Historical Early Close",
-        "source_url": "https://github.com/gerrymanoim/exchange_calendars",
-        "status": "early_close"
+        "name": "Stockholm Exchange Holiday",
+        "note": "Source gives a combined closure-date list per market, not individually named holidays",
+        "source_url": "https://www.nasdaq.com/european-market-activity/trading-hours",
+        "status": "closed"
       },
       {
         "date": "2024-12-24",
