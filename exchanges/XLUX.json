@@ -753,6 +753,13 @@
         "status": "closed"
       },
       {
+        "date": "2026-03-26",
+        "name": "Good Friday",
+        "note": "Source page lists very few closures (verified: only 1 for 2026) -- may be genuinely accurate for this listing-focused exchange, or may omit entries rendered client-side. Not confirmed complete.",
+        "source_url": "https://www.luxse.com/trading/opening-hours-and-closing-days",
+        "status": "closed"
+      },
+      {
         "date": "2026-04-03",
         "name": "Good Friday",
         "source_url": "https://www.bourse.lu/trading-calendar",
@@ -772,10 +779,10 @@
       },
       {
         "date": "2026-12-24",
-        "early_close_time": "14:05",
-        "name": "Christmas Eve (early close)",
-        "source_url": "https://luxse.com/trading/opening-hours-and-closing-days",
-        "status": "early_close"
+        "name": "2026 (Christmas Eve) and on Thursday 31 December 2026 (New",
+        "note": "Source page lists very few closures (verified: only 1 for 2026) -- may be genuinely accurate for this listing-focused exchange, or may omit entries rendered client-side. Not confirmed complete.",
+        "source_url": "https://www.luxse.com/trading/opening-hours-and-closing-days",
+        "status": "closed"
       },
       {
         "date": "2026-12-25",
@@ -785,10 +792,10 @@
       },
       {
         "date": "2026-12-31",
-        "early_close_time": "14:05",
-        "name": "New Year's Eve (early close)",
-        "source_url": "https://luxse.com/trading/opening-hours-and-closing-days",
-        "status": "early_close"
+        "name": "2026 (New Year’s Eve), the trading sessions will close at 1",
+        "note": "Source page lists very few closures (verified: only 1 for 2026) -- may be genuinely accurate for this listing-focused exchange, or may omit entries rendered client-side. Not confirmed complete.",
+        "source_url": "https://www.luxse.com/trading/opening-hours-and-closing-days",
+        "status": "closed"
       },
       {
         "date": "2027-01-01",
