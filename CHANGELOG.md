@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Security
+
+- Rust wrapper: `serde_json` 1.0.151 -> 1.0.157 in `wrappers/rust/Cargo.lock` (RUSTSEC-2026-0649, RUSTSEC-2026-0650). Lock-only; `Cargo.toml` unchanged.
+
 ### Changed
 
 - `predicted` is described as ADR 0016 defines it (4e3; R1, R11): a date or time derived from a rule or a precedent with no exchange notice for that year read, never verified (R2), on every prediction (R3), held on doubt once past with no notice (R5), with the " (predicted)" name suffix on `true` and not on `false` (R7). The moon-sighting-only wording is gone from `schema.json` and `docs/exchange_schema.md`. Schema 2.3.2 -> 2.3.3, description only: no field, type, default or enum changed, so no exchange file, export or wrapper changes. The README schema badge and schema mentions follow; `tests/test_hours_evidence.py` asserts 2.3.3.
