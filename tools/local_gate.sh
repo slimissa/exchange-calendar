@@ -110,5 +110,7 @@ ok "JavaScript wrapper tests"
 run bash -c 'cd wrappers/go && go test ./...'
 ok "Go wrapper tests"
 
-run bash -c 'cd wrappers/rust && cargo test --quiet'
+# --locked (4e3): cargo fails instead of rewriting wrappers/rust/Cargo.lock,
+# so a dependency drift turns the gate red rather than dirtying the tree.
+run bash -c 'cd wrappers/rust && cargo test --locked --quiet'
 ok "Rust wrapper tests"

@@ -2064,6 +2064,10 @@
     {"file": "README.md", "contains": "the triage file lists 198 dates as `unpublished`"},
     {"file": "README.md", "contains": "- **8 fetchers do not run in CI as reliable checks**"},
     {"file": "docs/FETCHERS.md", "contains": "since 2026-11-29 (4e2.1) 2026 and 2027"},
-    {"file": "docs/phase-4f-schema-backlog.md", "contains": "- **XNZE abbreviated days, 13:00:**"}
+    {"file": "docs/phase-4f-schema-backlog.md", "contains": "- **XNZE abbreviated days, 13:00:**"},
+    {"file": "tools/local_gate.sh", "contains": "cargo test --locked --quiet"},
+    {"file": "tools/check_cross_language.sh", "contains": "cargo run --locked --quiet --example cross_lang"},
+    {"file": "scripts/release.sh", "contains": "check_no_stray_changes() {"},
+    {"file": "tests/test_release_trap.py", "contains": "def test_stray_change_to_a_tracked_file_stops_the_release(repo):"}
   ]
 }

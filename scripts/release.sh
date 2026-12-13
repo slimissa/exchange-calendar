@@ -174,6 +174,28 @@ check_no_orphan_variables() {
     fi
 }
 
+# 4e3: after the gate and the rebuild, every modified tracked file must be
+# one the release commit stages. `git add` below takes RELEASE_FILES only, so a
+# tracked file the gate or the rebuild changed (a lock file rewritten by a
+# package manager, as on 2026-12-07) would be left out of the release commit
+# with no message. Untracked files are not checked: git add does not take them
+# either, and the gate's caches are ignored.
+check_no_stray_changes() {
+    local changed stray f r staged
+    changed="$(git diff --name-only HEAD --)"
+    stray=""
+    while IFS= read -r f; do
+        [[ -n "$f" ]] || continue
+        staged=0
+        for r in "${RELEASE_FILES[@]}"; do
+            if [[ "$f" == "$r" ]]; then staged=1; break; fi
+        done
+        [[ "$staged" == "1" ]] || stray="${stray:+$stray, }$f"
+    done <<< "$changed"
+    [[ -z "$stray" ]] || die "tracked file(s) changed during the gate or the rebuild and not in the release's staged list: $stray"
+    ok "no tracked file outside the release's staged list changed"
+}
+
 # Every workflow that fires on a push to main must be in POLLED_WORKFLOWS,
 # otherwise the release can be tagged while that workflow is red or still
 # running. *.yml.disabled files are not enumerated. Fails closed: an
@@ -421,6 +443,9 @@ fi
 # read-only, so it runs for real in a dry run too (4b12): a dry run checks
 # the current tree; a release checks the bumped and rebuilt one.
 DRY_RUN=0 bash tools/local_gate.sh "$VERSION"
+
+# Read-only, so it runs in a dry run too (4e3).
+check_no_stray_changes
 
 # ── commit + push ──────────────────────────────────────────────────
 say "Committing release"

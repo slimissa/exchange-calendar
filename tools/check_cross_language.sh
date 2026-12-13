@@ -27,7 +27,8 @@ run_and_capture javascript node tools/cross_lang/run_javascript.js
 
 if [[ -f wrappers/rust/examples/cross_lang.rs ]]; then
     echo "Running Rust runner..."
-    run_and_capture rust bash -c 'cd wrappers/rust && cargo run --quiet --example cross_lang 2>/dev/null'
+    # --locked (4e3): never rewrite wrappers/rust/Cargo.lock from the gate.
+    run_and_capture rust bash -c 'cd wrappers/rust && cargo run --locked --quiet --example cross_lang 2>/dev/null'
 else
     echo "SKIP: Rust runner not present (wrappers/rust/examples/cross_lang.rs)"
 fi

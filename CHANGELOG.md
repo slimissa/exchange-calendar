@@ -15,6 +15,11 @@ All notable changes to this project will be documented in this file.
   - XMAD (L7): `docs/FETCHERS.md` no longer says BME's page shows only the current year; since 2026-11-29 it shows 2026 and 2027. XMAD has its own row in the expiring-sources table.
   - XNZE (L5): the 4f backlog line and ADR 0013's Applied row said the 2026 abbreviated days were predicted with recheck 2026-12-15; NZX's memo 463713, read in 4d2, dates them, and the data cites it with no recheck date. 2027-2029 stay predicted.
 
+### Fixed
+
+- The gate runs cargo with `--locked` (4e3): `cargo test --locked --quiet` in `tools/local_gate.sh` and `cargo run --locked` in `tools/check_cross_language.sh`, so a dependency drift fails the gate instead of rewriting `wrappers/rust/Cargo.lock`. Both commands passed `--locked` at v2.43.0.
+- `scripts/release.sh` refuses stray changes to tracked files (4e3; the 2026-12-07 lock-file incident). After the gate and the rebuild, any modified tracked file outside `RELEASE_FILES` stops the run before the commit, names the files, and the failure trap restores the version sites as before; the stray file is left for inspection. Dry runs check it too. `tests/test_release_trap.py` covers a stub `cargo` rewriting a tracked lock file (release and dry run), two stray files named in one message, an untracked file that does not stop the release, and `--locked` on every cargo line of the gate. README's release steps list the gate's 21 checks (it listed 18) and the new check.
+
 ## [2.43.0] - 2026-12-07
 
 ### Fixed

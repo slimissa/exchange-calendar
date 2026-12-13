@@ -263,3 +263,84 @@ def test_failing_changelog_order_fails_a_dry_run(repo):
     p = release(repo, "1.1.0", dry=True)
     assert p.returncode != 0
     assert "DRY RUN — stopping before commit" not in p.stdout
+
+
+# --- 4e3: stray changes to tracked files, cargo --locked ------------------------
+
+def _cargo_rewrites_lock(r):
+    """A tracked lock file, and a `cargo` stub that rewrites it when the gate
+    runs (the 2026-12-07 shape: a package manager rewriting its lock file)."""
+    write(r["work"] / "wrappers" / "rust" / "Cargo.lock", "# lock v1\n")
+    git(r["work"], "add", "wrappers/rust/Cargo.lock")
+    git(r["work"], "commit", "-q", "-m", "track a lock file")
+    git(r["work"], "push", "-q", "origin", "main")
+    write(r["bin"] / "cargo", "#!/bin/sh\necho '# rewritten' >> Cargo.lock\nexit 0\n", stat.S_IEXEC)
+
+
+def test_stray_change_to_a_tracked_file_stops_the_release(repo):
+    """4e3: a tracked file outside RELEASE_FILES modified during the gate stops
+    the run before the commit, names the file, restores the version sites and
+    leaves history alone."""
+    _cargo_rewrites_lock(repo)
+    before = snapshot(repo)
+    p = release(repo, "1.1.0")
+    assert p.returncode != 0
+    assert "not in the release's staged list: wrappers/rust/Cargo.lock" in p.stderr
+    assert "Committing release" not in p.stdout
+    assert "Restored version sites and artifacts on failure" in p.stderr
+    after = snapshot(repo)
+    assert {k: after[k] for k in ("head", "origin", "log", "version")} == \
+           {k: before[k] for k in ("head", "origin", "log", "version")}
+    # The stray change itself is left in place for the maintainer to inspect.
+    assert after["status"] == "M wrappers/rust/Cargo.lock"
+    assert git(repo["origin"], "tag", "--list") == ""
+
+
+def test_stray_change_fails_a_dry_run(repo):
+    """4e3: the check is read-only, so a dry run runs it too."""
+    _cargo_rewrites_lock(repo)
+    p = release(repo, "1.1.0", dry=True)
+    assert p.returncode != 0
+    assert "wrappers/rust/Cargo.lock" in p.stderr
+    assert "DRY RUN — stopping before commit" not in p.stdout
+
+
+def test_every_stray_file_is_named(repo):
+    """4e3: two stray files, both named; the release files the rebuild
+    rewrites (calendar.json, the wrapper copy, VERSION, README.md) are not."""
+    write(repo["work"] / "notes.txt", "a\n")
+    git(repo["work"], "add", "notes.txt")
+    git(repo["work"], "commit", "-q", "-m", "track notes")
+    git(repo["work"], "push", "-q", "origin", "main")
+    write(repo["work"] / "tools" / "migrate_sessions.py",
+          "open('notes.txt', 'a').write('b')\nopen('tests/test_ok.py', 'a').write('# x')\n")
+    git(repo["work"], "commit", "-q", "-am", "gate touches two tracked files")
+    git(repo["work"], "push", "-q", "origin", "main")
+    p = release(repo, "1.1.0")
+    assert p.returncode != 0
+    assert "not in the release's staged list: notes.txt, tests/test_ok.py" in p.stderr
+    for staged in ("calendar.json", "VERSION", "README.md"):
+        assert staged not in p.stderr.split("staged list:")[1]
+
+
+def test_untracked_files_from_the_gate_do_not_stop_the_release(repo):
+    """4e3: only tracked files are checked; an untracked file the gate leaves
+    (not ignored) is not taken by `git add` either."""
+    write(repo["work"] / "tools" / "migrate_sessions.py", "open('scratch.out', 'w').write('x')\n")
+    git(repo["work"], "commit", "-q", "-am", "gate writes an untracked file")
+    git(repo["work"], "push", "-q", "origin", "main")
+    p = release(repo, "1.1.0")
+    assert p.returncode == 0, p.stdout + p.stderr
+    assert "no tracked file outside the release's staged list changed" in p.stdout
+
+
+def test_cargo_runs_locked_in_the_gate():
+    """4e3: every cargo command the gate runs, directly or through the
+    cross-language runner, passes --locked, so cargo fails instead of
+    rewriting wrappers/rust/Cargo.lock."""
+    for rel in ("tools/local_gate.sh", "tools/check_cross_language.sh"):
+        lines = [l for l in (ROOT / rel).read_text(encoding="utf-8").splitlines()
+                 if "cargo " in l and not l.lstrip().startswith("#")]
+        assert lines, rel
+        for line in lines:
+            assert "--locked" in line, f"{rel}: {line.strip()}"
