@@ -1,0 +1,109 @@
+name: Scheduled checks
+
+# Daily cargo audit of the Rust wrapper's committed lock file (session CI1;
+# the Rule 35 pattern of the sibling registries: committed lock + scheduled
+# audit). RUSTSEC-2026-0649/0650 (serde_json) reached this repository only
+# through a sibling's relay; this workflow is the repository's own check.
+#
+# On the schedule, the audit result goes through tools/cargo_audit_escalate.py:
+# a failing run (a vulnerability, or no report at all) fails the workflow and
+# keeps ONE issue (label `security-audit`, title "Scheduled cargo audit
+# failing") with the advisory IDs and the run URL; the next green scheduled
+# run closes it. The issue body is the only state: no commits from CI.
+# A manual run audits and fails on a vulnerability, without touching issues.
+# Warnings (unmaintained, unsound, yanked) do not fail, as `cargo audit` does
+# not fail on them by default.
+
+on:
+  schedule:
+    - cron: '41 5 * * *'  # daily 05:41 UTC
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # Exact version, installed with --locked (cargo-audit's own lock file).
+  CARGO_AUDIT_VERSION: '0.23.0'
+
+jobs:
+  cargo-audit:
+    name: cargo audit (wrappers/rust/Cargo.lock)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Setup Rust (stable)
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo-audit binary
+        id: cache-cargo-audit
+        uses: actions/cache@v4
+        with:
+          path: ~/.cargo/bin/cargo-audit
+          key: cargo-audit-${{ runner.os }}-${{ env.CARGO_AUDIT_VERSION }}
+
+      - name: Install cargo-audit (pinned)
+        if: steps.cache-cargo-audit.outputs.cache-hit != 'true'
+        run: cargo install --locked cargo-audit --version "$CARGO_AUDIT_VERSION"
+
+      - name: Check the cargo-audit version
+        run: |
+          set -euo pipefail
+          got="$(cargo audit --version)"   # 0.23.0 prints "cargo-audit-audit 0.23.0"
+          echo "$got"
+          [ "${got##* }" = "$CARGO_AUDIT_VERSION" ] \
+            || { echo "::error::expected cargo-audit $CARGO_AUDIT_VERSION, got: $got"; exit 1; }
+
+      - name: Audit (manual run)
+        if: github.event_name != 'schedule'
+        working-directory: wrappers/rust
+        run: cargo audit
+
+      - name: Audit (scheduled)
+        if: github.event_name == 'schedule'
+        working-directory: wrappers/rust
+        # Exit status is decided by the escalation step, not here.
+        run: |
+          set +e
+          cargo audit --json > "$RUNNER_TEMP/audit.json"
+          echo "$?" > "$RUNNER_TEMP/audit-exit"
+          cargo audit || true   # human-readable copy in the log
+          exit 0
+
+      - name: Escalate (one issue, label security-audit)
+        if: github.event_name == 'schedule'
+        run: |
+          set -euo pipefail
+          title="Scheduled cargo audit failing"
+          num="$(gh issue list --label security-audit --state open --limit 20 --json number,title \
+                  --jq ".[] | select(.title == \"$title\") | .number" | head -n1)"
+          if [ -n "$num" ]; then gh issue view "$num" --json body --jq .body > prev-body.md; else : > prev-body.md; fi
+          python3 tools/cargo_audit_escalate.py --audit-json "$RUNNER_TEMP/audit.json" \
+            --exit-code "$(cat "$RUNNER_TEMP/audit-exit")" --previous-body prev-body.md \
+            --body-out body.md --decision-out decision.json --run-url "$RUN_URL"
+          action="$(python3 -c "import json; print(json.load(open('decision.json'))['action'])")"
+          failing="$(python3 -c "import json; print(str(json.load(open('decision.json'))['failing']).lower())")"
+          if [ "$action" = close ] && [ -n "$num" ]; then
+            gh issue close "$num" --comment "Green scheduled cargo audit: $RUN_URL"
+          elif [ "$action" = upsert ]; then
+            gh label create security-audit --color B60205 --description "Scheduled cargo audit" 2>/dev/null || true
+            if [ -n "$num" ]; then
+              gh issue edit "$num" --body-file body.md
+            else
+              gh issue create --title "$title" --label security-audit --body-file body.md
+            fi
+            cat body.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ "$failing" = true ]; then
+            echo "::error::Scheduled cargo audit failing: $(python3 -c "import json; d=json.load(open('decision.json')); print(', '.join(d['advisories']) or 'no report, see the log')")"
+            exit 1
+          fi

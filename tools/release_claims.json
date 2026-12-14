@@ -2078,5 +2078,12 @@
     {"file": "exchanges/XWBO.json", "contains": "Rechecked 2026-12-13 (R-Dec1)"},
     {"file": "exchanges/XJSE.json", "contains": "notices 428/2026 (2026/11/25) to 443/2026 (2026/12/11)"},
     {"file": "tests/test_johannesburg_holidays.py", "contains": "class TestXJSERecheck2026:"}
+  ],
+  "2.43.3": [
+    {"file": ".github/workflows/scheduled-checks.yml", "contains": "- cron: '41 5 * * *'"},
+    {"file": ".github/workflows/scheduled-checks.yml", "contains": "CARGO_AUDIT_VERSION: '0.23.0'"},
+    {"file": ".github/workflows/scheduled-checks.yml", "contains": "run: cargo install --locked cargo-audit --version \"$CARGO_AUDIT_VERSION\""},
+    {"file": "tools/cargo_audit_escalate.py", "contains": "TITLE = \"Scheduled cargo audit failing\""},
+    {"file": "tests/test_scheduled_checks_workflow.py", "contains": "def test_escalation_only_on_schedule():"}
   ]
 }

@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Added
+
+- Daily scheduled cargo audit (CI1; the Rule 35 pattern of the sibling registries: committed lock + scheduled audit). New `.github/workflows/scheduled-checks.yml`: cron 05:41 UTC and manual; `cargo audit` in `wrappers/rust` against the committed `Cargo.lock`, with cargo-audit 0.23.0 installed by `cargo install --locked` and cached by version. On a scheduled failure (a vulnerability, or no report at all) the run fails and keeps one issue, "Scheduled cargo audit failing" with label `security-audit`, listing the advisory IDs and the run URL; the next green scheduled run closes it. New `tools/cargo_audit_escalate.py` (the live check's `live_check_escalate.py` has its own title, label and result format), tested on a trimmed real report of the v2.43.2 lock with serde_json set back to 1.0.151 (`tests/fixtures/cargo_audit_serde_json_1.0.151.json`: RUSTSEC-2026-0649, -0650, -0659). Permissions: `contents: read`, plus `issues: write` for the job. At v2.43.2 the audit finds no vulnerability; it shows 6 warnings that do not fail it (chrono unmaintained RUSTSEC-2026-0543, rustix unsound RUSTSEC-2026-0486, 4 yanked crates).
+
 ## [2.43.2] - 2026-12-14
 
 ### Fixed

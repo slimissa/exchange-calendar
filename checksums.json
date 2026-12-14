@@ -77,6 +77,7 @@
     "exchanges/XZAG.json": "a548946dc34e39907729deb0dcf05b5e9ed0cb2cd60c86c3ebbdb21d99f42a80",
     "schema.json": "63f34abf5af9766cb4ecad05814e920f900745b72833bd15549dcbb88fa5770a",
     "tools/build.py": "d1be6d026737d77779bb13f482369f670bc9185dbc0a52cdaf406a18ee724a1f",
+    "tools/cargo_audit_escalate.py": "3b85a54adea9fcb970a55e25cdbe79bb6c71bf1ad0b2da53c78645304675fb13",
     "tools/check_changelog_order.py": "4dc422915ec17652085695e963c98c3141bbf3f91762a569dd58dc5d77d72052",
     "tools/check_country_codes.py": "3ab402d13e9d94a804ab899e86ed217aa1a65b29fc215d2fae0d9c0d91dd68d1",
     "tools/check_doc_facts.py": "9623ed4f3480f1ef9fbb86303799a7c3bcb430d6ef3d75b60dce308509c28076",
