@@ -149,6 +149,11 @@ trigger.
   CI-unreachable job since 2026-12-07 (TRANSIENT "Failed to fetch MOEX page"
   in runs 46227206993 and 47612398523). Move it back to the stable
   (blocking) job after two consecutive informational passes. (4e2.3)
+- **Dependency audits for the other wrappers.** `scheduled-checks.yml`
+  audits only the Rust lock (cargo audit, CI1). The JavaScript wrapper
+  (`npm audit` on its lock file) and the Go wrapper (`govulncheck`) have no
+  audit yet; add them to the same workflow, with pinned tool versions.
+  Not started. (CI1)
 
 ## Phase 4h (backfill without a reference library)
 

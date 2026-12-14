@@ -98,3 +98,16 @@ def test_push_and_pull_request_audit_blocks():
 
 def test_triggers_are_exactly_these():
     assert set(ON) == {"schedule", "workflow_dispatch", "push", "pull_request"}
+
+
+def test_readme_lists_every_active_workflow():
+    """CI1: README section 17's table and the repository tree name every
+    active workflow, and the count sentence matches."""
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    active = sorted(p.name for p in (ROOT / ".github" / "workflows").glob("*.yml"))
+    words = {5: "Five", 6: "Six", 7: "Seven", 8: "Eight"}
+    assert f"{words[len(active)]} active workflows in [`.github/workflows`]" in readme
+    tree = next(line for line in readme.splitlines() if "├── workflows/" in line)
+    for name in active:
+        assert f"| **`{name}`** |" in readme, name
+        assert name[: -len(".yml")] in tree, name

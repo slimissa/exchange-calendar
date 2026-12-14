@@ -862,7 +862,7 @@ Every check that runs in CI or the release gate, one row each.
 
 ## 17. Continuous integration
 
-Five active workflows in [`.github/workflows`](./.github/workflows) (a sixth, `publish.yml.disabled`, is not enumerated).
+Six active workflows in [`.github/workflows`](./.github/workflows) (a seventh, `publish.yml.disabled`, is not enumerated).
 
 | Workflow | Runs on | Jobs | Guards |
 |----------|---------|------|--------|
@@ -871,14 +871,15 @@ Five active workflows in [`.github/workflows`](./.github/workflows) (a sixth, `p
 | **`update-exchange.yml`** | Sundays 00:00 UTC; manual; push touching `exchanges/**` or the updater | 3: `validate`, `update`, `notify` | Fetches every fetcher and opens a pull request |
 | **`live-fetcher-check.yml`** | Sundays 00:00 UTC; manual | 5: coverage verification, stable fetchers (blocking), CI-unreachable (informational), blocked (informational), summary | A fetcher breaking against its live source |
 | **`divergence.yml`** | Mondays 08:00 UTC; manual | 1 | Regenerates `DIVERGENCE.md` and opens a pull request when it changes |
+| **`scheduled-checks.yml`** | Daily 05:41 UTC; manual; push and pull requests to `main` touching `wrappers/rust/Cargo.lock` or `wrappers/rust/Cargo.toml` | 1: `cargo-audit` | A RustSec advisory against the Rust wrapper's committed `Cargo.lock` (cargo-audit 0.23.0). A scheduled failure keeps one issue, "Scheduled cargo audit failing" (label `security-audit`), closed by the next green scheduled run; on a push or pull request the audit blocks |
 
 ### CI versus the release gate
 
 They differ, and the reasons are structural:
 
-- **CI only:** `check_expiring_sources.py`, `check_doc_facts.py`, the three export `--check` modes, `check_sql_dialects.py`, `verify_checksums.py`. `release.sh` has no database and does not re-run the export checks; it regenerates SQL and Parquet and relies on the pytest run and on CI for the drift checks. The CSV and TSV files carry no version and are not regenerated at release.
+- **CI only:** `check_expiring_sources.py`, `check_doc_facts.py`, the three export `--check` modes, `check_sql_dialects.py`, `verify_checksums.py`, `cargo audit` (`scheduled-checks.yml`; the local gate builds with `--locked` but does not audit). `release.sh` has no database and does not re-run the export checks; it regenerates SQL and Parquet and relies on the pytest run and on CI for the drift checks. The CSV and TSV files carry no version and are not regenerated at release.
 - **Release gate only:** `migrate_sessions.py --check`, `derive_confidence.py --check`, `check_release_claims.py`, `check_cross_language.sh`.
-- **The release waits for `validate.yml` and `rust-verify.yml`**, the two workflows that fire on a push to `main` (`POLLED_WORKFLOWS`). The release poll cannot see the other three, which are scheduled or path-limited.
+- **The release waits for `validate.yml` and `rust-verify.yml`**, the two workflows that fire on a push to `main` (`POLLED_WORKFLOWS`). The release poll cannot see the other four, which are scheduled or path-limited; `scheduled-checks.yml` fires on push only for the two Rust lock files, which a release commit never touches.
 
 ---
 
@@ -1008,7 +1009,7 @@ exchange-calendar/
 │   ├── go/                       # exchange.go, registry.go, session.go, cmd/cross_lang, tests/
 │   └── rust/                     # src/, examples/cross_lang.rs
 └── .github/
-    ├── workflows/                # validate, rust-verify, update-exchange, live-fetcher-check, divergence, publish.yml.disabled
+    ├── workflows/                # validate, rust-verify, update-exchange, live-fetcher-check, divergence, scheduled-checks, publish.yml.disabled
     ├── ISSUE_TEMPLATE/           # 6 files
     ├── PULL_REQUEST_TEMPLATE.md
     └── dependabot.yml
