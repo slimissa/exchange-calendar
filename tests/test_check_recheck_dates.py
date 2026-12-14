@@ -107,7 +107,8 @@ def test_registry_dates_today():
     found = {(r.mic, r.recheck.isoformat()) for r in crd.collect()}
     # XETR 2026-12-15 (4c8, the 2026 final-session time) was cleared in R-Dec1
     # by Deutsche Börse's "Final trading session on 30 December 2026" (14:05).
-    # XJSE 2026-12-15 from 4c8: JSE's December 2026 early-close hotline.
+    # XJSE 2026-12-15 from 4c8: JSE's December 2026 early-close hotline;
+    # renewed to 2026-12-22 in R-Dec1 (no JSE notice found on 2026-12-13).
     # XWBO 2026-12-15 from 4c8: Wiener Börse's 2026 last-trading-day notice;
     # renewed to 2026-12-22 in R-Dec1 (the 2026 holiday schedule gives no hours).
     # XNZE 2026-12-15 (4c10) was cleared in 4d2 by NZX memo 463713.
@@ -115,7 +116,7 @@ def test_registry_dates_today():
     # XBUE 2026-12-31 from 4d.1 (Holy Thursday 2025-04-17), brought forward to
     # 2026-12-22 in 4d2 for the 24 December 2026 13:00 early close it now shares.
     assert found == {("XPRA", "2027-01-04"), ("XDUB", "2027-11-30"),
-                     ("XJSE", "2026-12-15"), ("XWBO", "2026-12-22"),
+                     ("XJSE", "2026-12-22"), ("XWBO", "2026-12-22"),
                      ("XBDA", "2026-12-22"), ("XBUE", "2026-12-22"),
                      # XHKG 2027-02-19 (4b2): the 1990-2011 hours (10:00-16:00),
                      # read only for 2010 (HKEx consultation conclusions).

@@ -361,3 +361,29 @@ class TestXJSEWomensDay2025:
 
     def test_monday_after_saturday_womens_day_trades(self, xjse):
         assert "2025-08-11" not in _closed_weekdays(xjse, 2025)
+
+
+class TestXJSERecheck2026:
+    """R-Dec1: the JSE Market Notices list printed 2026-12-13 (notices
+    428/2026 to 443/2026) has no notice on the 24 and 31 December 2026 hours
+    and does not reach 4 November; no Service Hotline was read. All three
+    dates stay unconfirmed, recheck renewed to 2026-12-22 (within 92 days of
+    verification.last_checked)."""
+
+    def test_three_dates_still_held_on_doubt(self, xjse):
+        span = xjse["verification"]["coverage"]["sources"][1]
+        assert (span["from"], span["to"]) == ("2025-01-01", "2026-12-31")
+        assert span["unconfirmed"] == ["2026-11-04", "2026-12-24", "2026-12-31"]
+        assert span["recheck_date"] == "2026-12-22"
+        assert "unconfirmed" in span["source"]
+
+    def test_values_unchanged(self, explicit_dates):
+        assert explicit_dates["2026-11-04"]["status"] == "closed"
+        for d in ("2026-12-24", "2026-12-31"):
+            e = explicit_dates[d]
+            assert (e["status"], e["early_close_time"]) == ("early_close", "12:00")
+            assert e.get("predicted", False) is False
+
+    def test_note_records_the_recheck(self, xjse):
+        assert "Rechecked 2026-12-13 (R-Dec1)" in xjse["note"]
+        assert "notices 428/2026 (2026/11/25) to 443/2026 (2026/12/11)" in xjse["note"]

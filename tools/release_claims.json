@@ -2075,6 +2075,8 @@
     {"file": "exchanges/XETR.json", "contains": "final-session announcements for 2025 and 2026)"},
     {"file": "tests/test_xetra_holidays.py", "contains": "class TestXETRFinalSession2026:"},
     {"file": "exchanges/XWBO.json", "contains": "\"recheck_date\": \"2026-12-22\""},
-    {"file": "exchanges/XWBO.json", "contains": "Rechecked 2026-12-13 (R-Dec1)"}
+    {"file": "exchanges/XWBO.json", "contains": "Rechecked 2026-12-13 (R-Dec1)"},
+    {"file": "exchanges/XJSE.json", "contains": "notices 428/2026 (2026/11/25) to 443/2026 (2026/12/11)"},
+    {"file": "tests/test_johannesburg_holidays.py", "contains": "class TestXJSERecheck2026:"}
   ]
 }

@@ -11,6 +11,7 @@ All notable changes to this project will be documented in this file.
 ### Changed
 
 - XWBO 30 December 2026 recheck renewed (R-Dec1). Wiener Börse's "Holiday schedule & trading on public holidays on the Vienna Stock Exchange 2026" (saved 2026-12-13) matches the registry's 2026 closures (1 January, 3 April, 6 April, 1 May, 26 October, 24, 25 and 31 December) but gives no hours for 30 December, and no 2026 last-trading-day item was found. The 14:20 early close stays unconfirmed; the span's recheck_date moves from 2026-12-15 to 2026-12-22 (R-Dec2). An unread Eurex circular (080/26) said to report shortened Vienna hours that day is recorded as a lead, not evidence. No registry answer changed.
+- XJSE December 2026 and 4 November recheck renewed (R-Dec1). The JSE client portal's Market Notices list (printed 2026-12-13) shows notices 428/2026 (25 November) to 443/2026 (11 December) and none on the 24 and 31 December 2026 hours; it does not reach 4 November, and no Service Hotline was read. 2026-11-04 (closed), 2026-12-24 and 2026-12-31 (early close 12:00) keep their values and stay unconfirmed; the span's recheck_date moves from 2026-12-15 to 2026-12-22 (R-Dec2). No registry answer changed.
 
 ## [2.43.1] - 2026-12-13
 
