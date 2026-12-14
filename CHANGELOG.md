@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [2.43.2] - 2026-12-14
 
 ### Fixed
 
