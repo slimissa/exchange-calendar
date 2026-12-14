@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Fixed
+
+- XETR 30 December 2026 confirmed at 14:05 (R-Dec1). Deutsche Börse's "Final trading session on 30 December 2026" (linked from the trading-calendar page, saved 2026-12-13) gives the Xetra closing auction call from 2.00 p.m. and "Price determination in the closing auction will take place no earlier than 2.05 p.m.", so the entry stands under ADR 0013 as the note already read 2025. The 2025-2026 coverage span no longer lists 2026-12-30 unconfirmed and drops its recheck_date 2026-12-15. Deutsche Börse's 2026 and 2027 trading calendars and the page's 2027-2031 table match the registry's non-trading days; 2027-12-30 stays predicted (the page: hours "may" differ, a circular to come). No registry answer changed.
+
 ## [2.43.1] - 2026-12-13
 
 ### Security

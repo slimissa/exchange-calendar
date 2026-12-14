@@ -2069,5 +2069,10 @@
     {"file": "tools/check_cross_language.sh", "contains": "cargo run --locked --quiet --example cross_lang"},
     {"file": "scripts/release.sh", "contains": "check_no_stray_changes() {"},
     {"file": "tests/test_release_trap.py", "contains": "def test_stray_change_to_a_tracked_file_stops_the_release(repo):"}
+  ],
+  "2.43.2": [
+    {"file": "exchanges/XETR.json", "contains": "Price determination in the closing auction will take place no earlier than 2.05 p.m."},
+    {"file": "exchanges/XETR.json", "contains": "final-session announcements for 2025 and 2026)"},
+    {"file": "tests/test_xetra_holidays.py", "contains": "class TestXETRFinalSession2026:"}
   ]
 }

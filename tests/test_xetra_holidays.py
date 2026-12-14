@@ -270,3 +270,27 @@ class TestXETRStructure:
         2025-2029; 2010-2024 is the exchange_calendars backfill."""
         window = [d for d, e in explicit_dates.items() if d >= "2025-01-01" and e["status"] == "closed"]
         assert 30 <= len(window) <= 40
+
+class TestXETRFinalSession2026:
+    """R-Dec1: Deutsche Börse's 'Final trading session on 30 December 2026'
+    (saved 2026-12-13) gives the Xetra closing auction call from 2.00 p.m. and
+    price determination 'no earlier than 2.05 p.m.', so 2026-12-30 is a
+    confirmed early close at 14:05 (ADR 0013) and no longer held on doubt."""
+
+    def test_entry_is_14_05_and_not_predicted(self, explicit_dates):
+        e = explicit_dates["2026-12-30"]
+        assert (e["status"], e["early_close_time"]) == ("early_close", "14:05")
+        assert e.get("predicted", False) is False
+
+    def test_span_no_longer_holds_it(self, xetr):
+        span = xetr["verification"]["coverage"]["sources"][1]
+        assert (span["from"], span["to"]) == ("2025-01-01", "2026-12-31")
+        assert "2026-12-30" not in span.get("unconfirmed", [])
+        assert "recheck_date" not in span
+
+    def test_2027_last_trading_day_stays_predicted(self, explicit_dates):
+        e = explicit_dates["2027-12-30"]
+        assert e["predicted"] is True and e["early_close_time"] == "14:05"
+
+    def test_note_quotes_the_announcement(self, xetr):
+        assert "Price determination in the closing auction will take place no earlier than 2.05 p.m." in xetr["note"]

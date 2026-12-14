@@ -100,18 +100,20 @@ def test_one_past_among_several(tmp_path):
 
 
 def test_registry_dates_today():
-    """The registry's own recheck dates (XPRA 2027-01-04, XDUB 2027-11-30,
-    XETR 2026-12-15 from 4c8: the 2026 final-session time) are found, and
+    """The registry's own recheck dates (XPRA 2027-01-04, XDUB 2027-11-30)
+    are found, and
     none had passed on 2026-11-20. XOSL's 2027-03-01 (4c-R5) was removed in
     4c8 when the 2025 and 2027 schedules were read."""
     found = {(r.mic, r.recheck.isoformat()) for r in crd.collect()}
+    # XETR 2026-12-15 (4c8, the 2026 final-session time) was cleared in R-Dec1
+    # by Deutsche Börse's "Final trading session on 30 December 2026" (14:05).
     # XJSE 2026-12-15 from 4c8: JSE's December 2026 early-close hotline.
     # XWBO 2026-12-15 from 4c8: Wiener Börse's 2026 last-trading-day notice.
     # XNZE 2026-12-15 (4c10) was cleared in 4d2 by NZX memo 463713.
     # XRIS 2027-01-31 (4c12) was cleared in 4c13 by the January 2026 bulletin.
     # XBUE 2026-12-31 from 4d.1 (Holy Thursday 2025-04-17), brought forward to
     # 2026-12-22 in 4d2 for the 24 December 2026 13:00 early close it now shares.
-    assert found == {("XPRA", "2027-01-04"), ("XDUB", "2027-11-30"), ("XETR", "2026-12-15"),
+    assert found == {("XPRA", "2027-01-04"), ("XDUB", "2027-11-30"),
                      ("XJSE", "2026-12-15"), ("XWBO", "2026-12-15"),
                      ("XBDA", "2026-12-22"), ("XBUE", "2026-12-22"),
                      # XHKG 2027-02-19 (4b2): the 1990-2011 hours (10:00-16:00),
