@@ -11,6 +11,12 @@ name: Scheduled checks
 # failing") with the advisory IDs and the run URL; the next green scheduled
 # run closes it. The issue body is the only state: no commits from CI.
 # A manual run audits and fails on a vulnerability, without touching issues.
+#
+# Push to main and pull requests to main run the same audit, blocking, but only
+# when wrappers/rust/Cargo.lock or wrappers/rust/Cargo.toml changes (QLF lock
+# policy: audit on push only when the Rust manifest or lock changes). The
+# release commit never touches wrappers/rust, so scripts/release.sh's preflight
+# classifies this workflow as path-filtered and does not poll it.
 # Warnings (unmaintained, unsound, yanked) do not fail, as `cargo audit` does
 # not fail on them by default.
 
@@ -19,6 +25,18 @@ on:
     - cron: '41 5 * * *'  # daily 05:41 UTC
 
   workflow_dispatch:
+
+  push:
+    branches: [main]
+    paths:
+      - 'wrappers/rust/Cargo.lock'
+      - 'wrappers/rust/Cargo.toml'
+
+  pull_request:
+    branches: [main]
+    paths:
+      - 'wrappers/rust/Cargo.lock'
+      - 'wrappers/rust/Cargo.toml'
 
 permissions:
   contents: read
@@ -63,7 +81,7 @@ jobs:
           [ "${got##* }" = "$CARGO_AUDIT_VERSION" ] \
             || { echo "::error::expected cargo-audit $CARGO_AUDIT_VERSION, got: $got"; exit 1; }
 
-      - name: Audit (manual run)
+      - name: Audit (push, pull request, manual run)
         if: github.event_name != 'schedule'
         working-directory: wrappers/rust
         run: cargo audit

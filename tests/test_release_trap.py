@@ -344,3 +344,33 @@ def test_cargo_runs_locked_in_the_gate():
         assert lines, rel
         for line in lines:
             assert "--locked" in line, f"{rel}: {line.strip()}"
+
+
+# --- CI1: the path-filtered scheduled-checks workflow ---------------------------
+
+def test_scheduled_checks_is_path_filtered_and_not_polled(repo):
+    """CI1: scheduled-checks.yml fires on push only for the two Rust lock files,
+    which the release commit never touches: the static preflight accepts it
+    as path-filtered without a POLLED_WORKFLOWS entry. The fixture copies the
+    real workflows directory, so this is the real file."""
+    assert (repo["work"] / ".github" / "workflows" / "scheduled-checks.yml").exists()
+    p = release(repo, "1.1.0", dry=True)
+    assert p.returncode == 0, p.stdout + p.stderr
+    assert "scheduled-checks.yml: push-triggered but path-filtered, cannot fire on release commit" in p.stdout
+    assert "scheduled-checks.yml is polled" not in p.stdout
+
+
+def test_scheduled_checks_would_be_required_if_its_filter_matched_a_release_file(repo):
+    """CI1: the classification is real, not a pass-through: the same workflow
+    with VERSION in its push paths fires on the release commit, and the
+    preflight stops because it is not polled."""
+    wf = repo["work"] / ".github" / "workflows" / "scheduled-checks.yml"
+    text = wf.read_text(encoding="utf-8")
+    text = text.replace("      - 'wrappers/rust/Cargo.toml'\n", "      - 'wrappers/rust/Cargo.toml'\n      - 'VERSION'\n", 1)
+    assert "- 'VERSION'" in text
+    wf.write_text(text, encoding="utf-8")
+    git(repo["work"], "commit", "-q", "-am", "widen the filter")
+    git(repo["work"], "push", "-q", "origin", "main")
+    p = release(repo, "1.1.0", dry=True)
+    assert p.returncode != 0
+    assert "per-push workflow scheduled-checks.yml is not in POLLED_WORKFLOWS" in p.stderr

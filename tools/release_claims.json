@@ -2084,6 +2084,8 @@
     {"file": ".github/workflows/scheduled-checks.yml", "contains": "CARGO_AUDIT_VERSION: '0.23.0'"},
     {"file": ".github/workflows/scheduled-checks.yml", "contains": "run: cargo install --locked cargo-audit --version \"$CARGO_AUDIT_VERSION\""},
     {"file": "tools/cargo_audit_escalate.py", "contains": "TITLE = \"Scheduled cargo audit failing\""},
-    {"file": "tests/test_scheduled_checks_workflow.py", "contains": "def test_escalation_only_on_schedule():"}
+    {"file": "tests/test_scheduled_checks_workflow.py", "contains": "def test_escalation_only_on_schedule():"},
+    {"file": "tests/test_scheduled_checks_workflow.py", "contains": "def test_push_and_pull_request_filtered_to_the_two_rust_files():"},
+    {"file": "tests/test_release_trap.py", "contains": "def test_scheduled_checks_is_path_filtered_and_not_polled(repo):"}
   ]
 }

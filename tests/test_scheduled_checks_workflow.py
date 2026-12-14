@@ -44,7 +44,7 @@ def test_cargo_audit_pinned_and_installed_locked():
 
 
 def test_audit_runs_in_the_rust_wrapper_against_the_committed_lock():
-    for name in ("Audit (manual run)", "Audit (scheduled)"):
+    for name in ("Audit (push, pull request, manual run)", "Audit (scheduled)"):
         s = _step(name)
         assert s["working-directory"] == "wrappers/rust"
         assert "cargo audit" in s["run"]
@@ -57,7 +57,7 @@ def test_escalation_only_on_schedule():
     esc = _step("Escalate (one issue, label security-audit)")
     assert esc["if"] == "github.event_name == 'schedule'"
     assert _step("Audit (scheduled)")["if"] == "github.event_name == 'schedule'"
-    assert _step("Audit (manual run)")["if"] == "github.event_name != 'schedule'"
+    assert _step("Audit (push, pull request, manual run)")["if"] == "github.event_name != 'schedule'"
     # Every step that touches issues is the escalation step.
     for s in STEPS:
         if "gh issue" in s.get("run", ""):
@@ -78,3 +78,23 @@ def test_actions_pinned_like_the_rest_of_the_repo():
     validate = (ROOT / ".github" / "workflows" / "validate.yml").read_text(encoding="utf-8")
     for u in uses:
         assert u in validate, u  # no action the repository does not already use
+
+
+RUST_FILES = ["wrappers/rust/Cargo.lock", "wrappers/rust/Cargo.toml"]
+
+
+def test_push_and_pull_request_filtered_to_the_two_rust_files():
+    for event in ("push", "pull_request"):
+        assert ON[event]["branches"] == ["main"], event
+        assert ON[event]["paths"] == RUST_FILES, event
+        assert "paths-ignore" not in ON[event]
+
+
+def test_push_and_pull_request_audit_blocks():
+    s = _step("Audit (push, pull request, manual run)")
+    assert s["run"] == "cargo audit"  # its exit status fails the job
+    assert "continue-on-error" not in s and "continue-on-error" not in JOB
+
+
+def test_triggers_are_exactly_these():
+    assert set(ON) == {"schedule", "workflow_dispatch", "push", "pull_request"}
