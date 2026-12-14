@@ -55,7 +55,7 @@ def test_audit_runs_in_the_rust_wrapper_against_the_committed_lock():
 
 def test_escalation_only_on_schedule():
     esc = _step("Escalate (one issue, label security-audit)")
-    assert esc["if"] == "github.event_name == 'schedule'"
+    assert esc["if"] == "always() && github.event_name == 'schedule'"
     assert _step("Audit (scheduled)")["if"] == "github.event_name == 'schedule'"
     assert _step("Audit (push, pull request, manual run)")["if"] == "github.event_name != 'schedule'"
     # Every step that touches issues is the escalation step.
@@ -111,3 +111,12 @@ def test_readme_lists_every_active_workflow():
     for name in active:
         assert f"| **`{name}`** |" in readme, name
         assert name[: -len(".yml")] in tree, name
+
+
+def test_escalation_runs_even_when_an_earlier_step_failed():
+    """CI1: always() on the escalation step, and a missing exit-code file
+    (the audit never ran) counts as exit 1, so a broken install opens the
+    issue as "no report" instead of failing silently."""
+    esc = _step("Escalate (one issue, label security-audit)")
+    assert esc["if"].startswith("always() && ")
+    assert '"$(cat "$RUNNER_TEMP/audit-exit" 2>/dev/null || echo 1)"' in esc["run"]

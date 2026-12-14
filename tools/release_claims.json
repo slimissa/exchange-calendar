@@ -2088,6 +2088,7 @@
     {"file": "tests/test_scheduled_checks_workflow.py", "contains": "def test_push_and_pull_request_filtered_to_the_two_rust_files():"},
     {"file": "tests/test_release_trap.py", "contains": "def test_scheduled_checks_is_path_filtered_and_not_polled(repo):"},
     {"file": "README.md", "contains": "| **`scheduled-checks.yml`** | Daily 05:41 UTC; manual;"},
-    {"file": "docs/phase-4f-schema-backlog.md", "contains": "- **Dependency audits for the other wrappers.**"}
+    {"file": "docs/phase-4f-schema-backlog.md", "contains": "- **Dependency audits for the other wrappers.**"},
+    {"file": ".github/workflows/scheduled-checks.yml", "contains": "if: always() && github.event_name == 'schedule'"}
   ]
 }

@@ -98,7 +98,9 @@ jobs:
           exit 0
 
       - name: Escalate (one issue, label security-audit)
-        if: github.event_name == 'schedule'
+        # always(): a scheduled run whose toolchain or cargo-audit install
+        # failed still reaches the issue, as "no report" (exit code 1).
+        if: always() && github.event_name == 'schedule'
         run: |
           set -euo pipefail
           title="Scheduled cargo audit failing"
@@ -106,7 +108,7 @@ jobs:
                   --jq ".[] | select(.title == \"$title\") | .number" | head -n1)"
           if [ -n "$num" ]; then gh issue view "$num" --json body --jq .body > prev-body.md; else : > prev-body.md; fi
           python3 tools/cargo_audit_escalate.py --audit-json "$RUNNER_TEMP/audit.json" \
-            --exit-code "$(cat "$RUNNER_TEMP/audit-exit")" --previous-body prev-body.md \
+            --exit-code "$(cat "$RUNNER_TEMP/audit-exit" 2>/dev/null || echo 1)" --previous-body prev-body.md \
             --body-out body.md --decision-out decision.json --run-url "$RUN_URL"
           action="$(python3 -c "import json; print(json.load(open('decision.json'))['action'])")"
           failing="$(python3 -c "import json; print(str(json.load(open('decision.json'))['failing']).lower())")"
