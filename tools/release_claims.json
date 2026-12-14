@@ -2073,6 +2073,8 @@
   "2.43.2": [
     {"file": "exchanges/XETR.json", "contains": "Price determination in the closing auction will take place no earlier than 2.05 p.m."},
     {"file": "exchanges/XETR.json", "contains": "final-session announcements for 2025 and 2026)"},
-    {"file": "tests/test_xetra_holidays.py", "contains": "class TestXETRFinalSession2026:"}
+    {"file": "tests/test_xetra_holidays.py", "contains": "class TestXETRFinalSession2026:"},
+    {"file": "exchanges/XWBO.json", "contains": "\"recheck_date\": \"2026-12-22\""},
+    {"file": "exchanges/XWBO.json", "contains": "Rechecked 2026-12-13 (R-Dec1)"}
   ]
 }

@@ -8,6 +8,10 @@ All notable changes to this project will be documented in this file.
 
 - XETR 30 December 2026 confirmed at 14:05 (R-Dec1). Deutsche Börse's "Final trading session on 30 December 2026" (linked from the trading-calendar page, saved 2026-12-13) gives the Xetra closing auction call from 2.00 p.m. and "Price determination in the closing auction will take place no earlier than 2.05 p.m.", so the entry stands under ADR 0013 as the note already read 2025. The 2025-2026 coverage span no longer lists 2026-12-30 unconfirmed and drops its recheck_date 2026-12-15. Deutsche Börse's 2026 and 2027 trading calendars and the page's 2027-2031 table match the registry's non-trading days; 2027-12-30 stays predicted (the page: hours "may" differ, a circular to come). No registry answer changed.
 
+### Changed
+
+- XWBO 30 December 2026 recheck renewed (R-Dec1). Wiener Börse's "Holiday schedule & trading on public holidays on the Vienna Stock Exchange 2026" (saved 2026-12-13) matches the registry's 2026 closures (1 January, 3 April, 6 April, 1 May, 26 October, 24, 25 and 31 December) but gives no hours for 30 December, and no 2026 last-trading-day item was found. The 14:20 early close stays unconfirmed; the span's recheck_date moves from 2026-12-15 to 2026-12-22 (R-Dec2). An unread Eurex circular (080/26) said to report shortened Vienna hours that day is recorded as a lead, not evidence. No registry answer changed.
+
 ## [2.43.1] - 2026-12-13
 
 ### Security

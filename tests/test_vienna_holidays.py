@@ -511,3 +511,25 @@ class TestXWBODivergenceRegression:
         }
         assert {d for d in closed if d.startswith("2025")} == OFFICIAL_CLOSED_2025
         assert {d for d in closed if d.startswith("2026")} == OFFICIAL_CLOSED_2026
+
+
+class TestXWBORecheck2026:
+    """R-Dec1: Wiener Börse's 2026 holiday schedule (saved 2026-12-13) gives no
+    hours for 30 December 2026, so the 14:20 early close stays unconfirmed and
+    the span's recheck date is renewed to 2026-12-22 (within 92 days of
+    verification.last_checked)."""
+
+    def test_2026_12_30_still_held_on_doubt(self, xwbo):
+        span = xwbo["verification"]["coverage"]["sources"][1]
+        assert (span["from"], span["to"]) == ("2025-01-01", "2026-12-31")
+        assert span["unconfirmed"] == ["2026-12-30"]
+        assert span["recheck_date"] == "2026-12-22"
+        assert "unconfirmed" in span["source"]
+
+    def test_value_unchanged(self, explicit_dates):
+        e = explicit_dates["2026-12-30"]
+        assert (e["status"], e["early_close_time"]) == ("early_close", "14:20")
+
+    def test_note_records_the_recheck(self, xwbo):
+        assert "Rechecked 2026-12-13 (R-Dec1)" in xwbo["note"]
+        assert "it was not read and is not evidence" in xwbo["note"]
