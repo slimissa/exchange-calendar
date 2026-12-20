@@ -1104,6 +1104,150 @@
         "name": "New Year's Eve",
         "source_url": "https://www.deutsche-boerse.com/en/trading-calendar",
         "status": "closed"
+      },
+      {
+        "date": "2030-01-01",
+        "name": "NewYear'sDay",
+        "source_url": "https://www.cashmarket.deutsche-boerse.com/cash-en/trading/trading-calendar-and-trading-hours",
+        "status": "closed"
+      },
+      {
+        "date": "2030-04-19",
+        "name": "GoodFriday",
+        "source_url": "https://www.cashmarket.deutsche-boerse.com/cash-en/trading/trading-calendar-and-trading-hours",
+        "status": "closed"
+      },
+      {
+        "date": "2030-04-22",
+        "name": "EasterMonday",
+        "source_url": "https://www.cashmarket.deutsche-boerse.com/cash-en/trading/trading-calendar-and-trading-hours",
+        "status": "closed"
+      },
+      {
+        "date": "2030-05-01",
+        "name": "LaborDay",
+        "source_url": "https://www.cashmarket.deutsche-boerse.com/cash-en/trading/trading-calendar-and-trading-hours",
+        "status": "closed"
+      },
+      {
+        "date": "2030-12-24",
+        "name": "ChristmasEve**",
+        "source_url": "https://www.cashmarket.deutsche-boerse.com/cash-en/trading/trading-calendar-and-trading-hours",
+        "status": "closed"
+      },
+      {
+        "date": "2030-12-25",
+        "name": "ChristmasDay",
+        "source_url": "https://www.cashmarket.deutsche-boerse.com/cash-en/trading/trading-calendar-and-trading-hours",
+        "status": "closed"
+      },
+      {
+        "date": "2030-12-26",
+        "name": "BoxingDay",
+        "source_url": "https://www.cashmarket.deutsche-boerse.com/cash-en/trading/trading-calendar-and-trading-hours",
+        "status": "closed"
+      },
+      {
+        "date": "2030-12-31",
+        "name": "NewYear'sEve**",
+        "source_url": "https://www.cashmarket.deutsche-boerse.com/cash-en/trading/trading-calendar-and-trading-hours",
+        "status": "closed"
+      },
+      {
+        "date": "2031-01-01",
+        "name": "NewYear'sDay",
+        "source_url": "https://www.cashmarket.deutsche-boerse.com/cash-en/trading/trading-calendar-and-trading-hours",
+        "status": "closed"
+      },
+      {
+        "date": "2031-04-11",
+        "name": "GoodFriday",
+        "source_url": "https://www.cashmarket.deutsche-boerse.com/cash-en/trading/trading-calendar-and-trading-hours",
+        "status": "closed"
+      },
+      {
+        "date": "2031-04-14",
+        "name": "EasterMonday",
+        "source_url": "https://www.cashmarket.deutsche-boerse.com/cash-en/trading/trading-calendar-and-trading-hours",
+        "status": "closed"
+      },
+      {
+        "date": "2031-05-01",
+        "name": "LaborDay",
+        "source_url": "https://www.cashmarket.deutsche-boerse.com/cash-en/trading/trading-calendar-and-trading-hours",
+        "status": "closed"
+      },
+      {
+        "date": "2031-12-24",
+        "name": "ChristmasEve**",
+        "source_url": "https://www.cashmarket.deutsche-boerse.com/cash-en/trading/trading-calendar-and-trading-hours",
+        "status": "closed"
+      },
+      {
+        "date": "2031-12-25",
+        "name": "ChristmasDay",
+        "source_url": "https://www.cashmarket.deutsche-boerse.com/cash-en/trading/trading-calendar-and-trading-hours",
+        "status": "closed"
+      },
+      {
+        "date": "2031-12-26",
+        "name": "BoxingDay",
+        "source_url": "https://www.cashmarket.deutsche-boerse.com/cash-en/trading/trading-calendar-and-trading-hours",
+        "status": "closed"
+      },
+      {
+        "date": "2031-12-31",
+        "name": "NewYear'sEve**",
+        "source_url": "https://www.cashmarket.deutsche-boerse.com/cash-en/trading/trading-calendar-and-trading-hours",
+        "status": "closed"
+      },
+      {
+        "date": "2032-01-01",
+        "name": "NewYear'sDay",
+        "source_url": "https://www.cashmarket.deutsche-boerse.com/cash-en/trading/trading-calendar-and-trading-hours",
+        "status": "closed"
+      },
+      {
+        "date": "2032-03-26",
+        "name": "GoodFriday",
+        "source_url": "https://www.cashmarket.deutsche-boerse.com/cash-en/trading/trading-calendar-and-trading-hours",
+        "status": "closed"
+      },
+      {
+        "date": "2032-03-29",
+        "name": "EasterMonday",
+        "source_url": "https://www.cashmarket.deutsche-boerse.com/cash-en/trading/trading-calendar-and-trading-hours",
+        "status": "closed"
+      },
+      {
+        "date": "2032-12-24",
+        "name": "ChristmasEve**",
+        "source_url": "https://www.cashmarket.deutsche-boerse.com/cash-en/trading/trading-calendar-and-trading-hours",
+        "status": "closed"
+      },
+      {
+        "date": "2032-12-31",
+        "name": "NewYear'sEve**",
+        "source_url": "https://www.cashmarket.deutsche-boerse.com/cash-en/trading/trading-calendar-and-trading-hours",
+        "status": "closed"
+      },
+      {
+        "date": "2033-04-15",
+        "name": "GoodFriday",
+        "source_url": "https://www.cashmarket.deutsche-boerse.com/cash-en/trading/trading-calendar-and-trading-hours",
+        "status": "closed"
+      },
+      {
+        "date": "2033-04-18",
+        "name": "EasterMonday",
+        "source_url": "https://www.cashmarket.deutsche-boerse.com/cash-en/trading/trading-calendar-and-trading-hours",
+        "status": "closed"
+      },
+      {
+        "date": "2033-12-26",
+        "name": "BoxingDay",
+        "source_url": "https://www.cashmarket.deutsche-boerse.com/cash-en/trading/trading-calendar-and-trading-hours",
+        "status": "closed"
       }
     ],
     "recurrence_rules": [
