@@ -1236,6 +1236,13 @@
         "status": "closed"
       },
       {
+        "date": "2026-01-02",
+        "name": "Nasdaq Riga Trading Holiday",
+        "note": "Source gives no specific holiday name, only 'Trading holiday' as a generic event type",
+        "source_url": "https://nasdaqbaltic.com/statistics/en/calendar?holidays=1",
+        "status": "closed"
+      },
+      {
         "date": "2026-04-03",
         "name": "Good Friday",
         "source_url": "https://www.nasdaqbaltic.com/trading-calendar",
@@ -1263,6 +1270,13 @@
         "date": "2026-05-14",
         "name": "Ascension Day",
         "source_url": "https://www.nasdaqbaltic.com/trading-calendar",
+        "status": "closed"
+      },
+      {
+        "date": "2026-06-22",
+        "name": "Nasdaq Riga Trading Holiday",
+        "note": "Source gives no specific holiday name, only 'Trading holiday' as a generic event type",
+        "source_url": "https://nasdaqbaltic.com/statistics/en/calendar?holidays=1",
         "status": "closed"
       },
       {
