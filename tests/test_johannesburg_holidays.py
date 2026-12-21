@@ -374,7 +374,7 @@ class TestXJSERecheck2026:
         span = xjse["verification"]["coverage"]["sources"][1]
         assert (span["from"], span["to"]) == ("2025-01-01", "2026-12-31")
         assert span["unconfirmed"] == ["2026-11-04", "2026-12-24", "2026-12-31"]
-        assert span["recheck_date"] == "2026-12-22"
+        assert span["recheck_date"] == "2027-01-08"  # renewed again in R-Dec2
         assert "unconfirmed" in span["source"]
 
     def test_values_unchanged(self, explicit_dates):
@@ -387,3 +387,19 @@ class TestXJSERecheck2026:
     def test_note_records_the_recheck(self, xjse):
         assert "Rechecked 2026-12-13 (R-Dec1)" in xjse["note"]
         assert "notices 428/2026 (2026/11/25) to 443/2026 (2026/12/11)" in xjse["note"]
+
+
+class TestXJSERecheckRDec2:
+    """R-Dec2: JSE Market Notice 38025 (JSE Markets Calendar 2026) returned
+    404 on 2026-12-21 and no December 2026 hotline was found. The three
+    dates are not predicted entries (ADR 0016 R5 does not apply): they stay
+    unconfirmed under check 5b with recheck 2027-01-08."""
+
+    def test_renewed(self, xjse, explicit_dates):
+        span = xjse["verification"]["coverage"]["sources"][1]
+        assert span["unconfirmed"] == ["2026-11-04", "2026-12-24", "2026-12-31"]
+        assert span["recheck_date"] == "2027-01-08"
+        assert "Market Notice 38025 returns 404" in span["source"]
+        for d in ("2026-11-04", "2026-12-24", "2026-12-31"):
+            assert "predicted" not in explicit_dates[d]
+        assert "JSE Market Notice 38025, 'JSE Markets Calendar 2026'" in xjse["note"]

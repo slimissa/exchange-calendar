@@ -331,7 +331,11 @@ class TestXBDAChristmas:
         assert entry["early_close_time"] == "14:00"
         assert entry["predicted"] is True
         span = xbda["verification"]["coverage"]["sources"][1]
-        assert "2026-12-24" in span["unconfirmed"] and span["recheck_date"] == "2026-12-22"
+        assert "2026-12-24" in span["unconfirmed"]
+        # 2026-12-22 until R-Dec2 (no BSX 2026 festive notice found 2026-12-21);
+        # held on doubt (ADR 0016 R5(d)): at most 30 days after 24 December.
+        assert span["recheck_date"] == "2027-01-08"
+        assert "unconfirmed" in span["source"] and "R-Dec2" in span["source"]
 
     def test_christmas_day_2025(self, explicit_dates):
         """Dec 25, 2025 is Thursday."""

@@ -2095,6 +2095,9 @@
     {"file": "exchanges/XBUE.json", "contains": "\"recheck_date\": \"2027-01-08\""},
     {"file": "exchanges/XBUE.json", "contains": "Rechecked 2026-12-21 (R-Dec2)"},
     {"file": "exchanges/XBUE.json", "contains": "R-Dec2 (2026-12-21): not re-read in this session"},
-    {"file": "tests/test_buenos_aires_holidays.py", "contains": "class TestXBUERecheckRDec2:"}
+    {"file": "tests/test_buenos_aires_holidays.py", "contains": "class TestXBUERecheckRDec2:"},
+    {"file": "exchanges/XBDA.json", "contains": "no BSX 2026 festive-hours notice found (rechecked 2026-12-21, R-Dec2)"},
+    {"file": "exchanges/XWBO.json", "contains": "2026-12-21, R-Dec2: no Wiener Börse 2026 last-trading-day item found"},
+    {"file": "exchanges/XJSE.json", "contains": "JSE Market Notice 38025 returns 404"}
   ]
 }

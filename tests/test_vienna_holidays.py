@@ -523,7 +523,7 @@ class TestXWBORecheck2026:
         span = xwbo["verification"]["coverage"]["sources"][1]
         assert (span["from"], span["to"]) == ("2025-01-01", "2026-12-31")
         assert span["unconfirmed"] == ["2026-12-30"]
-        assert span["recheck_date"] == "2026-12-22"
+        assert span["recheck_date"] == "2027-01-08"  # renewed again in R-Dec2
         assert "unconfirmed" in span["source"]
 
     def test_value_unchanged(self, explicit_dates):
@@ -533,3 +533,15 @@ class TestXWBORecheck2026:
     def test_note_records_the_recheck(self, xwbo):
         assert "Rechecked 2026-12-13 (R-Dec1)" in xwbo["note"]
         assert "it was not read and is not evidence" in xwbo["note"]
+
+
+class TestXWBORecheckRDec2:
+    """R-Dec2: no Wiener Börse 'last trading day 30 December 2026' item was
+    found on 2026-12-21; 14:20 stays unconfirmed, recheck 2027-01-08."""
+
+    def test_renewed(self, xwbo, explicit_dates):
+        span = xwbo["verification"]["coverage"]["sources"][1]
+        assert (span["unconfirmed"], span["recheck_date"]) == (["2026-12-30"], "2027-01-08")
+        assert "2026-12-21, R-Dec2" in span["source"] and "unconfirmed" in span["source"]
+        assert explicit_dates["2026-12-30"]["early_close_time"] == "14:20"
+        assert "Rechecked 2026-12-21 (R-Dec2)" in xwbo["note"]

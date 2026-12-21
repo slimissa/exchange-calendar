@@ -108,17 +108,20 @@ def test_registry_dates_today():
     # XETR 2026-12-15 (4c8, the 2026 final-session time) was cleared in R-Dec1
     # by Deutsche Börse's "Final trading session on 30 December 2026" (14:05).
     # XJSE 2026-12-15 from 4c8: JSE's December 2026 early-close hotline;
-    # renewed to 2026-12-22 in R-Dec1 (no JSE notice found on 2026-12-13).
+    # renewed to 2026-12-22 in R-Dec1 (no JSE notice found on 2026-12-13), and
+    # to 2027-01-08 in R-Dec2 (Market Notice 38025 404, no hotline found).
     # XWBO 2026-12-15 from 4c8: Wiener Börse's 2026 last-trading-day notice;
-    # renewed to 2026-12-22 in R-Dec1 (the 2026 holiday schedule gives no hours).
+    # renewed to 2026-12-22 in R-Dec1 (the 2026 holiday schedule gives no hours),
+    # and to 2027-01-08 in R-Dec2 (no Wiener Börse 2026 item found).
+    # XBDA 2026-12-22 (4c11) renewed to 2027-01-08 in R-Dec2 (no BSX notice).
     # XNZE 2026-12-15 (4c10) was cleared in 4d2 by NZX memo 463713.
     # XRIS 2027-01-31 (4c12) was cleared in 4c13 by the January 2026 bulletin.
     # XBUE 2026-12-31 from 4d.1 (Holy Thursday 2025-04-17), brought forward to
     # 2026-12-22 in 4d2 for the 24 December 2026 13:00 early close it now shares;
     # R-Dec2 renewed the span to 2027-01-08 and the 2010 hours item to 2027-02-19.
     assert found == {("XPRA", "2027-01-04"), ("XDUB", "2027-11-30"),
-                     ("XJSE", "2026-12-22"), ("XWBO", "2026-12-22"),
-                     ("XBDA", "2026-12-22"), ("XBUE", "2027-01-08"),
+                     ("XJSE", "2027-01-08"), ("XWBO", "2027-01-08"),
+                     ("XBDA", "2027-01-08"), ("XBUE", "2027-01-08"),
                      ("XBUE", "2027-02-19"),
                      # XHKG 2027-02-19 (4b2): the 1990-2011 hours (10:00-16:00),
                      # read only for 2010 (HKEx consultation conclusions).
