@@ -4,8 +4,8 @@
     {
       "mic": "XNSE",
       "added": "2026-11-28",
-      "expires": "2026-12-28",
-      "reason": "Official hours could not be read: the market-timings page renders by script and prints empty, and the circular archive denies access from the maintainer's connection. 30 days, not 70: the registry close is suspected stale.",
+      "expires": "2027-01-27",
+      "reason": "Official hours could not be read: the market-timings page renders by script and prints empty, and the circular archive denies access from the maintainer's connection. 30 days, not 70: the registry close is suspected stale. Renewed 30 days on 2026-12-21 (R-Dec2), expires 2027-01-27 (60 days after added): the market-timings page denied access from the maintainer's connection, so the official hours were still not read.",
       "sources_tried": [
         {
           "source": "https://www.nseindia.com/static/market-data/market-timings",
@@ -21,6 +21,11 @@
           "source": "https://nsearchives.nseindia.com/content/circulars/CMTR74969.zip",
           "tried": "2026-11-28",
           "outcome": "Access Denied (Akamai/edgesuite), no VPN; the maintainer's ISP connection is blocked"
+        },
+        {
+          "source": "https://www.nseindia.com/static/market-data/market-timings",
+          "tried": "2026-12-21",
+          "outcome": "Access Denied (Akamai/edgesuite), reference #18.e5303717.1797893433.54d5c583, https://errors.edgesuite.net/18.e5303717.1797893433.54d5c583 (epoch 1797893433 = 2026-12-21 22:50:33 UTC); screenshot by the maintainer"
         }
       ],
       "leads": [

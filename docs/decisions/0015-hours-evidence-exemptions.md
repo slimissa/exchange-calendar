@@ -105,7 +105,7 @@ parameter, so tests fix the date rather than read the wall clock.
 
 | MIC | added | expires | why |
 |---|---|---|---|
-| XNSE | 2026-11-28 | 2026-12-28 | 30 days: registry close suspected stale (unread lead: NSE closing auction session, 2026) |
+| XNSE | 2026-11-28 | 2026-12-28 | 30 days: registry close suspected stale (unread lead: NSE closing auction session, 2026). Renewed in R-Dec2 (2026-12-21) to 2027-01-27, 30 days: the market-timings page returned Access Denied (reference #18.e5303717.1797893433.54d5c583) |
 | XBOM | 2026-11-28 | 2027-02-06 | session timings page renders by script; print empty |
 | XSGO | 2026-11-28 | 2027-02-06 | no readable hours page found |
 | XLIM | 2026-11-28 | 2027-02-06 | no readable hours page found |

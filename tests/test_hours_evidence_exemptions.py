@@ -178,3 +178,18 @@ def test_cli_fails_once_an_exemption_has_expired(tmp_path, capsys):
 def test_exemption_file_validates():
     entries = hx.load()
     assert hx.shape_problems(entries) == []
+
+
+def test_real_xnse_exemption_renewed_in_r_dec2():
+    """R-Dec2: XNSE's exemption renewed 30 days (2026-12-28 -> 2027-01-27)
+    with a new record of what was tried (ADR 0015 Consequences): the
+    market-timings page returned Access Denied on 2026-12-21."""
+    import datetime as _dt
+    real = hx.load()
+    e = next(x for x in real if x["mic"] == "XNSE")
+    assert (e["added"], e["expires"]) == ("2026-11-28", "2027-01-27")
+    assert (_dt.date(2027, 1, 27) - _dt.date(2026, 11, 28)).days <= hx.MAX_DAYS
+    last = e["sources_tried"][-1]
+    assert (last["source"], last["tried"]) == ("https://www.nseindia.com/static/market-data/market-timings", "2026-12-21")
+    assert "#18.e5303717.1797893433.54d5c583" in last["outcome"]
+    assert hx.shape_problems(real) == []
