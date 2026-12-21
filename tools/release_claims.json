@@ -2090,5 +2090,11 @@
     {"file": "README.md", "contains": "| **`scheduled-checks.yml`** | Daily 05:41 UTC; manual;"},
     {"file": "docs/phase-4f-schema-backlog.md", "contains": "- **Dependency audits for the other wrappers.**"},
     {"file": ".github/workflows/scheduled-checks.yml", "contains": "if: always() && github.event_name == 'schedule'"}
+  ],
+  "2.43.4": [
+    {"file": "exchanges/XBUE.json", "contains": "\"recheck_date\": \"2027-01-08\""},
+    {"file": "exchanges/XBUE.json", "contains": "Rechecked 2026-12-21 (R-Dec2)"},
+    {"file": "exchanges/XBUE.json", "contains": "R-Dec2 (2026-12-21): not re-read in this session"},
+    {"file": "tests/test_buenos_aires_holidays.py", "contains": "class TestXBUERecheckRDec2:"}
   ]
 }

@@ -286,7 +286,8 @@ class TestXBUEChristmas:
     def test_christmas_eve_2026_is_a_predicted_1500_close(self, explicit_dates):
         """BYMA's 2026 calendar lists 24 December as trading without
         settlement but gives no hours: 15:00 from BYMA's 2024 and 2025
-        notices, predicted and unconfirmed (recheck 2026-12-22)."""
+        notices, predicted and unconfirmed (recheck 2026-12-22 from 4d2,
+        2027-01-08 from R-Dec2)."""
         entry = explicit_dates["2026-12-24"]
         assert entry["status"] == "early_close"
         assert entry["early_close_time"] == "15:00"
@@ -325,7 +326,7 @@ class TestXBUEChristmas:
     def test_year_end_unconfirmed_2026_christmas_eve(self, xbue):
         span = xbue["verification"]["coverage"]["sources"][1]
         assert "2026-12-24" in span["unconfirmed"]
-        assert span["recheck_date"] == "2026-12-22"
+        assert span["recheck_date"] == "2027-01-08"  # 2026-12-22 until R-Dec2
 
     def test_2024_rows_are_recorded_as_contradicting_the_library(self, xbue):
         span = xbue["verification"]["coverage"]["sources"][0]
@@ -563,7 +564,7 @@ class TestXBUERegularHours:
         items = {i["effective_from"]: i for i in xbue["verification"]["hours"]}
         assert set(items) == {"2010-01-01", "2026-11-02"}
         old, new = items["2010-01-01"], items["2026-11-02"]
-        assert (old["status"], old["recheck_date"]) == ("unconfirmed", "2026-12-22")
+        assert (old["status"], old["recheck_date"]) == ("unconfirmed", "2027-02-19")  # R-Dec2
         assert "La Nación" in old["note"] and "2025-07-28" in old["note"]
         assert new["status"] == "verified" and new["close_rule"] == "continuous_end"
         assert "Comunicado Nº 19031" in new["source_title"]
@@ -600,3 +601,44 @@ class TestXBUERegularHours:
             assert r.is_open("XBUE", day, "15:30") is True  # registry contract
             assert r.in_session("XBUE", day, "15:30") is True
         assert ex.is_open("2024-12-31", "12:00") is False
+
+
+class TestXBUERecheckRDec2:
+    """R-Dec2: BYMA's 'Trading Calendar' page (English, printed 2026-12-21)
+    confirms the 24 December 2026 trading session (reference 3) and the
+    31 December 2026 closure (reference 4) but gives no hours. The 15:00
+    early close stays predicted and is held on doubt (ADR 0016 R5(d)) until
+    2027-01-08; the 2010 hours item is renewed to 2027-02-19 without a new
+    reading."""
+
+    def test_christmas_eve_held_on_doubt_within_r5d(self, xbue, explicit_dates):
+        from datetime import date
+        e = explicit_dates["2026-12-24"]
+        assert (e["status"], e["early_close_time"], e["predicted"]) == ("early_close", "15:00", True)
+        span = xbue["verification"]["coverage"]["sources"][1]
+        assert span["unconfirmed"] == ["2025-04-17", "2026-12-24"]
+        assert "unconfirmed" in span["source"]
+        recheck = date.fromisoformat(span["recheck_date"])
+        assert recheck == date(2027, 1, 8)
+        assert (recheck - date(2026, 12, 24)).days <= 30       # R5(d)
+        assert (recheck - date.fromisoformat(xbue["verification"]["last_checked"])).days <= 92
+
+    def test_year_end_2026_cites_the_byma_page(self, xbue, explicit_dates):
+        assert explicit_dates["2026-12-31"]["status"] == "closed"
+        span = xbue["verification"]["coverage"]["sources"][1]
+        assert "https://www.byma.com.ar/en/market/calendario-bursatil" in span["source"]
+        assert "'Day without Trading or Settlement (4)'" in span["source"]
+
+    @pytest.mark.parametrize("day", ["2026-03-23", "2026-11-06", "2026-12-07"])
+    def test_reference_3_days_trade(self, explicit_dates, day):
+        # '3. Day without Settlement | Trading Session': not closed
+        assert day not in explicit_dates or explicit_dates[day]["status"] != "closed"
+
+    def test_hours_item_renewed_without_reading(self, xbue):
+        old = {i["effective_from"]: i for i in xbue["verification"]["hours"]}["2010-01-01"]
+        assert (old["status"], old["recheck_date"], old["checked_on"]) == ("unconfirmed", "2027-02-19", "2026-11-21")
+        assert "R-Dec2 (2026-12-21): not re-read in this session" in old["note"]
+
+    def test_note_records_the_recheck(self, xbue):
+        assert "Rechecked 2026-12-21 (R-Dec2)" in xbue["note"]
+        assert "The maintainer found no BYMA 2026 notice for the 24 and 31 December hours" in xbue["note"]

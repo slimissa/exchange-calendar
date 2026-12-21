@@ -114,10 +114,12 @@ def test_registry_dates_today():
     # XNZE 2026-12-15 (4c10) was cleared in 4d2 by NZX memo 463713.
     # XRIS 2027-01-31 (4c12) was cleared in 4c13 by the January 2026 bulletin.
     # XBUE 2026-12-31 from 4d.1 (Holy Thursday 2025-04-17), brought forward to
-    # 2026-12-22 in 4d2 for the 24 December 2026 13:00 early close it now shares.
+    # 2026-12-22 in 4d2 for the 24 December 2026 13:00 early close it now shares;
+    # R-Dec2 renewed the span to 2027-01-08 and the 2010 hours item to 2027-02-19.
     assert found == {("XPRA", "2027-01-04"), ("XDUB", "2027-11-30"),
                      ("XJSE", "2026-12-22"), ("XWBO", "2026-12-22"),
-                     ("XBDA", "2026-12-22"), ("XBUE", "2026-12-22"),
+                     ("XBDA", "2026-12-22"), ("XBUE", "2027-01-08"),
+                     ("XBUE", "2027-02-19"),
                      # XHKG 2027-02-19 (4b2): the 1990-2011 hours (10:00-16:00),
                      # read only for 2010 (HKEx consultation conclusions).
                      ("XHKG", "2027-02-19"),

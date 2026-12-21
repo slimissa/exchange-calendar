@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Changed
+
+- XBUE December 2026 recheck (R-Dec2). BYMA's "Trading Calendar" page (English, https://www.byma.com.ar/en/market/calendario-bursatil, printed 2026-12-21) lists "December 24 Thursday Christmas Eve (3)" (reference 3: "Day without Settlement | Trading Session") and "December 31, 2026 Thursday Day without Trading or Settlement (4)". Every 2026 national holiday on it, references (1) and (2), is closed in the registry; the reference (3) days 23 March, 6 November and 7 December trade; 31 December is closed and the 2025-2026 coverage record now cites the page for it. The page gives no hours for 24 December and no BYMA 2026 hours notice was found, so the 15:00 early close stays predicted and is held on doubt (ADR 0016 R5(d)) with recheck_date 2027-01-08 (was 2026-12-22). The 2010-2026-11-01 hours item (11:00-17:00, unconfirmed) was not re-read: its recheck_date moves from 2026-12-22 to 2027-02-19. Reference (5) days (10 July; 9 and 10 November) are reported, not changed: 10 July was under (3) on the 21 November page. No registry answer changed.
+
 ## [2.43.3] - 2026-12-14
 
 ### Added
