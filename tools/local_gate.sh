@@ -64,6 +64,10 @@ ok "check_mic_codes.py"
 run python3 tools/check_snapshot_freshness.py
 ok "check_snapshot_freshness.py"
 
+# SNAP1: each snapshot's bytes match the sha256 pinned in its .meta.json.
+run python3 tools/check_snapshot_pins.py
+ok "check_snapshot_pins.py"
+
 run python3 tools/check_stale_verifications.py
 ok "check_stale_verifications.py"
 

@@ -2107,6 +2107,12 @@
     {"file": "tools/iso3166_snapshot.meta.json", "contains": "\"source_commit\": \"6699afb1d3ebc3864fca528d0a3ec36933f4b452\""},
     {"file": "tools/iso3166_snapshot.meta.json", "contains": "\"source_sha256\": \"36ea7998663fef0ccbbce5800770388a93bd4b9a262458c6784ec7f7626b117e\""},
     {"file": "tools/iso10383_snapshot.meta.json", "contains": "\"source_commit\": \"44cf79cbb2d01c5bf298fe3f198a0fa911654caf\""},
-    {"file": "tools/iso10383_snapshot.meta.json", "contains": "\"snapshot_sha256\": \"99fc60a5a22ffe77799697fdbc4f3ef70c565f65cc0857d7912e49d193b2d954\""}
+    {"file": "tools/iso10383_snapshot.meta.json", "contains": "\"snapshot_sha256\": \"99fc60a5a22ffe77799697fdbc4f3ef70c565f65cc0857d7912e49d193b2d954\""},
+    {"file": "tools/check_snapshot_pins.py", "contains": "def check(snapshot: Path) -> list[str]:"},
+    {"file": "tools/local_gate.sh", "contains": "run python3 tools/check_snapshot_pins.py"},
+    {"file": ".github/workflows/validate.yml", "contains": "run: python3 tools/check_snapshot_pins.py"},
+    {"file": "tools/check_country_codes.py", "contains": "--refresh-from needs --source-commit"},
+    {"file": "tools/check_mic_codes.py", "contains": "--refresh-from needs --source-commit"},
+    {"file": "tests/test_check_snapshot_pins.py", "contains": "def test_corrupted_copy_of_the_real_snapshot_fails"}
   ]
 }

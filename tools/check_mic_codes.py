@@ -13,9 +13,11 @@ a flat list of MIC codes), and iterates exchanges/*.json verifying:
 
 Usage:
     check_mic_codes.py                    # default snapshot + exchanges/
-    check_mic_codes.py --refresh-from PATH
+    check_mic_codes.py --refresh-from PATH --source-commit SHA
                                           # re-extract from a local
-                                          # iso10383.json, then check
+                                          # iso10383.json, pin the file and
+                                          # the extract in
+                                          # iso10383_snapshot.meta.json, then check
     check_mic_codes.py --snapshot PATH    # custom snapshot
     check_mic_codes.py --allowlist PATH   # custom allowlist
     check_mic_codes.py --exchanges-dir PATH
@@ -31,6 +33,7 @@ Exit codes:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -120,8 +123,38 @@ def check_exchange(
     return errors
 
 
-def refresh_snapshot(source: Path, dest: Path) -> bool:
-    """Re-extract the MIC set from a local iso10383.json."""
+COMMIT_RE = re.compile(r"[0-9a-f]{40}")
+
+
+def write_pins(source: Path, dest: Path, commit: str, version: str) -> None:
+    """Record the upstream file and the extract in tools/<stem>.meta.json
+    (SNAP1, two pins): source_commit and source_sha256 for iso10383.json,
+    snapshot_sha256 for the extracted list. review_by and refresh_cadence are
+    kept from the existing meta; a new meta gets review_by null."""
+    meta_file = dest.with_name(dest.stem + ".meta.json")
+    old = {}
+    if meta_file.exists():
+        old = json.loads(meta_file.read_text(encoding="utf-8")).get("meta", {})
+    meta = {
+        "source": "github.com/slimissa/iso10383",
+        "source_version": version,
+        "source_commit": commit,
+        "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
+        "snapshot_sha256": hashlib.sha256(dest.read_bytes()).hexdigest(),
+        "refresh_cadence": old.get("refresh_cadence", "monthly"),
+        "review_by": old.get("review_by"),
+    }
+    meta_file.write_text(json.dumps({"meta": meta}, indent=2) + "\n", encoding="utf-8")
+
+
+def refresh_snapshot(source: Path, dest: Path, commit: str | None = None) -> bool:
+    """Re-extract the MIC set from a local iso10383.json and pin both the
+    upstream file and the extract in the sibling meta file."""
+    if not commit or not COMMIT_RE.fullmatch(commit):
+        print("ERROR: --refresh-from needs --source-commit: the 40-character commit "
+              "of the iso10383 release tag the file comes from (SNAP1: no unpinned "
+              "extract)", file=sys.stderr)
+        return False
     if not source.exists():
         print(f"ERROR: source not found: {source}", file=sys.stderr)
         return False
@@ -153,6 +186,7 @@ def refresh_snapshot(source: Path, dest: Path) -> bool:
     }
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps(out, indent=2) + "\n")
+    write_pins(source, dest, commit, out["meta"]["source_version"])
     print(f"Refreshed snapshot: {dest} ({len(mics)} MICs, "
           f"source_version {out['meta']['source_version']})")
     return True
@@ -186,7 +220,13 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         default=None,
         metavar="PATH",
-        help="Re-extract the snapshot from PATH (a local iso10383.json), then check",
+        help="Re-extract the snapshot from PATH (a local iso10383.json), pin it, then check",
+    )
+    ap.add_argument(
+        "--source-commit",
+        default=None,
+        metavar="SHA",
+        help="With --refresh-from: the 40-character commit of the release tag PATH comes from",
     )
     ap.add_argument(
         "--quiet",
@@ -205,7 +245,7 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     if args.refresh_from is not None:
-        if not refresh_snapshot(args.refresh_from, args.snapshot):
+        if not refresh_snapshot(args.refresh_from, args.snapshot, args.source_commit):
             return 2
 
     snapshot = load_snapshot(args.snapshot)

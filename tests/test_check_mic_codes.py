@@ -1,5 +1,6 @@
 """Tests for tools/check_mic_codes.py."""
 
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -222,11 +223,43 @@ def test_refresh_from_copies_file(tmp_path):
     exch = _make_exchange(tmp_path, "XNYS")
     _make_exchange(tmp_path, "XLON")
     rc = cmc.main(["--snapshot", str(dest), "--exchanges-dir", str(exch),
-                   "--refresh-from", str(src), "--quiet"])
+                   "--refresh-from", str(src), "--source-commit", "c" * 40, "--quiet"])
     assert rc == 0
     d = json.loads(dest.read_text())
     assert "XNYS" in d["mics"]
     assert d["meta"]["source_version"] == "9.9.9"
+    # SNAP1: two pins in the sibling meta
+    meta = json.loads(dest.with_name("iso10383_snapshot.meta.json").read_text())["meta"]
+    assert meta["source_commit"] == "c" * 40
+    assert meta["source_sha256"] == hashlib.sha256(src.read_bytes()).hexdigest()
+    assert meta["snapshot_sha256"] == hashlib.sha256(dest.read_bytes()).hexdigest()
+    assert meta["source_version"] == "9.9.9" and meta["review_by"] is None
+
+
+def test_refresh_reproduces_the_committed_snapshot_shape(tmp_path):
+    """SNAP1: the extractor is deterministic; refreshing twice from the same
+    file gives the same bytes and the same snapshot_sha256."""
+    src = tmp_path / "src.json"
+    src.write_text(json.dumps({"meta": {"version": "1.0.0"},
+                               "mics": [{"mic": "XLON"}, {"mic": "XNYS"}, {"mic": "BAD"}]}))
+    exch = _make_exchange(tmp_path, "XNYS")
+    out = []
+    for i in range(2):
+        dest = tmp_path / f"r{i}" / "iso10383_snapshot.json"
+        assert cmc.main(["--snapshot", str(dest), "--exchanges-dir", str(exch),
+                         "--refresh-from", str(src), "--source-commit", "d" * 40, "--quiet"]) == 0
+        out.append(dest.read_bytes())
+    assert out[0] == out[1] and json.loads(out[0])["mics"] == ["XLON", "XNYS"]
+
+
+def test_refresh_without_a_commit_writes_nothing(tmp_path, capsys):
+    """SNAP1: no unpinned extract."""
+    src = tmp_path / "src.json"
+    src.write_text(json.dumps({"meta": {"version": "1.0.0"}, "mics": [{"mic": "XNYS"}]}))
+    dest = tmp_path / "out" / "iso10383_snapshot.json"
+    exch = _make_exchange(tmp_path, "XNYS")
+    assert cmc.main(["--snapshot", str(dest), "--exchanges-dir", str(exch), "--refresh-from", str(src)]) == 2
+    assert not dest.exists() and "--source-commit" in capsys.readouterr().err
 
 
 def test_refresh_from_invalid_source_exits_2(tmp_path):
@@ -235,7 +268,7 @@ def test_refresh_from_invalid_source_exits_2(tmp_path):
     dest = tmp_path / "iso10383_snapshot.json"
     exch = _make_exchange(tmp_path, "XNYS")
     rc = cmc.main(["--snapshot", str(dest), "--exchanges-dir", str(exch),
-                   "--refresh-from", str(bad)])
+                   "--refresh-from", str(bad), "--source-commit", "c" * 40])
     assert rc == 2
 
 

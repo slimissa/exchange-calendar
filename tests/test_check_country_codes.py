@@ -1,5 +1,6 @@
 """Tests for tools/check_country_codes.py."""
 
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -161,10 +162,40 @@ def test_refresh_from_copies_file(tmp_path):
     dest = tmp_path / "dest" / "iso3166_snapshot.json"
     exch = _make_exchange(tmp_path, "XNYS", "US", "United States of America")
     rc = ccc.main(["--snapshot", str(dest), "--exchanges-dir", str(exch),
-                   "--refresh-from", str(source), "--quiet"])
+                   "--refresh-from", str(source), "--source-commit", "a" * 40, "--quiet"])
     assert rc == 0
     assert dest.exists()
-    assert json.loads(dest.read_text()) == json.loads(source.read_text())
+    assert dest.read_bytes() == source.read_bytes()  # byte for byte (SNAP1)
+    meta = json.loads(dest.with_name("iso3166_snapshot.meta.json").read_text())["meta"]
+    assert meta["source_commit"] == "a" * 40
+    assert meta["source_sha256"] == hashlib.sha256(source.read_bytes()).hexdigest()
+    assert meta["review_by"] is None  # no existing meta: not invented
+
+
+def test_refresh_keeps_review_by_and_cadence_from_existing_meta(tmp_path):
+    source = _make_snapshot(tmp_path, [("US", "United States of America")])
+    dest = tmp_path / "dest" / "iso3166_snapshot.json"
+    dest.parent.mkdir()
+    dest.with_name("iso3166_snapshot.meta.json").write_text(json.dumps(
+        {"meta": {"refresh_cadence": "rare", "review_by": "2027-03-01"}}))
+    exch = _make_exchange(tmp_path, "XNYS", "US", "United States of America")
+    assert ccc.main(["--snapshot", str(dest), "--exchanges-dir", str(exch),
+                     "--refresh-from", str(source), "--source-commit", "b" * 40, "--quiet"]) == 0
+    meta = json.loads(dest.with_name("iso3166_snapshot.meta.json").read_text())["meta"]
+    assert (meta["refresh_cadence"], meta["review_by"]) == ("rare", "2027-03-01")
+
+
+@pytest.mark.parametrize("commit", [None, "abc123", "A" * 40])
+def test_refresh_without_a_valid_commit_copies_nothing(tmp_path, capsys, commit):
+    """SNAP1: no silent copy; --refresh-from requires --source-commit."""
+    source = _make_snapshot(tmp_path, [("US", "United States of America")])
+    dest = tmp_path / "dest" / "iso3166_snapshot.json"
+    exch = _make_exchange(tmp_path, "XNYS", "US", "United States of America")
+    args = ["--snapshot", str(dest), "--exchanges-dir", str(exch), "--refresh-from", str(source)]
+    if commit:
+        args += ["--source-commit", commit]
+    assert ccc.main(args) == 2
+    assert not dest.exists() and "--source-commit" in capsys.readouterr().err
 
 
 def test_refresh_from_invalid_source_exits_2(tmp_path):
@@ -173,7 +204,7 @@ def test_refresh_from_invalid_source_exits_2(tmp_path):
     dest = tmp_path / "dest.json"
     exch = _make_exchange(tmp_path, "XNYS", "US", "United States of America")
     rc = ccc.main(["--snapshot", str(dest), "--exchanges-dir", str(exch),
-                   "--refresh-from", str(bad)])
+                   "--refresh-from", str(bad), "--source-commit", "a" * 40])
     assert rc == 2
 
 
@@ -181,7 +212,7 @@ def test_refresh_from_same_path_exits_2(tmp_path):
     snap = _make_snapshot(tmp_path, [("US", "United States of America")])
     exch = _make_exchange(tmp_path, "XNYS", "US", "United States of America")
     rc = ccc.main(["--snapshot", str(snap), "--exchanges-dir", str(exch),
-                   "--refresh-from", str(snap)])
+                   "--refresh-from", str(snap), "--source-commit", "a" * 40])
     assert rc == 2
 
 

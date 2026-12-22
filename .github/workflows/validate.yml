@@ -108,6 +108,9 @@ jobs:
       - name: Check ISO 3166 snapshot freshness
         run: python3 tools/check_snapshot_freshness.py
 
+      - name: Check snapshot pins (commit and sha256)
+        run: python3 tools/check_snapshot_pins.py
+
       - name: Verify checksums.json has not drifted
         run: python3 tools/verify_checksums.py
 

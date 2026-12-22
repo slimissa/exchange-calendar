@@ -14,8 +14,10 @@ exchanges/*.json verifying:
 
 Usage:
     check_country_codes.py                    # default snapshot + exchanges/
-    check_country_codes.py --refresh-from PATH
-                                              # copy PATH to the snapshot
+    check_country_codes.py --refresh-from PATH --source-commit SHA
+                                              # copy PATH to the snapshot and pin
+                                              # it in iso3166_snapshot.meta.json
+                                              # (source_commit, source_sha256)
                                               # location, then check
     check_country_codes.py --snapshot PATH    # custom snapshot
     check_country_codes.py --exchanges-dir PATH
@@ -31,6 +33,7 @@ Exit codes:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import shutil
@@ -110,8 +113,38 @@ def check_exchange(
     return errors
 
 
-def refresh_snapshot(source: Path, dest: Path) -> bool:
-    """Copy source to dest after validating it looks like an ISO 3166 registry."""
+COMMIT_RE = re.compile(r"[0-9a-f]{40}")
+
+
+def write_pins(source: Path, dest: Path, commit: str, version: str) -> None:
+    """Record where the snapshot came from in tools/<stem>.meta.json (SNAP1).
+    review_by and refresh_cadence are kept from the existing meta; a new meta
+    gets review_by null (check_snapshot_freshness warns), not an invented date."""
+    meta_file = dest.with_name(dest.stem + ".meta.json")
+    old = {}
+    if meta_file.exists():
+        old = json.loads(meta_file.read_text(encoding="utf-8")).get("meta", {})
+    meta = {
+        "source": "github.com/slimissa/iso3166",
+        "source_version": version,
+        "source_commit": commit,
+        "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
+        "refresh_cadence": old.get("refresh_cadence", "rare"),
+        "review_by": old.get("review_by"),
+    }
+    meta_file.write_text(json.dumps({"meta": meta}, indent=2) + "\n", encoding="utf-8")
+
+
+def refresh_snapshot(source: Path, dest: Path, commit: str | None = None) -> bool:
+    """Copy source to dest after validating it looks like an ISO 3166 registry,
+    and pin it: source_commit and source_sha256 go to the sibling meta file."""
+    if not commit or not COMMIT_RE.fullmatch(commit):
+        print(
+            "ERROR: --refresh-from needs --source-commit: the 40-character commit "
+            "of the iso3166 release tag the file comes from (SNAP1: no unpinned copy)",
+            file=sys.stderr,
+        )
+        return False
     if not source.exists():
         print(f"ERROR: source not found: {source}", file=sys.stderr)
         return False
@@ -136,6 +169,7 @@ def refresh_snapshot(source: Path, dest: Path) -> bool:
         return False
     dest.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(source, dest)
+    write_pins(source, dest, commit, str((data.get("meta") or {}).get("version", "unknown")))
     return True
 
 
@@ -161,7 +195,13 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         default=None,
         metavar="PATH",
-        help="Copy PATH (a local iso3166.json) to the snapshot location, then check",
+        help="Copy PATH (a local iso3166.json) to the snapshot location, pin it, then check",
+    )
+    ap.add_argument(
+        "--source-commit",
+        default=None,
+        metavar="SHA",
+        help="With --refresh-from: the 40-character commit of the release tag PATH comes from",
     )
     ap.add_argument(
         "--quiet",
@@ -180,7 +220,7 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     if args.refresh_from is not None:
-        if not refresh_snapshot(args.refresh_from, args.snapshot):
+        if not refresh_snapshot(args.refresh_from, args.snapshot, args.source_commit):
             return 2
         if not args.quiet and not args.json:
             print(f"Refreshed snapshot: {args.snapshot}")
