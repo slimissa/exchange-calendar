@@ -2113,6 +2113,9 @@
     {"file": ".github/workflows/validate.yml", "contains": "run: python3 tools/check_snapshot_pins.py"},
     {"file": "tools/check_country_codes.py", "contains": "--refresh-from needs --source-commit"},
     {"file": "tools/check_mic_codes.py", "contains": "--refresh-from needs --source-commit"},
-    {"file": "tests/test_check_snapshot_pins.py", "contains": "def test_corrupted_copy_of_the_real_snapshot_fails"}
+    {"file": "tests/test_check_snapshot_pins.py", "contains": "def test_corrupted_copy_of_the_real_snapshot_fails"},
+    {"file": "docs/CONSUMERS.md", "contains": "There is no generator. A snapshot is refreshed from a **tagged release**"},
+    {"file": "README.md", "contains": "`tools/iso3166_snapshot.json` (v1.15.1, a byte-for-byte copy of `iso3166.json` at tag commit 6699afb1"},
+    {"file": "README.md", "contains": "`tools/iso10383_snapshot.json` (v1.1.10, the MIC list extracted from `iso10383.json` at tag commit 44cf79cb"}
   ]
 }

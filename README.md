@@ -237,7 +237,6 @@ The registry is several files with different authority. There is no `docs/LAYERS
 
 - **Layer 0 is not reproducible.** Nothing in the tree stores the raw publications; the sources change, expire or sit behind a bot wall. Replaying history means checking out a tag.
 - **Layer 1 → `exchanges/*.json` for 28 exchanges has no fetcher.** Their data is curated by hand against sources the notes in `BLOCKED.md` describe. No tool re-reads those sources.
-- **The two vendored snapshots have no generator in the tree** (`tools/iso3166_snapshot.json`, `tools/iso10383_snapshot.json`). `docs/CONSUMERS.md` says "generator script (see `tools/`)"; there is none. They are checked for freshness, and their contents are checked by use, but they cannot be reproduced from a pinned upstream tag.
 - **`docs/FETCHERS.md` and `BLOCKED.md` verdicts are hand-written.** `tools/check_stale_verifications.py` flags old `Last verified` dates; nothing re-tests the verdict itself.
 
 ---
@@ -1103,7 +1102,7 @@ Stated plainly, because a calendar is a claim and a claim needs its edges drawn.
 - **Ad-hoc closures are recorded for 7 exchanges** (XBDA, XBKK, XLIM, XRIS, XSGO, XTAI, XZAG) in `ad_hoc_closures`; a future unscheduled closure still needs a release.
 - **Session times are compared for nine exchanges only** (XNYS, XNAS, XLON, XTKS, XASX, XHKG, XIST, XMAD, XBKK), in the weekly workflow's `--mode sessions` run. Lunch breaks exist for 11 exchanges, auctions for 22; the report does not cover most.
 - **No CLI**, no `examples/` directory, no per-release verification report.
-- **Vendored snapshots are old and unreproducible.** `tools/iso3166_snapshot.json` is from ISO 3166 v1.5.2 and `tools/iso10383_snapshot.json` from ISO 10383 v1.0.4; both `review_by` 2027-03-01. No generator in the tree reproduces them.
+- **Vendored snapshots are refreshed by hand.** `tools/iso3166_snapshot.json` (ISO 3166 v1.15.1) and `tools/iso10383_snapshot.json` (ISO 10383 v1.1.10) are pinned by commit and sha256 and checked by `check_snapshot_pins.py`, but nothing fetches a newer sibling release: the maintainer runs `--refresh-from` on a file from a tagged release (see "Cross-registry edges" in [`docs/CONSUMERS.md`](./docs/CONSUMERS.md)). Both `review_by` 2027-03-01.
 - **The release gate does not run the export `--check` modes, the SQL execution gate or the doc-facts check;** CI does, and `release.sh` waits for `validate.yml`.
 - **Wrapper versions do not track the registry.** The JavaScript package is `1.0.0`.
 - **Language packages are not published** to PyPI, npm, crates.io or a Go proxy.
@@ -1117,8 +1116,8 @@ Exchange Calendar sits between registries. It **references** ISO 3166 and ISO 10
 
 | Project | Edge | Status | Proof |
 |---------|------|--------|-------|
-| [ISO 3166](https://github.com/slimissa/iso3166) | `country_code` resolves to an active entry in a vendored snapshot, and `country` equals its `name` | **Verified** in this tree | `tools/iso3166_snapshot.json` (v1.5.2, `review_by` 2027-03-01), `tools/check_country_codes.py`, CI and release gate. The snapshot is behind the registry (ISO 3166 is at 1.12.x per its README) and has no generator here |
-| [ISO 10383](https://github.com/slimissa/iso10383) | `mic` resolves to an entry (active or expired, operating or segment) in a vendored snapshot | **Verified** in this tree | `tools/iso10383_snapshot.json` (v1.0.4, `review_by` 2027-03-01), `tools/check_mic_codes.py`, CI and release gate |
+| [ISO 3166](https://github.com/slimissa/iso3166) | `country_code` resolves to an active entry in a vendored snapshot, and `country` equals its `name` | **Verified** in this tree | `tools/iso3166_snapshot.json` (v1.15.1, a byte-for-byte copy of `iso3166.json` at tag commit 6699afb1, sha256 pinned in its `.meta.json`; `review_by` 2027-03-01), `tools/check_country_codes.py`, `tools/check_snapshot_pins.py`, CI and release gate |
+| [ISO 10383](https://github.com/slimissa/iso10383) | `mic` resolves to an entry (active or expired, operating or segment) in a vendored snapshot | **Verified** in this tree | `tools/iso10383_snapshot.json` (v1.1.10, the MIC list extracted from `iso10383.json` at tag commit 44cf79cb; upstream file and extract both pinned by sha256 in its `.meta.json`; `review_by` 2027-03-01), `tools/check_mic_codes.py`, `tools/check_snapshot_pins.py`, CI and release gate |
 | ISO 10383 (reverse edge) | ISO 10383 vendors a snapshot of this registry's MICs and fails its validator if one is missing | **Stated**; proof is in that repository | Its `tools/exchange_calendar_snapshot.json` (74 MICs, v2.15.4 at the time of its README), its README and CI. Not checkable from this tree. The snapshot there is behind this registry (2.23.13) |
 | ISO 3166 (reverse edge) | ISO 3166 lists this registry as a consumer of `alpha_2`, `name` | **Stated** | Its README section 22 and `docs/JOINS.md`. Not checkable from this tree |
 | ISO 4217 | No direct edge: exchanges carry no currency field | **None** | `docs/CONSUMERS.md` says "no direct edge today". A listing currency is not stored |
@@ -1145,7 +1144,7 @@ Each item starts when its trigger fires. The phase order (4b-lite, closed on 202
 | **`ad_hoc_closures` content** | The first unscheduled closure after v2.23.13 |
 | **A CLI** (`ecal`) | Phase 4g, with consumer alignment (QLF, DeBou, Tempus), after the Phase 5 verification contract (roadmap in [`docs/phase-4f-schema-backlog.md`](./docs/phase-4f-schema-backlog.md)) |
 | **A companion example** (a fact table joined to the calendar) | The example is written; the ISO 4217 and ISO 10383 registries have one each |
-| **A snapshot generator for ISO 3166 and ISO 10383, and refreshed snapshots** | A sibling release the snapshots depend on, or `review_by` (2027-03-01) approaching |
+| **Fetching snapshot sources by tag** (`--refresh-from` takes a local file today) | A sibling release the snapshots depend on, or `review_by` (2027-03-01) approaching |
 | **A single version-consistency script covering every site** | A fourth implementation of the release pattern, or a drift the CI job misses |
 | **Per-release verification reports** | Adopting the ISO family's `docs/v<version>-verification.md` |
 | **Publication to PyPI, npm, crates.io and a Go proxy** | Phase 6, the last phase of the roadmap, after 4g has a real consumer on the API |
