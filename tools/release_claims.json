@@ -2101,5 +2101,10 @@
     {"file": "exchanges/XJSE.json", "contains": "JSE Market Notice 38025 returns 404"},
     {"file": "tools/hours_evidence_exemptions.json", "contains": "\"expires\": \"2027-01-27\""},
     {"file": "tools/hours_evidence_exemptions.json", "contains": "reference #18.e5303717.1797893433.54d5c583"}
+  ],
+  "2.44.0": [
+    {"file": "tools/iso3166_snapshot.meta.json", "contains": "\"source_version\": \"1.15.1\""},
+    {"file": "tools/iso3166_snapshot.meta.json", "contains": "\"source_commit\": \"6699afb1d3ebc3864fca528d0a3ec36933f4b452\""},
+    {"file": "tools/iso3166_snapshot.meta.json", "contains": "\"source_sha256\": \"36ea7998663fef0ccbbce5800770388a93bd4b9a262458c6784ec7f7626b117e\""}
   ]
 }

@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Changed
+
+- ISO 3166 snapshot 1.5.2 -> 1.15.1 (SNAP1). `tools/iso3166_snapshot.json` is `iso3166.json` of slimissa/iso3166 at tag v1.15.1 (commit 6699afb1d3ebc3864fca528d0a3ec36933f4b452), copied byte for byte: sha256 36ea7998663fef0ccbbce5800770388a93bd4b9a262458c6784ec7f7626b117e, as in the maintainer's relay mail. `.meta.json` records `source_version` 1.15.1, `source_commit` and `source_sha256`; `review_by` stays 2027-03-01 (the freshness policy sets no period). All 74 exchanges resolve. The 252 active entries are unchanged in name, alpha-3, numeric and status; the changes are all in `withdrawn`: 5 entries added (BQ/ATB British Antarctic Territory, BY/BYS Byelorussian SSR, FX/FXX France Metropolitan, GE/GEL Gilbert and Ellice Islands, PU/PUS United States Miscellaneous Pacific Islands), 3 renamed (DD, VD, YD) and 8 numeric codes filled or corrected (CT, JT, MI, NQ, NT, PC, WK, YU).
+
 ## [2.43.4] - 2026-12-22
 
 ### Changed
