@@ -1,7 +1,10 @@
 {
   "meta": {
     "source": "github.com/slimissa/iso10383",
-    "source_version": "1.0.4",
+    "source_version": "1.1.10",
+    "source_commit": "44cf79cbb2d01c5bf298fe3f198a0fa911654caf",
+    "source_sha256": "13ee22ac865833db1fc9be18f4882f0e61ae241ceb707a91a9369eab0b172407",
+    "snapshot_sha256": "99fc60a5a22ffe77799697fdbc4f3ef70c565f65cc0857d7912e49d193b2d954",
     "refresh_cadence": "monthly",
     "review_by": "2027-03-01"
   }
