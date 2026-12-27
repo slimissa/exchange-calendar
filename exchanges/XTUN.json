@@ -137,9 +137,33 @@
         "status": "closed"
       },
       {
+        "date": "2026-05-27",
+        "name": "Eid al-Adha",
+        "source_url": "https://web.archive.org/web/20260514231213/https://tunis-stockexchange.com/en/jours-feries",
+        "status": "closed"
+      },
+      {
+        "date": "2026-05-28",
+        "name": "Eid al-Adha Holiday",
+        "source_url": "https://web.archive.org/web/20260514231213/https://tunis-stockexchange.com/en/jours-feries",
+        "status": "closed"
+      },
+      {
+        "date": "2026-06-16",
+        "name": "Islamic New Year",
+        "source_url": "https://web.archive.org/web/20260514231213/https://tunis-stockexchange.com/en/jours-feries",
+        "status": "closed"
+      },
+      {
         "date": "2026-08-13",
         "name": "Women's Day",
         "source_url": "https://www.bvmt.com.tn/trading-calendar",
+        "status": "closed"
+      },
+      {
+        "date": "2026-08-25",
+        "name": "Prophet's Birthday",
+        "source_url": "https://web.archive.org/web/20260514231213/https://tunis-stockexchange.com/en/jours-feries",
         "status": "closed"
       },
       {
@@ -366,7 +390,7 @@
   },
   "mic": "XTUN",
   "name": "Tunis Stock Exchange",
-  "note": "4e4 (ADR 0016 R6): 4 2025 entries carried an explicit predicted: false set by the v2.1.12 reconciliation (CHANGELOG [2.1.12]); its bases were leads, not a Tunis Stock Exchange notice (Eid al-Fitr 2025-03-31, 2025-04-01: Gulf News's cross-country moon-sighting roundup; Islamic New Year 2025-06-26: the Saudi Press Agency / Supreme Court announcement of the Hijri new year (the same kind of evidence v2.1.12 itself rejected for XSAU and the Qatar file: 'a Hijri calendar-transition announcement, not evidence the exchange treats it as a trading holiday'); Prophet's Birthday 2025-09-04: no source named ('confirmed correct as-is')). An explicit false asserts that the exchange's notice was read, so the field is removed; values unchanged. To collect: Tunis Stock Exchange's own 2025 notice for these days. XTUN1 (2026-12-27): the exchange's current site is tunis-stockexchange.com; its holiday page (https://tunis-stockexchange.com/en/jours-feries, printed by the maintainer 27/12/2026 17:08) says 'Non-operating days at the Tunis Stock Exchange for the year 2027 are Saturdays and Sundays, as well as the following public holidays': 1 January; 9, 10 and 11 March(*) Aid Al-Fitr; 20 March Independence Day, Eid al-Fitr; 9 April Martyrs' Day; 1 May Labour Day; 16 and 17 May(*) Eid al-Adha; 6 June(*) Hijri New Year; 25 July Republic Day; 13 August Women's Day; 14 August(*) Mawlid; 15 October Evacuation Day; 17 December Revolution and Youth Day; '(*) Dépend du calendrier lunaire'. The 2027 entries cite that page. 2027-03-11 (Thursday) is added, predicted (marked (*)). 2027-05-03 'Labour Day (observed)' is removed: the page lists 1 May (a Saturday) only, names weekends plus the listed holidays as the non-operating days, and gives no substitution. The page's 20 March, 1 May, 16 May, 6 June, 25 July and 14 August fall on a weekend in 2027 and have no entry. The lunar dates 2027-03-09, 03-10, 03-11 and 05-17 stay predicted.",
+  "note": "4e4 (ADR 0016 R6): 4 2025 entries carried an explicit predicted: false set by the v2.1.12 reconciliation (CHANGELOG [2.1.12]); its bases were leads, not a Tunis Stock Exchange notice (Eid al-Fitr 2025-03-31, 2025-04-01: Gulf News's cross-country moon-sighting roundup; Islamic New Year 2025-06-26: the Saudi Press Agency / Supreme Court announcement of the Hijri new year (the same kind of evidence v2.1.12 itself rejected for XSAU and the Qatar file: 'a Hijri calendar-transition announcement, not evidence the exchange treats it as a trading holiday'); Prophet's Birthday 2025-09-04: no source named ('confirmed correct as-is')). An explicit false asserts that the exchange's notice was read, so the field is removed; values unchanged. To collect: Tunis Stock Exchange's own 2025 notice for these days. XTUN1 (2026-12-27): the exchange's current site is tunis-stockexchange.com; its holiday page (https://tunis-stockexchange.com/en/jours-feries, printed by the maintainer 27/12/2026 17:08) says 'Non-operating days at the Tunis Stock Exchange for the year 2027 are Saturdays and Sundays, as well as the following public holidays': 1 January; 9, 10 and 11 March(*) Aid Al-Fitr; 20 March Independence Day, Eid al-Fitr; 9 April Martyrs' Day; 1 May Labour Day; 16 and 17 May(*) Eid al-Adha; 6 June(*) Hijri New Year; 25 July Republic Day; 13 August Women's Day; 14 August(*) Mawlid; 15 October Evacuation Day; 17 December Revolution and Youth Day; '(*) Dépend du calendrier lunaire'. The 2027 entries cite that page. 2027-03-11 (Thursday) is added, predicted (marked (*)). 2027-05-03 'Labour Day (observed)' is removed: the page lists 1 May (a Saturday) only, names weekends plus the listed holidays as the non-operating days, and gives no substitution. The page's 20 March, 1 May, 16 May, 6 June, 25 July and 14 August fall on a weekend in 2027 and have no entry. The lunar dates 2027-03-09, 03-10, 03-11 and 05-17 stay predicted. 2026 (XTUN1): the Wayback capture of the same page (https://web.archive.org/web/20260514231213/https://tunis-stockexchange.com/en/jours-feries, 14 May 2026, the page's only 2026 capture) lists for 2026 'March 20, 21 and 22 (*) Aid Al-Fitr', 'May 27 and 28 (*) Eid al-Adha', 'June 16 (*) Islamic New Year (Hijri New Year)' and 'August 25 (*) Mawlid al-Nabawi (Prophet's Birthday)' with the fixed national days. 2026-05-27, 2026-05-28, 2026-06-16 and 2026-08-25 (weekdays) are added, citing the capture, and listed unconfirmed in the 2026 coverage span (recheck_date 2027-02-21): no exchange notice or bulletin for those days was read. The exchange's notice for the week of 15-19 June 2026 says every day trades 'except the day of the Hijri New Year which will be officially announced by the Mufti of the Republic', without naming the day. Eid al-Fitr 2026: 20 March is already closed (Independence Day) and 21-22 March are a weekend, so nothing changes. The consumer report that pointed to these gaps is a lead, not the source.",
   "regular_hours": {
     "close": "14:00",
     "open": "09:00"
@@ -382,6 +406,49 @@
   "verification": {
     "basis": "BLOCKED.md",
     "class": "single_source",
+    "coverage": {
+      "from": "2025-01-01",
+      "ranges": [
+        "trading_days"
+      ],
+      "sources": [
+        {
+          "from": "2025-01-01",
+          "source": "not covered: no Tunis Stock Exchange publication for 2025 has been read; the 2025 entries cite bvmt.com.tn/trading-calendar from the original build, and 2025-03-31, 2025-04-01, 2025-06-26 and 2025-09-04 rest on press leads (4e4, note)",
+          "to": "2025-12-31"
+        },
+        {
+          "from": "2026-01-01",
+          "recheck_date": "2027-02-21",
+          "source": "exchange_publications (Tunis Stock Exchange holiday page for 2026, Wayback capture https://web.archive.org/web/20260514231213/https://tunis-stockexchange.com/en/jours-feries, its only 2026 capture; notice 'STOCK EXCHANGE TRADING DAYS, Week of June 15-19, 2026': every day of that week trades 'except the day of the Hijri New Year which will be officially announced by the Mufti of the Republic'); 2026-05-27, 2026-05-28 (Eid al-Adha), 2026-06-16 (Hijri New Year) and 2026-08-25 (Mawlid) unconfirmed: the page lists them as lunar (*) dates set in advance and no closure notice for them was found in the notice-list pages read (1, 2 and 4; page 3, 17 March to 24 June 2026, not read); Official Bulletins N° 8845 (Friday 22 May 2026) and N° 8891 (Thursday 30 July 2026) are 46 sessions apart over 49 weekdays, so 3 weekdays between them had no session, consistent with 27-28 May and one day of 15-19 June, but they do not name the days (XTUN1)",
+          "to": "2026-12-31",
+          "unconfirmed": [
+            "2026-05-27",
+            "2026-05-28",
+            "2026-06-16",
+            "2026-08-25"
+          ]
+        },
+        {
+          "from": "2027-01-01",
+          "recheck_date": "2027-02-21",
+          "source": "exchange_publications (Tunis Stock Exchange holiday page for 2027, https://tunis-stockexchange.com/en/jours-feries, printed 27/12/2026); the lunar dates marked (*) are predicted and unconfirmed until the exchange confirms them: 2027-03-09, 2027-03-10, 2027-03-11 (Aid Al-Fitr) and 2027-05-17 (Eid al-Adha) (XTUN1)",
+          "to": "2027-12-31",
+          "unconfirmed": [
+            "2027-03-09",
+            "2027-03-10",
+            "2027-03-11",
+            "2027-05-17"
+          ]
+        },
+        {
+          "from": "2028-01-01",
+          "source": "not covered: the exchange has published no holiday list for 2028-2029; the entries are the original build's projections (lunar dates predicted)",
+          "to": "2029-12-31"
+        }
+      ],
+      "to": "2029-12-31"
+    },
     "last_checked": "2026-11-21",
     "reference_note": "BLOCKED (empty response: 39-byte body on every URL tried)."
   },

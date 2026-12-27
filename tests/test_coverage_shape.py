@@ -91,7 +91,8 @@ def test_some_exchanges_have_coverage():
     # 39: + XSGO (4c10). 40: + XZAG (4c11).
     # 41: + XBDA (4c11). 42: + XRIS, 43: + XPHS (4c12). 44: + XKAR, 45: + XSAU (4c13).
     # 46: + XGSE (4e4, so its predicted observed days can be held on doubt).
-    assert len(with_cov) == 46
+    # 47: + XTUN (XTUN1: 2026 and 2027 from the exchange's holiday page).
+    assert len(with_cov) == 47
 
 
 def _xetr_without_bounds():

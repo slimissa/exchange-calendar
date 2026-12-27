@@ -131,6 +131,9 @@ def test_registry_dates_today():
                      ("XSAU", "2027-02-21"), ("XGSE", "2027-01-27"),
                      ("XGSE", "2027-02-21"), ("XNZE", "2027-02-07"),
                      ("XSGO", "2027-02-21"),
+                     # XTUN1: 2026 lunar closures from the page capture and the
+                     # 2027 lunar dates, both spans unconfirmed.
+                     ("XTUN", "2027-02-21"),
                      # XHKG 2027-02-19 (4b2): the 1990-2011 hours (10:00-16:00),
                      # read only for 2010 (HKEx consultation conclusions).
                      ("XHKG", "2027-02-19"),

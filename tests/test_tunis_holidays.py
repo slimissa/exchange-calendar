@@ -121,6 +121,15 @@ class TestXTUNFixedHolidays:
         assert "2027-05-01" not in explicit_dates
         assert "2027-05-03" not in explicit_dates
 
+    def test_lunar_closures_2026_from_page_capture(self, explicit_dates):
+        """XTUN1: the 14 May 2026 Wayback capture of the exchange's holiday page
+        lists May 27 and 28 (Eid al-Adha), June 16 (Hijri New Year) and
+        August 25 (Mawlid). Added without a predicted field (past dates)."""
+        for day in ("2026-05-27", "2026-05-28", "2026-06-16", "2026-08-25"):
+            e = explicit_dates[day]
+            assert e["status"] == "closed" and "predicted" not in e
+            assert e["source_url"].startswith("https://web.archive.org/web/20260514231213/")
+
     def test_eid_al_fitr_2027_three_days(self, explicit_dates):
         """The 2027 page: 'March 09, 10 and 11(*) Aid Al-Fitr' (lunar, predicted)."""
         for day in ("2027-03-09", "2027-03-10", "2027-03-11"):
@@ -195,9 +204,12 @@ class TestXTUNEidAlAdha:
         assert "2029-04-24" in explicit_dates
 
     def test_eid_al_adha_names_contain_predicted(self, explicit_dates):
+        """The '(predicted)' suffix and the predicted field agree (ADR 0016
+        R7). 2026's Eid al-Adha, from the exchange's 2026 page (XTUN1), is a
+        past date and carries neither."""
         for entry in explicit_dates.values():
             if "Eid al-Adha" in entry["name"]:
-                assert "predicted" in entry["name"].lower()
+                assert ("(predicted)" in entry["name"]) == (entry.get("predicted") is True)
 
 
 # ──────────────────────────────────────────────────────────────
