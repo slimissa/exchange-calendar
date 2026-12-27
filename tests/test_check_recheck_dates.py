@@ -123,6 +123,14 @@ def test_registry_dates_today():
                      ("XJSE", "2027-01-08"), ("XWBO", "2027-01-08"),
                      ("XBDA", "2027-01-08"), ("XBUE", "2027-01-08"),
                      ("XBUE", "2027-02-19"),
+                     # 4e4 (ADR 0016 R3, R5(d)): predicted entries held on doubt.
+                     # XSAU Founding Day and National Day 2027-2029; XGSE
+                     # 2026-12-28 (date + 30) and its 2027-2029 observed days;
+                     # XNZE 2027-02-08 Waitangi Day (observed), the day before;
+                     # XSGO 2027-09-17.
+                     ("XSAU", "2027-02-21"), ("XGSE", "2027-01-27"),
+                     ("XGSE", "2027-02-21"), ("XNZE", "2027-02-07"),
+                     ("XSGO", "2027-02-21"),
                      # XHKG 2027-02-19 (4b2): the 1990-2011 hours (10:00-16:00),
                      # read only for 2010 (HKEx consultation conclusions).
                      ("XHKG", "2027-02-19"),

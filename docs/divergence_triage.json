@@ -470,16 +470,6 @@
     },
     {
       "exchange": "XSGO",
-      "verdict": "library_error",
-      "status": "registry_verified",
-      "dates": [
-        "2027-09-17"
-      ],
-      "summary": "Ley 20.983 makes Friday 17 September a holiday when the 18th and 19th fall on Saturday and Sunday, as in 2027. The registry closes the day; exchange_calendars shows it open.",
-      "source_url": "https://www.latercera.com/servicios/noticia/fiestas-patrias-2027-caeran-en-fin-de-semana-el-18-sera-sabado-y-el-19-domingo/"
-    },
-    {
-      "exchange": "XSGO",
       "verdict": "unpublished",
       "status": "registry_unchanged",
       "dates": [

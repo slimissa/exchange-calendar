@@ -1697,7 +1697,8 @@
       },
       {
         "date": "2027-09-17",
-        "name": "Fiestas Patrias additional holiday (Ley 20.983)",
+        "name": "Fiestas Patrias additional holiday (Ley 20.983) (predicted)",
+        "predicted": true,
         "source_url": "https://www.latercera.com/servicios/noticia/fiestas-patrias-2027-caeran-en-fin-de-semana-el-18-sera-sabado-y-el-19-domingo/",
         "status": "closed"
       },
@@ -1990,7 +1991,7 @@
   },
   "mic": "XSGO",
   "name": "Santiago Stock Exchange",
-  "note": "2010-2024 sourced from exchange_calendars only (backfill; not independently verified): 171 recurring closures (all named), 43 early closes, and 6 one-off closures moved to ad_hoc_closures (lesson 13): 17 and 20 September 2010 (Bicentennial), 2 January 2017 (New Year's Day observed), 19 April 2017 (census), 16 January 2018 (papal visit) and 16 September 2022 (National Day bridge holiday), named from exchange_calendars' source comments and marked unconfirmed (no Bolsa de Santiago notice was read). The 43 early closes keep exchange_calendars' times: 12:30 on 24 and 30 December and 13:30 on Maundy Thursday and 17 September where they apply. These are a convention difference from the registry's 2025 early closes at 13:00 (Bolsa de Santiago page); the closing-auction schedule for 2010-2024 was not read, so ADR 0013 is not applied to them. Recent holidays start at or after their creating laws in exchange_calendars (National Indigenous Peoples Day from 2021); the September bridge days (2012-09-17, 2013-09-20, 2018-09-17, 2019-09-20, 2024-09-20) were not re-read against their laws. Corrections: 0. 2025-2026: exchange_calendars + exchange_publications. 2027-2029: recurrence rules. Checked 2026-11-20 (4c10). Last published year: Bolsa de Santiago's own hours and holidays page (https://www.bolsadesantiago.com/horarios) could not be fetched from this sandbox (searches return only press and broker pages), so the 2025-2026 entries were not compared again and the span's first day is marked unconfirmed. Hours (lead, not changed): exchange_calendars closes equities at 16:00 in the southern winter and 17:00 in summer (its close_times change in March and November), and press and DCV's 2014 market note report the same winter 16:00 / summer 17:00 split; the closing auction started on 14 January 2019 (press). The registry's single 09:30-16:00 is kept as one dated entry from 2010-01-01, unconfirmed: no Bolsa de Santiago schedule was read, and the seasonal close needs a modelling decision.",
+  "note": "2010-2024 sourced from exchange_calendars only (backfill; not independently verified): 171 recurring closures (all named), 43 early closes, and 6 one-off closures moved to ad_hoc_closures (lesson 13): 17 and 20 September 2010 (Bicentennial), 2 January 2017 (New Year's Day observed), 19 April 2017 (census), 16 January 2018 (papal visit) and 16 September 2022 (National Day bridge holiday), named from exchange_calendars' source comments and marked unconfirmed (no Bolsa de Santiago notice was read). The 43 early closes keep exchange_calendars' times: 12:30 on 24 and 30 December and 13:30 on Maundy Thursday and 17 September where they apply. These are a convention difference from the registry's 2025 early closes at 13:00 (Bolsa de Santiago page); the closing-auction schedule for 2010-2024 was not read, so ADR 0013 is not applied to them. Recent holidays start at or after their creating laws in exchange_calendars (National Indigenous Peoples Day from 2021); the September bridge days (2012-09-17, 2013-09-20, 2018-09-17, 2019-09-20, 2024-09-20) were not re-read against their laws. Corrections: 0. 2025-2026: exchange_calendars + exchange_publications. 2027-2029: recurrence rules. Checked 2026-11-20 (4c10). Last published year: Bolsa de Santiago's own hours and holidays page (https://www.bolsadesantiago.com/horarios) could not be fetched from this sandbox (searches return only press and broker pages), so the 2025-2026 entries were not compared again and the span's first day is marked unconfirmed. Hours (lead, not changed): exchange_calendars closes equities at 16:00 in the southern winter and 17:00 in summer (its close_times change in March and November), and press and DCV's 2014 market note report the same winter 16:00 / summer 17:00 split; the closing auction started on 14 January 2019 (press). The registry's single 09:30-16:00 is kept as one dated entry from 2010-01-01, unconfirmed: no Bolsa de Santiago schedule was read, and the seasonal close needs a modelling decision. 4e4 (ADR 0016 R2, R3): 2027-09-17, closed for the Fiestas Patrias holiday that Ley 20.983 adds when 18 and 19 September fall on a weekend, rests on a La Tercera report of the law (its source_url), not on Bolsa de Santiago's word or the law's text as cited by the exchange, and Bolsa de Santiago has not published 2027. It keeps its value (the closure has the stronger cited basis; exchange_calendars' trading day has none), now carries predicted: true and the ' (predicted)' suffix, and is held on doubt in the 2027-2029 span (recheck_date 2027-02-21). docs/divergence_triage.json carried two verdicts for the day (library_error with status registry_verified, and unpublished); the library_error entry is removed, leaving unpublished. To collect: Bolsa de Santiago's 2027 trading schedule.",
   "regular_hours": [
     {
       "close": "16:00",
@@ -2045,8 +2046,12 @@
         },
         {
           "from": "2027-01-01",
-          "source": "exchange_calendars + recurrence rules (Chilean holiday pattern)",
-          "to": "2029-12-31"
+          "recheck_date": "2027-02-21",
+          "source": "exchange_calendars + recurrence rules (Chilean holiday pattern); 2027-09-17 (Ley 20.983 Fiestas Patrias holiday) predicted and unconfirmed: the law is read only through a press report and Bolsa de Santiago's 2027 schedule is not published (4e4)",
+          "to": "2029-12-31",
+          "unconfirmed": [
+            "2027-09-17"
+          ]
         }
       ],
       "to": "2029-12-31"

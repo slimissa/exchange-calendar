@@ -644,7 +644,7 @@ Parsing a SQL file with a library shows the syntax is plausible. It does not sho
 | Verdict | Meaning | Dates listed |
 |---------|---------|------:|
 | `registry_error` | The registry was wrong; fixed. The fixed dates no longer appear as disagreements | 411 (41 exchanges) |
-| `library_error` | The registry matches the exchange; the libraries are wrong | 91 (16 exchanges) |
+| `library_error` | The registry matches the exchange; the libraries are wrong | 90 (15 exchanges) |
 | `convention_difference` | Both defensible; sources use different conventions | 1 |
 | `unpublished` | The exchange or government has not published that year, so the date cannot be checked yet; carries `recheck_date`. A verdict about the year, not the entry flag `predicted` ([ADR 0016](./docs/decisions/0016-predicted-entries.md) R1): the registry's value may be a predicted entry, a date from a recurrence rule or a plain trading day, and only an entry carries the flag | 198 (16 exchanges) |
 

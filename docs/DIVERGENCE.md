@@ -325,7 +325,7 @@ Every disagreement in these years, from `divergence_test.py --exchanges all --ye
 
 Verdicts checked by hand against each exchange's own publication. Dates marked in the list above are the ones still disagreeing; "fixed" entries are already corrected in the registry, so their dates no longer appear there. "Unpublished" entries are disagreements that cannot be checked yet because the exchange or its government has not published that year; the registry value is a prediction, and each entry carries a recheck date.
 
-- Convention difference: 1 dates; Library error: 91 dates; Registry error: 411 dates; Unpublished: 198 dates.
+- Convention difference: 1 dates; Library error: 90 dates; Registry error: 411 dates; Unpublished: 198 dates.
 
 ### XAMS: Registry error (9, fixed in 2.21.2)
 
@@ -1246,14 +1246,6 @@ MOM has not gazetted the 2029 public holidays (it published 2027 on 2026-06-18),
 Dates: 2029-01-01, 2029-02-13, 2029-02-14, 2029-03-16, 2029-03-30, 2029-05-01, 2029-05-25, 2029-05-28, 2029-08-09, 2029-11-05, 2029-12-25.
 
 Source: https://www.mom.gov.sg/newsroom/press-releases/2026/0618-public-holidays-for-2027
-
-### XSGO: Library error (1, registry verified, no change)
-
-Ley 20.983 makes Friday 17 September a holiday when the 18th and 19th fall on Saturday and Sunday, as in 2027. The registry closes the day; exchange_calendars shows it open.
-
-Dates: 2027-09-17.
-
-Source: https://www.latercera.com/servicios/noticia/fiestas-patrias-2027-caeran-en-fin-de-semana-el-18-sera-sabado-y-el-19-domingo/
 
 ### XSGO: Registry error (26, fixed in 2.23.3)
 
