@@ -89,6 +89,20 @@
         "status": "closed"
       },
       {
+        "date": "2026-03-17",
+        "name": "Lendemain de la nuit du destin",
+        "predicted": false,
+        "source_url": "https://www.brvm.org/fr/jours-feries",
+        "status": "closed"
+      },
+      {
+        "date": "2026-03-20",
+        "name": "Fête du Ramadan",
+        "predicted": false,
+        "source_url": "https://www.brvm.org/fr/jours-feries",
+        "status": "closed"
+      },
+      {
         "date": "2026-04-06",
         "name": "Easter Monday",
         "source_url": "https://www.brvm.org/trading-calendar",
@@ -110,6 +124,27 @@
         "date": "2026-05-25",
         "name": "Whit Monday",
         "source_url": "https://www.brvm.org/trading-calendar",
+        "status": "closed"
+      },
+      {
+        "date": "2026-05-27",
+        "name": "Fête de Tabaski",
+        "predicted": false,
+        "source_url": "https://www.brvm.org/fr/jours-feries",
+        "status": "closed"
+      },
+      {
+        "date": "2026-08-07",
+        "name": "Fête de l’Indépendance de Côte d'Ivoire",
+        "predicted": false,
+        "source_url": "https://www.brvm.org/fr/jours-feries",
+        "status": "closed"
+      },
+      {
+        "date": "2026-08-26",
+        "name": "Fête de Maouloud",
+        "predicted": false,
+        "source_url": "https://www.brvm.org/fr/jours-feries",
         "status": "closed"
       },
       {
