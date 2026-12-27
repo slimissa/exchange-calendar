@@ -49,7 +49,6 @@
       {
         "date": "2025-03-31",
         "name": "Eid al-Fitr Holiday",
-        "predicted": false,
         "source_url": "https://www.casablanca-bourse.com/en/trading-calendar",
         "status": "closed"
       },
@@ -62,7 +61,6 @@
       {
         "date": "2025-06-26",
         "name": "Islamic New Year",
-        "predicted": false,
         "source_url": "https://www.casablanca-bourse.com/en/trading-calendar",
         "status": "closed"
       },
@@ -93,7 +91,6 @@
       {
         "date": "2025-09-05",
         "name": "Prophet's Birthday",
-        "predicted": false,
         "source_url": "https://www.casablanca-bourse.com/en/trading-calendar",
         "status": "closed"
       },
@@ -441,6 +438,7 @@
   },
   "mic": "XCAS",
   "name": "Casablanca Stock Exchange",
+  "note": "4e4 (ADR 0016 R6): 3 2025 entries carried an explicit predicted: false set by the v2.1.12 reconciliation (CHANGELOG [2.1.12]); its bases were leads, not a Casablanca Stock Exchange notice (Eid al-Fitr 2025-03-31: Gulf News's cross-country moon-sighting roundup; Islamic New Year 2025-06-26: the Saudi Press Agency / Supreme Court announcement of the Hijri new year (the same kind of evidence v2.1.12 itself rejected for XSAU and the Qatar file: 'a Hijri calendar-transition announcement, not evidence the exchange treats it as a trading holiday'); Prophet's Birthday 2025-09-05: 'government/exchange announcements', none named). An explicit false asserts that the exchange's notice was read, so the field is removed; values unchanged. To collect: Casablanca Stock Exchange's own 2025 notice for these days.",
   "regular_hours": {
     "close": "15:30",
     "open": "09:30"

@@ -55,7 +55,6 @@
       {
         "date": "2025-06-26",
         "name": "Islamic New Year",
-        "predicted": false,
         "source_url": "https://www.bse.com.lb/trading-calendar",
         "status": "closed"
       },
@@ -296,6 +295,7 @@
   },
   "mic": "XBEY",
   "name": "Beirut Stock Exchange",
+  "note": "4e4 (ADR 0016 R6): 1 2025 entry carried an explicit predicted: false set by the v2.1.12 reconciliation (CHANGELOG [2.1.12]); its bases were leads, not a Beirut Stock Exchange notice (Islamic New Year 2025-06-26: the Saudi Press Agency / Supreme Court announcement of the Hijri new year (the same kind of evidence v2.1.12 itself rejected for XSAU and the Qatar file: 'a Hijri calendar-transition announcement, not evidence the exchange treats it as a trading holiday')). An explicit false asserts that the exchange's notice was read, so the field is removed; values unchanged. To collect: Beirut Stock Exchange's own 2025 notice for this day.",
   "regular_hours": {
     "close": "12:30",
     "open": "09:30"

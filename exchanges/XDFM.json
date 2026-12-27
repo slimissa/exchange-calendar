@@ -55,14 +55,12 @@
       {
         "date": "2025-06-26",
         "name": "Islamic New Year",
-        "predicted": false,
         "source_url": "https://www.ummulqura.org.sa/",
         "status": "closed"
       },
       {
         "date": "2025-09-05",
         "name": "Prophet's Birthday",
-        "predicted": false,
         "source_url": "https://www.dfm.ae/en/trading/trading-hours",
         "status": "closed"
       },
@@ -338,6 +336,7 @@
   },
   "mic": "XDFM",
   "name": "Dubai Financial Market",
+  "note": "4e4 (ADR 0016 R6): 2 2025 entries carried an explicit predicted: false set by the v2.1.12 reconciliation (CHANGELOG [2.1.12]); its bases were leads, not a Dubai Financial Market notice (Islamic New Year 2025-06-26: the Saudi Press Agency / Supreme Court announcement of the Hijri new year (the same kind of evidence v2.1.12 itself rejected for XSAU and the Qatar file: 'a Hijri calendar-transition announcement, not evidence the exchange treats it as a trading holiday'); Prophet's Birthday 2025-09-05: 'government/exchange announcements', none named). An explicit false asserts that the exchange's notice was read, so the field is removed; values unchanged. To collect: Dubai Financial Market's own 2025 notice for these days.",
   "regular_hours": {
     "close": "15:00",
     "open": "10:00"

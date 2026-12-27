@@ -49,28 +49,24 @@
       {
         "date": "2025-03-31",
         "name": "Eid al-Fitr Holiday",
-        "predicted": false,
         "source_url": "https://www.adx.ae/trading-calendar",
         "status": "closed"
       },
       {
         "date": "2025-04-01",
         "name": "Eid al-Fitr Holiday",
-        "predicted": false,
         "source_url": "https://www.adx.ae/trading-calendar",
         "status": "closed"
       },
       {
         "date": "2025-06-26",
         "name": "Islamic New Year",
-        "predicted": false,
         "source_url": "https://www.adx.ae/trading-calendar",
         "status": "closed"
       },
       {
         "date": "2025-09-05",
         "name": "Prophet's Birthday",
-        "predicted": false,
         "source_url": "https://www.adx.ae/trading-calendar",
         "status": "closed"
       },
@@ -255,6 +251,7 @@
   },
   "mic": "XTAD",
   "name": "Abu Dhabi Securities Exchange",
+  "note": "4e4 (ADR 0016 R6): 4 2025 entries carried an explicit predicted: false set by the v2.1.12 reconciliation (CHANGELOG [2.1.12]); its bases were leads, not a Abu Dhabi Securities Exchange notice (Eid al-Fitr 2025-03-31, 2025-04-01: no source named in the reconciliation; Islamic New Year 2025-06-26: the Saudi Press Agency / Supreme Court announcement of the Hijri new year (the same kind of evidence v2.1.12 itself rejected for XSAU and the Qatar file: 'a Hijri calendar-transition announcement, not evidence the exchange treats it as a trading holiday'); Prophet's Birthday 2025-09-05: 'government/exchange announcements', none named). An explicit false asserts that the exchange's notice was read, so the field is removed; values unchanged. To collect: Abu Dhabi Securities Exchange's own 2025 notice for these days.",
   "regular_hours": {
     "close": "14:00",
     "open": "10:00"

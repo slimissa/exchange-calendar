@@ -67,14 +67,12 @@
       {
         "date": "2025-06-06",
         "name": "Eid al-Adha",
-        "predicted": false,
         "source_url": "https://ngxgroup.com/trading-calendar",
         "status": "closed"
       },
       {
         "date": "2025-06-09",
         "name": "Eid al-Adha Holiday",
-        "predicted": false,
         "source_url": "https://ngxgroup.com/trading-calendar",
         "status": "closed"
       },
@@ -348,7 +346,7 @@
   },
   "mic": "XNSA",
   "name": "Nigerian Stock Exchange",
-  "note": "Regular hours (4b5): 09:30-16:00 Lagos from 2026-11-22, under ADR 0014 section 8 (NGX Trading Market Structure, undated: continuous trading from 9:30am, pre-close 3:50pm, close 4:00pm). The 10:00-14:30 entry is kept and unconfirmed.",
+  "note": "Regular hours (4b5): 09:30-16:00 Lagos from 2026-11-22, under ADR 0014 section 8 (NGX Trading Market Structure, undated: continuous trading from 9:30am, pre-close 3:50pm, close 4:00pm). The 10:00-14:30 entry is kept and unconfirmed. 4e4 (ADR 0016 R6): 2 2025 entries carried an explicit predicted: false set by the v2.1.12 reconciliation (CHANGELOG [2.1.12]); its bases were leads, not a Nigerian Stock Exchange notice (Eid al-Adha 2025-06-06, 2025-06-09: Nigeria's Federal Ministry of Interior press release). An explicit false asserts that the exchange's notice was read, so the field is removed; values unchanged. To collect: Nigerian Stock Exchange's own 2025 notice for these days.",
   "regular_hours": [
     {
       "close": "14:30",

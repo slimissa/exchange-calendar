@@ -49,21 +49,18 @@
       {
         "date": "2025-03-31",
         "name": "Eid al-Fitr",
-        "predicted": false,
         "source_url": "https://www.dsebd.org/trading-calendar",
         "status": "closed"
       },
       {
         "date": "2025-04-01",
         "name": "Eid al-Fitr Holiday",
-        "predicted": false,
         "source_url": "https://www.dsebd.org/trading-calendar",
         "status": "closed"
       },
       {
         "date": "2025-04-02",
         "name": "Eid al-Fitr Holiday",
-        "predicted": false,
         "source_url": "https://www.dsebd.org/trading-calendar",
         "status": "closed"
       },
@@ -316,6 +313,7 @@
   },
   "mic": "XDHA",
   "name": "Dhaka Stock Exchange",
+  "note": "4e4 (ADR 0016 R6): 3 2025 entries carried an explicit predicted: false set by the v2.1.12 reconciliation (CHANGELOG [2.1.12]); its bases were leads, not a Dhaka Stock Exchange notice (Eid al-Fitr 2025-03-31, 2025-04-01, 2025-04-02: Gulf News's cross-country moon-sighting roundup). An explicit false asserts that the exchange's notice was read, so the field is removed; values unchanged. To collect: Dhaka Stock Exchange's own 2025 notice for these days.",
   "regular_hours": {
     "close": "14:30",
     "open": "10:00"

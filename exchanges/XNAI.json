@@ -73,7 +73,6 @@
       {
         "date": "2025-03-31",
         "name": "Eid al-Fitr",
-        "predicted": false,
         "source_url": "https://www.nse.co.ke/trading-calendar",
         "status": "closed"
       },
@@ -332,6 +331,7 @@
   },
   "mic": "XNAI",
   "name": "Nairobi Securities Exchange",
+  "note": "4e4 (ADR 0016 R6): 1 2025 entry carried an explicit predicted: false set by the v2.1.12 reconciliation (CHANGELOG [2.1.12]); its bases were leads, not a Nairobi Securities Exchange notice (Eid al-Fitr 2025-03-31: Gulf News's cross-country moon-sighting roundup). An explicit false asserts that the exchange's notice was read, so the field is removed; values unchanged. To collect: Nairobi Securities Exchange's own 2025 notice for this day.",
   "regular_hours": {
     "close": "15:00",
     "open": "09:30"

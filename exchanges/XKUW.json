@@ -61,42 +61,36 @@
       {
         "date": "2025-03-30",
         "name": "Eid al-Fitr",
-        "predicted": false,
         "source_url": "https://www.boursakuwait.com.kw/trading-calendar",
         "status": "closed"
       },
       {
         "date": "2025-03-31",
         "name": "Eid al-Fitr Holiday",
-        "predicted": false,
         "source_url": "https://www.boursakuwait.com.kw/trading-calendar",
         "status": "closed"
       },
       {
         "date": "2025-04-01",
         "name": "Eid al-Fitr Holiday",
-        "predicted": false,
         "source_url": "https://www.boursakuwait.com.kw/trading-calendar",
         "status": "closed"
       },
       {
         "date": "2025-04-02",
         "name": "Eid al-Fitr Holiday",
-        "predicted": false,
         "source_url": "https://www.boursakuwait.com.kw/trading-calendar",
         "status": "closed"
       },
       {
         "date": "2025-06-26",
         "name": "Islamic New Year",
-        "predicted": false,
         "source_url": "https://www.boursakuwait.com.kw/trading-calendar",
         "status": "closed"
       },
       {
         "date": "2025-09-04",
         "name": "Prophet's Birthday",
-        "predicted": false,
         "source_url": "https://www.boursakuwait.com.kw/trading-calendar",
         "status": "closed"
       },
@@ -288,7 +282,7 @@
   },
   "mic": "XKUW",
   "name": "Bursa Kuwait",
-  "note": "Regular hours (4b5): 09:00-13:10 from 2025-10-12 (Boursa Kuwait's extension page: continuous 9:00-13:00, closing auction 13:00-13:10 with a random close in the last 30 seconds, trade at last 13:10-13:15). The 2025 entry (09:00-12:30) is kept and unconfirmed. The 12:30-13:00 lunch break the registry carried is removed: the page has continuous trading run from 9:00 to 1:00 without a break.",
+  "note": "Regular hours (4b5): 09:00-13:10 from 2025-10-12 (Boursa Kuwait's extension page: continuous 9:00-13:00, closing auction 13:00-13:10 with a random close in the last 30 seconds, trade at last 13:10-13:15). The 2025 entry (09:00-12:30) is kept and unconfirmed. The 12:30-13:00 lunch break the registry carried is removed: the page has continuous trading run from 9:00 to 1:00 without a break. 4e4 (ADR 0016 R6): 6 2025 entries carried an explicit predicted: false set by the v2.1.12 reconciliation (CHANGELOG [2.1.12]); its bases were leads, not a Bursa Kuwait notice (Eid al-Fitr 2025-03-30, 2025-03-31, 2025-04-01, 2025-04-02: no source named in the reconciliation; Islamic New Year 2025-06-26: the Saudi Press Agency / Supreme Court announcement of the Hijri new year (the same kind of evidence v2.1.12 itself rejected for XSAU and the Qatar file: 'a Hijri calendar-transition announcement, not evidence the exchange treats it as a trading holiday'); Prophet's Birthday 2025-09-04: no source named ('confirmed correct as-is')). An explicit false asserts that the exchange's notice was read, so the field is removed; values unchanged. To collect: Bursa Kuwait's own 2025 notice for these days.",
   "regular_hours": [
     {
       "close": "12:30",
