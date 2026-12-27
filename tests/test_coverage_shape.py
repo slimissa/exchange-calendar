@@ -90,7 +90,8 @@ def test_some_exchanges_have_coverage():
     # 36: + XTAL (4c10). 37: + XBOG (4c10). 38: + XLIM (4c10).
     # 39: + XSGO (4c10). 40: + XZAG (4c11).
     # 41: + XBDA (4c11). 42: + XRIS, 43: + XPHS (4c12). 44: + XKAR, 45: + XSAU (4c13).
-    assert len(with_cov) == 45
+    # 46: + XGSE (4e4, so its predicted observed days can be held on doubt).
+    assert len(with_cov) == 46
 
 
 def _xetr_without_bounds():

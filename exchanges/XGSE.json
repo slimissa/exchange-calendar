@@ -204,7 +204,8 @@
       },
       {
         "date": "2026-12-28",
-        "name": "Boxing Day (observed)",
+        "name": "Boxing Day (observed) (predicted)",
+        "predicted": true,
         "source_url": "https://gse.com.gh/trading-calendar",
         "status": "closed"
       },
@@ -234,7 +235,8 @@
       },
       {
         "date": "2027-05-03",
-        "name": "Labour Day (observed)",
+        "name": "Labour Day (observed) (predicted)",
+        "predicted": true,
         "source_url": "https://gse.com.gh/trading-calendar",
         "status": "closed"
       },
@@ -252,19 +254,22 @@
       },
       {
         "date": "2027-12-27",
-        "name": "Christmas Day (observed)",
+        "name": "Christmas Day (observed) (predicted)",
+        "predicted": true,
         "source_url": "https://gse.com.gh/trading-calendar",
         "status": "closed"
       },
       {
         "date": "2027-12-28",
-        "name": "Boxing Day (observed)",
+        "name": "Boxing Day (observed) (predicted)",
+        "predicted": true,
         "source_url": "https://gse.com.gh/trading-calendar",
         "status": "closed"
       },
       {
         "date": "2028-01-03",
-        "name": "New Year's Day (observed)",
+        "name": "New Year's Day (observed) (predicted)",
+        "predicted": true,
         "source_url": "https://gse.com.gh/trading-calendar",
         "status": "closed"
       },
@@ -330,7 +335,8 @@
       },
       {
         "date": "2029-01-08",
-        "name": "Constitution Day (observed)",
+        "name": "Constitution Day (observed) (predicted)",
+        "predicted": true,
         "source_url": "https://gse.com.gh/trading-calendar",
         "status": "closed"
       },
@@ -402,6 +408,37 @@
   "verification": {
     "basis": "fetcher:implemented",
     "class": "source_verified",
+    "coverage": {
+      "from": "2025-01-01",
+      "ranges": [
+        "trading_days"
+      ],
+      "sources": [
+        {
+          "from": "2025-01-01",
+          "recheck_date": "2027-01-27",
+          "source": "exchange_publications (GSE's holiday lists: 2026 at gse.com.gh/events/, re-read 2026-10-11; 2025 at gse.com.gh/?p=44200, seen through search; the Interior Ministry's declarations, read through press reports; BLOCKED.md); 2026-12-28 Boxing Day (observed) predicted and unconfirmed: GSE observes a weekend holiday on the following working day 'if declared by the Government' and no 2026 declaration has been read (BLOCKED.md: 'They are predictions and are not marked `predicted` in the file'; flagged in 4e4)",
+          "to": "2026-12-31",
+          "unconfirmed": [
+            "2026-12-28"
+          ]
+        },
+        {
+          "from": "2027-01-01",
+          "recheck_date": "2027-02-21",
+          "source": "standing GSE holiday pattern (GSE has published no list for 2027-2029: BLOCKED.md, '2027-2029 open class'); the (observed) days 2027-05-03, 2027-12-27, 2027-12-28, 2028-01-03 and 2029-01-08 are predicted and unconfirmed until GSE's list and the Ministry's declarations for the year are read (4e4)",
+          "to": "2029-12-31",
+          "unconfirmed": [
+            "2027-05-03",
+            "2027-12-27",
+            "2027-12-28",
+            "2028-01-03",
+            "2029-01-08"
+          ]
+        }
+      ],
+      "to": "2029-12-31"
+    },
     "last_checked": "2026-11-21",
     "reference_note": "fetcher_status is implemented: CI checks the registry against the exchange's own page on every run; no reference library covers it."
   },

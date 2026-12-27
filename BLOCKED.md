@@ -1319,8 +1319,11 @@ A calendar exists and no unresolved block is recorded. These entries are kept be
 - **Not false closures.** The file's "(observed)" entries for weekend holidays (2026-12-28,
   2027-05-03, 2027-12-27, 2027-12-28, 2028-01-03, 2029-01-08) are consistent with GSE's
   own rule, which applies the following working day if the Government declares it. This
-  differs from ZSE, which never moves one. They are predictions and are not marked
-  `predicted` in the file.
+  differs from ZSE, which never moves one. They are predictions. Until 4e4 they were not
+  marked `predicted` in the file; 4e4 (ADR 0016 R3) flags all six and holds them on doubt
+  in the coverage spans it adds to `exchanges/XGSE.json` (2026-12-28 with recheck_date
+  2027-01-27, the 30-day cap of R5(d); the 2027-2029 five with 2027-02-21). To collect:
+  the Ministry's declaration and GSE's notice for each observed day.
 
 ### 2027–2029 open class
 
