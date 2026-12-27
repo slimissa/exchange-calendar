@@ -113,10 +113,19 @@ class TestXTUNFixedHolidays:
         assert "2025-05-01" in explicit_dates
         assert explicit_dates["2025-05-01"]["name"] == "Labour Day"
 
-    def test_labour_day_2027_substitute(self, explicit_dates):
-        """May 1, 2027 is Saturday — substitute to Monday May 3."""
+    def test_labour_day_2027_no_substitute(self, explicit_dates):
+        """May 1, 2027 is a Saturday. The exchange's 2027 holiday page lists
+        1 May only and names weekends plus the listed holidays as the
+        non-operating days, with no substitution (XTUN1), so Monday 3 May
+        trades."""
         assert "2027-05-01" not in explicit_dates
-        assert "2027-05-03" in explicit_dates
+        assert "2027-05-03" not in explicit_dates
+
+    def test_eid_al_fitr_2027_three_days(self, explicit_dates):
+        """The 2027 page: 'March 09, 10 and 11(*) Aid Al-Fitr' (lunar, predicted)."""
+        for day in ("2027-03-09", "2027-03-10", "2027-03-11"):
+            assert explicit_dates[day]["predicted"] is True
+            assert explicit_dates[day]["source_url"] == "https://tunis-stockexchange.com/en/jours-feries"
 
     def test_republic_day_2025(self, explicit_dates):
         """Jul 25, 2025 is Friday."""
@@ -274,8 +283,11 @@ class TestXTUNStructure:
             assert start <= d <= end
 
     def test_source_url_consistency(self, explicit_dates):
+        # The exchange moved to tunis-stockexchange.com in April 2026; entries
+        # re-read against its pages (XTUN1) cite the new site or its Wayback capture.
         for entry in explicit_dates.values():
-            assert "bvmt.com.tn" in entry["source_url"]
+            assert ("bvmt.com.tn" in entry["source_url"]
+                    or "tunis-stockexchange.com/en/jours-feries" in entry["source_url"])
 
 
 # ──────────────────────────────────────────────────────────────
@@ -303,6 +315,8 @@ class TestXTUNSubstitution:
         assert "2028-01-01" not in explicit_dates  # Saturday
         assert "2027-05-01" not in explicit_dates  # Saturday
 
-    def test_observed_names(self, explicit_dates):
-        observed_count = sum(1 for e in explicit_dates.values() if "observed" in e["name"].lower())
-        assert observed_count >= 2, f"Expected some observed holidays, got {observed_count}"
+    def test_no_observed_days_in_2027(self, explicit_dates):
+        """The exchange's 2027 page gives no substitution rule (XTUN1)."""
+        observed = [d for d, e in explicit_dates.items()
+                    if d.startswith("2027") and "observed" in e["name"].lower()]
+        assert observed == []

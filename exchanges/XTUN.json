@@ -157,58 +157,59 @@
       {
         "date": "2027-01-01",
         "name": "New Year's Day",
-        "source_url": "https://www.bvmt.com.tn/trading-calendar",
+        "source_url": "https://tunis-stockexchange.com/en/jours-feries",
         "status": "closed"
       },
       {
         "date": "2027-03-09",
         "name": "Eid al-Fitr (predicted)",
         "predicted": true,
-        "source_url": "https://www.bvmt.com.tn/trading-calendar",
+        "source_url": "https://tunis-stockexchange.com/en/jours-feries",
         "status": "closed"
       },
       {
         "date": "2027-03-10",
         "name": "Eid al-Fitr Holiday (predicted)",
         "predicted": true,
-        "source_url": "https://www.bvmt.com.tn/trading-calendar",
+        "source_url": "https://tunis-stockexchange.com/en/jours-feries",
+        "status": "closed"
+      },
+      {
+        "date": "2027-03-11",
+        "name": "Eid al-Fitr Holiday (predicted)",
+        "predicted": true,
+        "source_url": "https://tunis-stockexchange.com/en/jours-feries",
         "status": "closed"
       },
       {
         "date": "2027-04-09",
         "name": "Martyrs' Day",
-        "source_url": "https://www.bvmt.com.tn/trading-calendar",
-        "status": "closed"
-      },
-      {
-        "date": "2027-05-03",
-        "name": "Labour Day (observed)",
-        "source_url": "https://www.bvmt.com.tn/trading-calendar",
+        "source_url": "https://tunis-stockexchange.com/en/jours-feries",
         "status": "closed"
       },
       {
         "date": "2027-05-17",
         "name": "Eid al-Adha Holiday (predicted)",
         "predicted": true,
-        "source_url": "https://www.bvmt.com.tn/trading-calendar",
+        "source_url": "https://tunis-stockexchange.com/en/jours-feries",
         "status": "closed"
       },
       {
         "date": "2027-08-13",
         "name": "Women's Day",
-        "source_url": "https://www.bvmt.com.tn/trading-calendar",
+        "source_url": "https://tunis-stockexchange.com/en/jours-feries",
         "status": "closed"
       },
       {
         "date": "2027-10-15",
         "name": "Evacuation Day",
-        "source_url": "https://www.bvmt.com.tn/trading-calendar",
+        "source_url": "https://tunis-stockexchange.com/en/jours-feries",
         "status": "closed"
       },
       {
         "date": "2027-12-17",
         "name": "Revolution Day",
-        "source_url": "https://www.bvmt.com.tn/trading-calendar",
+        "source_url": "https://tunis-stockexchange.com/en/jours-feries",
         "status": "closed"
       },
       {
@@ -218,15 +219,15 @@
         "status": "closed"
       },
       {
-        "date": "2028-03-20",
-        "name": "Independence Day",
+        "date": "2028-02-28",
+        "name": "Eid al-Fitr Holiday (predicted)",
+        "predicted": true,
         "source_url": "https://www.bvmt.com.tn/trading-calendar",
         "status": "closed"
       },
       {
-        "date": "2028-02-28",
-        "name": "Eid al-Fitr Holiday (predicted)",
-        "predicted": true,
+        "date": "2028-03-20",
+        "name": "Independence Day",
         "source_url": "https://www.bvmt.com.tn/trading-calendar",
         "status": "closed"
       },
@@ -277,12 +278,6 @@
         "status": "closed"
       },
       {
-        "date": "2029-03-20",
-        "name": "Independence Day",
-        "source_url": "https://www.bvmt.com.tn/trading-calendar",
-        "status": "closed"
-      },
-      {
         "date": "2029-02-14",
         "name": "Eid al-Fitr (predicted)",
         "predicted": true,
@@ -297,14 +292,14 @@
         "status": "closed"
       },
       {
-        "date": "2029-04-09",
-        "name": "Martyrs' Day",
+        "date": "2029-03-20",
+        "name": "Independence Day",
         "source_url": "https://www.bvmt.com.tn/trading-calendar",
         "status": "closed"
       },
       {
-        "date": "2029-05-01",
-        "name": "Labour Day",
+        "date": "2029-04-09",
+        "name": "Martyrs' Day",
         "source_url": "https://www.bvmt.com.tn/trading-calendar",
         "status": "closed"
       },
@@ -323,8 +318,21 @@
         "status": "closed"
       },
       {
+        "date": "2029-05-01",
+        "name": "Labour Day",
+        "source_url": "https://www.bvmt.com.tn/trading-calendar",
+        "status": "closed"
+      },
+      {
         "date": "2029-05-14",
         "name": "Islamic New Year (predicted)",
+        "predicted": true,
+        "source_url": "https://www.bvmt.com.tn/trading-calendar",
+        "status": "closed"
+      },
+      {
+        "date": "2029-07-24",
+        "name": "Prophet's Birthday (predicted)",
         "predicted": true,
         "source_url": "https://www.bvmt.com.tn/trading-calendar",
         "status": "closed"
@@ -338,13 +346,6 @@
       {
         "date": "2029-08-13",
         "name": "Women's Day",
-        "source_url": "https://www.bvmt.com.tn/trading-calendar",
-        "status": "closed"
-      },
-      {
-        "date": "2029-07-24",
-        "name": "Prophet's Birthday (predicted)",
-        "predicted": true,
         "source_url": "https://www.bvmt.com.tn/trading-calendar",
         "status": "closed"
       },
@@ -365,7 +366,7 @@
   },
   "mic": "XTUN",
   "name": "Tunis Stock Exchange",
-  "note": "4e4 (ADR 0016 R6): 4 2025 entries carried an explicit predicted: false set by the v2.1.12 reconciliation (CHANGELOG [2.1.12]); its bases were leads, not a Tunis Stock Exchange notice (Eid al-Fitr 2025-03-31, 2025-04-01: Gulf News's cross-country moon-sighting roundup; Islamic New Year 2025-06-26: the Saudi Press Agency / Supreme Court announcement of the Hijri new year (the same kind of evidence v2.1.12 itself rejected for XSAU and the Qatar file: 'a Hijri calendar-transition announcement, not evidence the exchange treats it as a trading holiday'); Prophet's Birthday 2025-09-04: no source named ('confirmed correct as-is')). An explicit false asserts that the exchange's notice was read, so the field is removed; values unchanged. To collect: Tunis Stock Exchange's own 2025 notice for these days.",
+  "note": "4e4 (ADR 0016 R6): 4 2025 entries carried an explicit predicted: false set by the v2.1.12 reconciliation (CHANGELOG [2.1.12]); its bases were leads, not a Tunis Stock Exchange notice (Eid al-Fitr 2025-03-31, 2025-04-01: Gulf News's cross-country moon-sighting roundup; Islamic New Year 2025-06-26: the Saudi Press Agency / Supreme Court announcement of the Hijri new year (the same kind of evidence v2.1.12 itself rejected for XSAU and the Qatar file: 'a Hijri calendar-transition announcement, not evidence the exchange treats it as a trading holiday'); Prophet's Birthday 2025-09-04: no source named ('confirmed correct as-is')). An explicit false asserts that the exchange's notice was read, so the field is removed; values unchanged. To collect: Tunis Stock Exchange's own 2025 notice for these days. XTUN1 (2026-12-27): the exchange's current site is tunis-stockexchange.com; its holiday page (https://tunis-stockexchange.com/en/jours-feries, printed by the maintainer 27/12/2026 17:08) says 'Non-operating days at the Tunis Stock Exchange for the year 2027 are Saturdays and Sundays, as well as the following public holidays': 1 January; 9, 10 and 11 March(*) Aid Al-Fitr; 20 March Independence Day, Eid al-Fitr; 9 April Martyrs' Day; 1 May Labour Day; 16 and 17 May(*) Eid al-Adha; 6 June(*) Hijri New Year; 25 July Republic Day; 13 August Women's Day; 14 August(*) Mawlid; 15 October Evacuation Day; 17 December Revolution and Youth Day; '(*) Dépend du calendrier lunaire'. The 2027 entries cite that page. 2027-03-11 (Thursday) is added, predicted (marked (*)). 2027-05-03 'Labour Day (observed)' is removed: the page lists 1 May (a Saturday) only, names weekends plus the listed holidays as the non-operating days, and gives no substitution. The page's 20 March, 1 May, 16 May, 6 June, 25 July and 14 August fall on a weekend in 2027 and have no entry. The lunar dates 2027-03-09, 03-10, 03-11 and 05-17 stay predicted.",
   "regular_hours": {
     "close": "14:00",
     "open": "09:00"
