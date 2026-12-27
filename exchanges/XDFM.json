@@ -91,8 +91,22 @@
         "status": "closed"
       },
       {
+        "date": "2026-03-19",
+        "name": "Eid Al Fitr",
+        "predicted": false,
+        "source_url": "https://assets.dfm.ae/docs/default-source/circulars/circular-12-2025-trading-and-settlementholidays-for-the-calendar-year-2026-for-securities-market-excluding-derivatives-contracts-english.pdf?sfvrsn=cffc8981_0",
+        "status": "closed"
+      },
+      {
         "date": "2026-03-20",
         "name": "Eid al-Fitr",
+        "source_url": "https://assets.dfm.ae/docs/default-source/circulars/circular-12-2025-trading-and-settlementholidays-for-the-calendar-year-2026-for-securities-market-excluding-derivatives-contracts-english.pdf?sfvrsn=cffc8981_0",
+        "status": "closed"
+      },
+      {
+        "date": "2026-05-26",
+        "name": "Arafah (HAJ) Day",
+        "predicted": false,
         "source_url": "https://assets.dfm.ae/docs/default-source/circulars/circular-12-2025-trading-and-settlementholidays-for-the-calendar-year-2026-for-securities-market-excluding-derivatives-contracts-english.pdf?sfvrsn=cffc8981_0",
         "status": "closed"
       },
@@ -111,6 +125,13 @@
       {
         "date": "2026-05-29",
         "name": "Eid al-Adha Holiday",
+        "source_url": "https://assets.dfm.ae/docs/default-source/circulars/circular-12-2025-trading-and-settlementholidays-for-the-calendar-year-2026-for-securities-market-excluding-derivatives-contracts-english.pdf?sfvrsn=cffc8981_0",
+        "status": "closed"
+      },
+      {
+        "date": "2026-06-16",
+        "name": "Hijri New Year's Day",
+        "predicted": false,
         "source_url": "https://assets.dfm.ae/docs/default-source/circulars/circular-12-2025-trading-and-settlementholidays-for-the-calendar-year-2026-for-securities-market-excluding-derivatives-contracts-english.pdf?sfvrsn=cffc8981_0",
         "status": "closed"
       },
