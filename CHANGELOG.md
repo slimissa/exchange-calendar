@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Fixed
+
+- XTUN 2027 from the Tunis Stock Exchange's holiday page (XTUN1; https://tunis-stockexchange.com/en/jours-feries, printed 27/12/2026): "Non-operating days at the Tunis Stock Exchange for the year 2027 are Saturdays and Sundays, as well as the following public holidays", with "March 09, 10 and 11(*) Aid Al-Fitr" and "May 1st Labour Day". 2027-03-11 is added, closed, predicted (marked "(*) Dépend du calendrier lunaire"); 2027-05-03 "Labour Day (observed)" is removed (1 May is a Saturday and the page gives no substitution). Every 2027 entry now cites the page; the lunar dates 2027-03-09, 03-10, 03-11 and 05-17 stay predicted and are held on doubt (recheck_date 2027-02-21).
+- XTUN 2026 closures that were missing (XTUN1): 2026-05-27 and 2026-05-28 (Eid al-Adha), 2026-06-16 (Hijri New Year) and 2026-08-25 (Mawlid), from the 14 May 2026 Wayback capture of the same page (its only 2026 capture), which lists them as lunar (*) dates. They carry no `predicted` field (past dates) and are listed unconfirmed in the new 2026 coverage span with recheck_date 2027-02-21: no exchange notice or bulletin names those days. The exchange's notice for the week of 15-19 June 2026 confirms one closure that week, "the day of the Hijri New Year which will be officially announced by the Mufti of the Republic", without the date; Official Bulletins N° 8845 (22 May) and N° 8891 (30 July) leave 3 weekdays without a session in between, as 27-28 May and one June day would. A consumer's report was the lead.
+- XTUN gains `verification.coverage` (2025 and 2028-2029 "not covered"; 2026 and 2027 exchange publications). BLOCKED.md records the exchange's new site; `fetcher_status` stays `none`. `holidays_predicted` 309 -> 310 (+ XTUN 2027-03-11).
+
 ## [2.44.1] - 2026-12-27
 
 ### Added

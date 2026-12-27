@@ -216,6 +216,11 @@ The page is real, but the holiday data is not in the HTML a plain request receiv
 - **Finding (2026-09-19, retest):** With a 30 s wait and XHR logging,
   every URL tried returns a 39-byte body and no JSON endpoint appeared.
 - **Verdict:** BLOCKED (empty response: 39-byte body on every URL tried).
+- **Finding (2026-12-27, XTUN1):** the exchange moved to tunis-stockexchange.com
+  (new site, April 2026). Its holiday page, https://tunis-stockexchange.com/en/jours-feries,
+  was read from the maintainer's print (2027 list) and from its one 2026 Wayback capture
+  (14 May 2026); 2026 and 2027 now cite them (`exchanges/XTUN.json` note and coverage).
+  No fetcher was built or tested against the new site; fetcher_status stays `none`.
 
 <a id="bot-wall"></a>
 # Bot-Walled / WAF

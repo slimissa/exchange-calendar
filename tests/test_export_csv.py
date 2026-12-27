@@ -276,7 +276,8 @@ class TestFormatting:
         # 309 / 48 (4e4, ADR 0016): + XSAU's 6 Founding/National Day 2027-2029,
         # XGSE's 6 observed days and XSGO 2027-09-17 (R3); 55 explicit false
         # set from press on 2025 Islamic holidays in 14 files removed (R6).
-        assert predicted["true"] == 309 and predicted["false"] == 48
+        # 310 / 48 (XTUN1): + XTUN 2027-03-11 (Aid Al-Fitr, lunar, predicted).
+        assert predicted["true"] == 310 and predicted["false"] == 48
 
     def test_dates_times_and_integers_are_plain_text(self):
         checks = {

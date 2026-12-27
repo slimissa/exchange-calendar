@@ -2129,5 +2129,13 @@
     {"file": "tools/check_verification.py", "contains": "def triage_problems(triage: dict, data: list[dict]) -> list[str]:"},
     {"file": "docs/facts.json", "contains": "\"holidays_predicted\": 309"},
     {"file": "docs/decisions/0016-predicted-entries.md", "contains": "| XNZE | 2026-12-27 (4e4) | 2027-02-07 |"}
+  ],
+  "2.44.2": [
+    {"file": "exchanges/XTUN.json", "contains": "\"date\": \"2027-03-11\""},
+    {"file": "exchanges/XTUN.json", "contains": "https://web.archive.org/web/20260514231213/https://tunis-stockexchange.com/en/jours-feries"},
+    {"file": "exchanges/XTUN.json", "contains": "\"date\": \"2026-06-16\""},
+    {"file": "exchanges/XTUN.json", "contains": "\"date\": \"2026-08-25\""},
+    {"file": "tests/test_tunis_holidays.py", "contains": "def test_labour_day_2027_no_substitute"},
+    {"file": "docs/facts.json", "contains": "\"holidays_predicted\": 310"}
   ]
 }
