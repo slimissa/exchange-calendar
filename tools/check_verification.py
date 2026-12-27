@@ -76,6 +76,9 @@ Checks, for every exchanges/*.json:
      fail; within 14 days of expiry warns). The summary prints the
      exemption count and the nearest expiry. --today fixes the date the
      exemptions are checked against (default: the wall clock).
+  7. docs/divergence_triage.json (ADR 0016 R2, session 4e4): one verdict per
+     exchange and date, and no date marked registry_verified is a predicted
+     entry. Blocking.
 --date YYYY-MM-DD additionally requires last_checked to be exactly that date.
 A date fixed in the tool would fail on the first regeneration after it, so
 the default is the consistency rules above.
@@ -183,6 +186,35 @@ def held_on_doubt(span: dict, last_checked) -> set[str]:
     (ADR 0016 R5(d))."""
     recheck, honest, capped = doubt_state(span, last_checked)
     return set(span.get("unconfirmed") or []) if (recheck and honest and capped) else set()
+
+
+def triage_problems(triage: dict, data: list[dict]) -> list[str]:
+    """Check 7 (ADR 0016 R2; 4e4): docs/divergence_triage.json gives each
+    (exchange, date) one verdict, and a date the triage calls
+    registry_verified is not a predicted entry (a predicted entry is never
+    verified). 4e4 found XSGO 2027-09-17 under both library_error
+    (registry_verified) and unpublished."""
+    problems: list[str] = []
+    seen: dict[tuple[str, str], str] = {}
+    predicted = {(d.get("code"), e.get("date"))
+                 for d in data
+                 for e in list((d.get("holidays") or {}).get("explicit", []))
+                 + list(d.get("ad_hoc_closures", []))
+                 if e.get("predicted") is True}
+    for e in (triage or {}).get("entries", []):
+        code, verdict = e.get("exchange"), e.get("verdict")
+        for day in e.get("dates", []):
+            key = (code, day)
+            if key in seen:
+                problems.append(f"{code}: triage gives {day} two verdicts ({seen[key]} and "
+                                f"{verdict}); one date, one verdict")
+            else:
+                seen[key] = verdict
+            if e.get("status") == "registry_verified" and key in predicted:
+                problems.append(f"{code}: triage marks {day} registry_verified ({verdict}) but "
+                                f"the entry is predicted; ADR 0016 R2: a predicted entry is "
+                                f"never verified")
+    return problems
 
 
 def coverage_problems(d: dict, libraries: tuple[str, ...], lib_end: dict[str, dict[str, int]],
@@ -345,6 +377,7 @@ def check(root: Path, want_date: str | None = None) -> tuple[list[str], Counter,
                 problems.append(f"{f.name}: last_checked is {last}, expected {want_date}")
         elif last:
             problems.append(f"{f.name}: last_checked {last!r} is not YYYY-MM-DD")
+    problems += triage_problems(triage, list(data.values()))
     if len(dates) > 1:
         problems.append("last_checked differs between files: "
                         + ", ".join(f"{k} x{n}" for k, n in sorted(dates.items())))

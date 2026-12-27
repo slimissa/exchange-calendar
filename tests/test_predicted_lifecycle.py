@@ -167,7 +167,7 @@ def _write_tree(tmp_path, ex, monkeypatch):
     # the other layers are stubbed and only the M7 checks speak.
     for name in ("validate_schema", "validate_business_logic", "check_weekend_dates",
                  "check_islamic_holidays", "check_generation_range",
-                 "check_predicted_consistency"):
+                 "check_predicted_consistency", "check_explicit_false"):
         monkeypatch.setattr(validate, name, lambda *a, **k: [])
     monkeypatch.setattr(validate, "validate_cross_exchange", lambda *a, **k: [])
     d = tmp_path / "exchanges"

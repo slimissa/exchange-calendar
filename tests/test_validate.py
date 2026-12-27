@@ -569,15 +569,35 @@ class TestPredictedConsistencyCheck:
     """M6: the structured `predicted` field and legacy '(predicted)'
     name suffix should not contradict each other."""
 
-    def test_no_predicted_field_skipped(self):
-        """Absence of the field is not an error -- most existing
-        entries don't have it yet (backward compatibility)."""
+    def test_no_field_and_no_suffix_passes(self):
+        """An entry with neither the field nor the suffix is not a
+        prediction (most entries)."""
+        exchange = make_valid_exchange()
+        exchange["holidays"]["explicit"].append({
+            "date": "2025-06-01", "name": "Eid al-Fitr", "status": "closed",
+        })
+        errors = validator.check_predicted_consistency(exchange, "TEST.json")
+        assert errors == []
+
+    def test_suffix_without_field_flagged(self):
+        """4e4 (ADR 0016 R3, R7): the suffix without predicted: true is an
+        error; the field's absence was skipped before."""
         exchange = make_valid_exchange()
         exchange["holidays"]["explicit"].append({
             "date": "2025-06-01", "name": "Eid al-Fitr (predicted)", "status": "closed",
         })
         errors = validator.check_predicted_consistency(exchange, "TEST.json")
-        assert errors == []
+        assert len(errors) == 1 and "no predicted field" in errors[0]
+
+    def test_ad_hoc_closures_checked(self):
+        exchange = make_valid_exchange()
+        exchange["ad_hoc_closures"] = [
+            {"date": "2025-06-02", "name": "Storm (predicted)", "status": "closed"},
+            {"date": "2025-06-03", "name": "Storm", "status": "closed", "predicted": True},
+        ]
+        errors = validator.check_predicted_consistency(exchange, "TEST.json")
+        assert len(errors) == 2
+        assert any("2025-06-02" in e for e in errors) and any("2025-06-03" in e for e in errors)
 
     def test_predicted_true_with_suffix_passes(self):
         exchange = make_valid_exchange()
@@ -610,6 +630,61 @@ class TestPredictedConsistencyCheck:
         })
         errors = validator.check_predicted_consistency(exchange, "TEST.json")
         assert any("2025-06-01" in e for e in errors)
+
+
+class TestExplicitFalseCheck:
+    """M8 (ADR 0016 R6): an explicit predicted: false asserts that an
+    exchange notice was read (4e4)."""
+
+    def _ex(self, url="https://exchange.invalid/notice-2025", unconfirmed=None):
+        exchange = make_valid_exchange()
+        exchange["holidays"]["explicit"].append({
+            "date": "2025-06-01", "name": "Eid al-Fitr", "status": "closed",
+            "predicted": False, "source_url": url,
+        })
+        if unconfirmed is not None:
+            exchange.setdefault("verification", {})["coverage"] = {
+                "from": "2025-01-01", "to": "2025-12-31",
+                "sources": [{"from": "2025-01-01", "to": "2025-12-31",
+                             "source": "exchange_publications; unconfirmed",
+                             "unconfirmed": unconfirmed, "recheck_date": "2026-01-31"}]}
+        return exchange
+
+    def test_notice_cited_passes(self):
+        assert validator.check_explicit_false(self._ex(), "TEST.json") == []
+
+    def test_other_date_unconfirmed_passes(self):
+        assert validator.check_explicit_false(self._ex(unconfirmed=["2025-06-02"]), "TEST.json") == []
+
+    def test_reference_library_flagged(self):
+        errors = validator.check_explicit_false(
+            self._ex(url="https://github.com/gerrymanoim/exchange_calendars"), "TEST.json")
+        assert len(errors) == 1 and "reference library" in errors[0]
+
+    def test_listed_unconfirmed_flagged(self):
+        errors = validator.check_explicit_false(self._ex(unconfirmed=["2025-06-01"]), "TEST.json")
+        assert len(errors) == 1 and "listed unconfirmed" in errors[0]
+
+    def test_true_and_absent_ignored(self):
+        exchange = self._ex(url="https://github.com/gerrymanoim/exchange_calendars",
+                            unconfirmed=["2025-06-01"])
+        entry = exchange["holidays"]["explicit"][-1]
+        del entry["predicted"]
+        assert validator.check_explicit_false(exchange, "TEST.json") == []
+        entry["predicted"] = True
+        assert validator.check_explicit_false(exchange, "TEST.json") == []
+
+    def test_real_tree_passes(self):
+        root = Path(__file__).parent.parent / "exchanges"
+        errors = [e for p in sorted(root.glob("*.json"))
+                  for e in validator.check_explicit_false(json.loads(p.read_text()), p.name)]
+        assert errors == []
+
+    def test_real_tree_m6_passes(self):
+        root = Path(__file__).parent.parent / "exchanges"
+        errors = [e for p in sorted(root.glob("*.json"))
+                  for e in validator.check_predicted_consistency(json.loads(p.read_text()), p.name)]
+        assert errors == []
 
 
 # ──────────────────────────────────────────────────────────────

@@ -270,3 +270,39 @@ def test_coverage_findings_fail_the_tool(tmp_path, capsys):
     assert "coverage: XTSE: gap 2021-01-01" in capsys.readouterr().out
     assert cv.main(["--root", str(root), "--strict-coverage"]) == 1
     assert cv.main(["--root", str(ROOT), "--today", "2026-11-28"]) == 0  # 4b13: fixed date
+
+
+# ── Check 7: one triage verdict per date; a predicted entry is never verified (4e4)
+
+def _tri(*entries):
+    return {"entries": [dict(exchange="XTST", summary="s", source_url="u", **e) for e in entries]}
+
+
+_PRED = [{"code": "XTST", "holidays": {"explicit": [
+    {"date": "2027-09-17", "name": "Holiday (predicted)", "status": "closed", "predicted": True},
+    {"date": "2027-09-20", "name": "Other", "status": "closed"}]}}]
+
+
+def test_triage_one_verdict_per_date_passes():
+    t = _tri({"verdict": "unpublished", "status": "registry_unchanged", "dates": ["2027-09-17"]},
+             {"verdict": "library_error", "status": "registry_verified", "dates": ["2027-09-20"]})
+    assert cv.triage_problems(t, _PRED) == []
+
+
+def test_triage_two_verdicts_for_one_date_fails():
+    t = _tri({"verdict": "library_error", "status": "registry_unchanged", "dates": ["2027-09-17"]},
+             {"verdict": "unpublished", "status": "registry_unchanged", "dates": ["2027-09-17"]})
+    probs = cv.triage_problems(t, _PRED)
+    assert len(probs) == 1 and "two verdicts" in probs[0]
+
+
+def test_triage_registry_verified_predicted_entry_fails():
+    t = _tri({"verdict": "library_error", "status": "registry_verified", "dates": ["2027-09-17"]})
+    probs = cv.triage_problems(t, _PRED)
+    assert len(probs) == 1 and "never verified" in probs[0]
+
+
+def test_triage_real_tree_passes():
+    triage = json.loads((ROOT / "docs" / "divergence_triage.json").read_text(encoding="utf-8"))
+    data = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((ROOT / "exchanges").glob("*.json"))]
+    assert cv.triage_problems(triage, data) == []

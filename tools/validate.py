@@ -346,30 +346,71 @@ def check_generation_range(exchange: dict, filename: str) -> list:
 
 
 def check_predicted_consistency(exchange: dict, filename: str) -> list:
-    """M6: the structured `predicted` field and the legacy '(predicted)'
-    name suffix should not contradict each other. Both forms are
-    currently accepted (backward compatibility), but if an entry
-    explicitly sets `predicted` one way while its name suggests the
-    other, that's a real data inconsistency worth catching -- not
-    every entry needs the field, so this only checks entries where
-    `predicted` is explicitly present."""
+    """M6 (ADR 0016 R7): the structured `predicted` field and the
+    ' (predicted)' name suffix agree, on explicit holidays and ad hoc
+    closures. predicted: true needs the suffix; the suffix needs
+    predicted: true, so a suffix on an entry with predicted: false or
+    with no `predicted` field is an error (4e4: before, an absent field
+    was skipped, so a suffixed entry without the flag passed). An entry
+    with neither the field nor the suffix is not a prediction and passes."""
     errors = []
-    for holiday in exchange.get("holidays", {}).get("explicit", []):
-        if "predicted" not in holiday:
-            continue  # field is optional; absence is not an error
+    entries = list(exchange.get("holidays", {}).get("explicit", [])) + \
+        list(exchange.get("ad_hoc_closures", []))
+    for holiday in entries:
         name = holiday.get("name", "")
         name_says_predicted = "(predicted)" in name
-        field_says_predicted = bool(holiday["predicted"])
+        field_says_predicted = holiday.get("predicted") is True
         if field_says_predicted and not name_says_predicted:
             errors.append(
                 f"{filename}: {holiday.get('date', '?')}: predicted=true but "
                 f"name has no '(predicted)' suffix: {name!r}"
             )
-        elif not field_says_predicted and name_says_predicted:
+        elif name_says_predicted and not field_says_predicted:
+            state = ("predicted=false" if "predicted" in holiday
+                     else "no predicted field")
             errors.append(
-                f"{filename}: {holiday.get('date', '?')}: predicted=false but "
-                f"name still has '(predicted)' suffix: {name!r}"
+                f"{filename}: {holiday.get('date', '?')}: {state} but "
+                f"name has the '(predicted)' suffix: {name!r} (ADR 0016 R3, R7: "
+                f"a prediction carries predicted: true)"
             )
+    return errors
+
+
+# M8 (ADR 0016 R6): reference libraries are leads, never the notice an
+# explicit predicted: false asserts was read.
+REFERENCE_LIBRARY_URLS = ("github.com/gerrymanoim/exchange_calendars",
+                          "github.com/rsheftel/pandas_market_calendars")
+
+
+def check_explicit_false(exchange: dict, filename: str) -> list:
+    """M8 (ADR 0016 R6): an explicit `predicted: false` means the entry was
+    entered from an exchange notice that was read. Two contradictions are
+    mechanical: the entry cites a reference library as its source_url, or its
+    date is listed in the `unconfirmed` of the coverage span that holds it
+    (held on doubt, so no notice confirms it). Either is an error: drop the
+    explicit false (or set predicted: true and the suffix if it is a
+    prediction), or cite the notice. Whether some other cited page is the
+    exchange's notice for the year is a reading, not a check."""
+    errors = []
+    spans = ((exchange.get("verification") or {}).get("coverage") or {}).get("sources") or []
+    entries = list(exchange.get("holidays", {}).get("explicit", [])) + \
+        list(exchange.get("ad_hoc_closures", []))
+    for entry in entries:
+        if entry.get("predicted") is not False:
+            continue
+        day = str(entry.get("date", ""))
+        url = str(entry.get("source_url", ""))
+        if any(lib in url for lib in REFERENCE_LIBRARY_URLS):
+            errors.append(
+                f"{filename}: {day}: predicted=false cites a reference library "
+                f"({url}); ADR 0016 R6: an explicit false means an exchange notice was read")
+        for s in spans:
+            if (isinstance(s, dict) and str(s.get("from", "")) <= day <= str(s.get("to", ""))
+                    and day in (s.get("unconfirmed") or [])):
+                errors.append(
+                    f"{filename}: {day}: predicted=false but the date is listed unconfirmed "
+                    f"in coverage span {s.get('from')}..{s.get('to')}; ADR 0016 R6: an "
+                    f"explicit false means an exchange notice was read")
     return errors
 
 
@@ -561,6 +602,7 @@ def main(argv=None):
         errors.extend(check_islamic_holidays(exchange, exchange_file.name))
         errors.extend(check_generation_range(exchange, exchange_file.name))
         errors.extend(check_predicted_consistency(exchange, exchange_file.name))
+        errors.extend(check_explicit_false(exchange, exchange_file.name))
         errors.extend(check_past_due_predictions(exchange, exchange_file.name, today))
         all_warnings.extend(predicted_due_warnings(exchange, exchange_file.name, today))
         all_errors.extend(errors)
