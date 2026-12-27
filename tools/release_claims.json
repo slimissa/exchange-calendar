@@ -2117,5 +2117,17 @@
     {"file": "docs/CONSUMERS.md", "contains": "There is no generator. A snapshot is refreshed from a **tagged release**"},
     {"file": "README.md", "contains": "`tools/iso3166_snapshot.json` (v1.15.1, a byte-for-byte copy of `iso3166.json` at tag commit 6699afb1"},
     {"file": "README.md", "contains": "`tools/iso10383_snapshot.json` (v1.1.10, the MIC list extracted from `iso10383.json` at tag commit 44cf79cb"}
+  ],
+  "2.44.1": [
+    {"file": "exchanges/XSAU.json", "contains": "\"name\": \"Saudi Founding Day (predicted)\""},
+    {"file": "exchanges/XGSE.json", "contains": "\"name\": \"Boxing Day (observed) (predicted)\""},
+    {"file": "exchanges/XGSE.json", "contains": "\"recheck_date\": \"2027-01-27\""},
+    {"file": "exchanges/XNZE.json", "contains": "\"recheck_date\": \"2027-02-07\""},
+    {"file": "exchanges/XSGO.json", "contains": "\"name\": \"Fiestas Patrias additional holiday (Ley 20.983) (predicted)\""},
+    {"file": "exchanges/XCAS.json", "contains": "4e4 (ADR 0016 R6)"},
+    {"file": "tools/validate.py", "contains": "def check_explicit_false(exchange: dict, filename: str) -> list:"},
+    {"file": "tools/check_verification.py", "contains": "def triage_problems(triage: dict, data: list[dict]) -> list[str]:"},
+    {"file": "docs/facts.json", "contains": "\"holidays_predicted\": 309"},
+    {"file": "docs/decisions/0016-predicted-entries.md", "contains": "| XNZE | 2026-12-27 (4e4) | 2027-02-07 |"}
   ]
 }

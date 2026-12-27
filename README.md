@@ -325,7 +325,7 @@ Counts are over the 74 exchange files. No top-level field is `null` in any file.
 | `regular_hours` | 74 | An object, or a list of objects with `effective_from` |
 | `sessions` | 74 | List of typed intervals; see [Enums](#enums) |
 | `extended_hours` | 30 | Legacy pre- and post-market block, kept beside `sessions` |
-| `holidays.explicit` | 74 | Dated entries: 14,087 in all (13,123 `closed`, 957 `early_close`, 7 `delayed_open`; 296 flagged `predicted`) |
+| `holidays.explicit` | 74 | Dated entries: 14,087 in all (13,123 `closed`, 957 `early_close`, 7 `delayed_open`; 309 flagged `predicted`) |
 | `holidays.recurrence_rules` | 74 | 319 rules in all; see [Enums](#enums) |
 | `ad_hoc_closures` | 74 | One-off closures. **Empty in all 74 files today** (0 rows) |
 | `confidence` | 74 | One row per year inside `generation_range`: 564 rows in all |
@@ -512,7 +512,7 @@ A dated entry. All 14,087 entries have `status` `closed`, `early_close` or `dela
 { "date": "2026-11-27", "name": "Day after Thanksgiving", "status": "early_close", "early_close_time": "13:00" }
 ```
 
-That is the NYSE entry the wrapper reads: `early_close_time("2026-11-27")` returns `13:00`. A `delayed_open` entry (7 in the registry) carries `delayed_open_time`. An entry can carry `predicted: true` (296 do: a date or time derived from a rule or a precedent with no exchange notice for that year read, [ADR 0016](./docs/decisions/0016-predicted-entries.md) R1) and `weekend_exception` for the few days the exchange trades on its weekend.
+That is the NYSE entry the wrapper reads: `early_close_time("2026-11-27")` returns `13:00`. A `delayed_open` entry (7 in the registry) carries `delayed_open_time`. An entry can carry `predicted: true` (309 do: a date or time derived from a rule or a precedent with no exchange notice for that year read, [ADR 0016](./docs/decisions/0016-predicted-entries.md) R1) and `weekend_exception` for the few days the exchange trades on its weekend.
 
 ### `holidays.recurrence_rules`
 
@@ -1096,7 +1096,7 @@ Stated plainly, because a calendar is a claim and a claim needs its edges drawn.
 - **The registry is a snapshot, not a history.** Holidays are not versioned per release; replaying a past state means checking out a tag.
 - **8 fetchers do not run in CI as reliable checks** (`STABLE_EXCLUDE` in `.github/workflows/live-fetcher-check.yml`; only informational jobs run them): XHKG, XNSA and XSHG are `ci_unreachable`; XKUW and XSAU are `blocked` (HTTP 403 on 2026-09-17); XBUL is `blocked` (its robots.txt disallows all paths); XSWX (`implemented`, rendered with Playwright) runs only in the CI-unreachable job; XMOS (`implemented`) moved there in 4e2.3 after two consecutive transient failures from GitHub runners.
 - **29 exchanges are blocked** or have no fetcher ([`BLOCKED.md`](./BLOCKED.md)): 7 JS-rendered, 14 bot-walled, 3 PDF-grid, 5 dead-source, none behind a closed API. Of these, 7 were probed with the render fetcher (see [`BLOCKED.md`](./BLOCKED.md) for the per-exchange result); an eighth probe, XSWX, was resolved by it and is no longer blocked. Findings are dated snapshots, not permanent facts.
-- **Predicted entries.** 296 explicit entries are flagged `predicted`: each date or time was derived from a rule or a precedent with no exchange notice for that year read (ADR 0016 R1), for example Islamic and lunar dates that can move by a day when the moon is sighted, holidays projected from a standing rule and half days projected from an earlier year's notice. ADR 0016 governs them: `tools/validate.py` warns 14 days before a predicted date and fails a past-due one that is not held on doubt.
+- **Predicted entries.** 309 explicit entries are flagged `predicted`: each date or time was derived from a rule or a precedent with no exchange notice for that year read (ADR 0016 R1), for example Islamic and lunar dates that can move by a day when the moon is sighted, holidays projected from a standing rule and half days projected from an earlier year's notice. ADR 0016 governs them: `tools/validate.py` warns 14 days before a predicted date and fails a past-due one that is not held on doubt. Not every prediction carries the flag yet (R3): at v2.44.1, 817 explicit entries in the 2027-2029 coverage spans labelled as a standing pattern (33 exchanges) have none, and the 27 exchanges without coverage spans state no basis for their 2027-2029 entries (R8); flagging and holding them at scale is the next Phase 4e session.
 - **Source URLs expire.** Several sources are year-stamped; `docs/FETCHERS.md` lists them, and the first expiries are 2027-03-31 (XWBO, XBUD, XZAG) and 2027-06-01 (XDFM, XCAI, XMAD URLs).
 - **Only four fetchers have a freshness entry** in `fetcher_manifest.json` (XBUD, XDFM, XIST, XWBO).
 - **Ad-hoc closures are recorded for 7 exchanges** (XBDA, XBKK, XLIM, XRIS, XSGO, XTAI, XZAG) in `ad_hoc_closures`; a future unscheduled closure still needs a release.

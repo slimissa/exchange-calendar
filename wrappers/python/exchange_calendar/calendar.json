@@ -52,35 +52,30 @@
           {
             "date": "2025-03-30",
             "name": "Eid al-Fitr",
-            "predicted": false,
             "source_url": "https://www.qe.com.qa/trading-calendar",
             "status": "closed"
           },
           {
             "date": "2025-03-31",
             "name": "Eid al-Fitr Holiday",
-            "predicted": false,
             "source_url": "https://www.qe.com.qa/trading-calendar",
             "status": "closed"
           },
           {
             "date": "2025-04-01",
             "name": "Eid al-Fitr Holiday",
-            "predicted": false,
             "source_url": "https://www.qe.com.qa/trading-calendar",
             "status": "closed"
           },
           {
             "date": "2025-04-02",
             "name": "Eid al-Fitr Holiday",
-            "predicted": false,
             "source_url": "https://www.qe.com.qa/trading-calendar",
             "status": "closed"
           },
           {
             "date": "2025-04-03",
             "name": "Eid al-Fitr Holiday",
-            "predicted": false,
             "source_url": "https://www.qe.com.qa/trading-calendar",
             "status": "closed"
           },
@@ -278,7 +273,7 @@
       },
       "mic": "DSMD",
       "name": "Qatar Stock Exchange",
-      "note": "Regular hours (4b5): 09:30-13:10 Doha from 2026-11-22, under ADR 0014 section 8 (QSE General Overview, undated: continuous 09:30-13:00, closing auction between 13:09 and 13:10, trading at last 13:10-13:15). The 09:30-13:15 entry is kept and unconfirmed.",
+      "note": "Regular hours (4b5): 09:30-13:10 Doha from 2026-11-22, under ADR 0014 section 8 (QSE General Overview, undated: continuous 09:30-13:00, closing auction between 13:09 and 13:10, trading at last 13:10-13:15). The 09:30-13:15 entry is kept and unconfirmed. 4e4 (ADR 0016 R6): 5 2025 entries carried an explicit predicted: false set by the v2.1.12 reconciliation (CHANGELOG [2.1.12]); its bases were leads, not a Qatar Stock Exchange notice (Eid al-Fitr 2025-03-30, 2025-03-31, 2025-04-01, 2025-04-02, 2025-04-03: no source named in the reconciliation). An explicit false asserts that the exchange's notice was read, so the field is removed; values unchanged. To collect: Qatar Stock Exchange's own 2025 notice for these days.",
       "regular_hours": [
         {
           "close": "13:15",
@@ -4253,28 +4248,24 @@
           {
             "date": "2025-03-30",
             "name": "Eid al-Fitr",
-            "predicted": false,
             "source_url": "https://www.bahrainbourse.com/trading-calendar",
             "status": "closed"
           },
           {
             "date": "2025-03-31",
             "name": "Eid al-Fitr Holiday",
-            "predicted": false,
             "source_url": "https://www.bahrainbourse.com/trading-calendar",
             "status": "closed"
           },
           {
             "date": "2025-04-01",
             "name": "Eid al-Fitr Holiday",
-            "predicted": false,
             "source_url": "https://www.bahrainbourse.com/trading-calendar",
             "status": "closed"
           },
           {
             "date": "2025-04-02",
             "name": "Eid al-Fitr Holiday",
-            "predicted": false,
             "source_url": "https://www.bahrainbourse.com/trading-calendar",
             "status": "closed"
           },
@@ -4287,14 +4278,12 @@
           {
             "date": "2025-06-26",
             "name": "Islamic New Year",
-            "predicted": false,
             "source_url": "https://www.bahrainbourse.com/trading-calendar",
             "status": "closed"
           },
           {
             "date": "2025-09-04",
             "name": "Prophet's Birthday",
-            "predicted": false,
             "source_url": "https://www.bahrainbourse.com/trading-calendar",
             "status": "closed"
           },
@@ -4520,6 +4509,7 @@
       },
       "mic": "XBAH",
       "name": "Bahrain Bourse",
+      "note": "4e4 (ADR 0016 R6): 6 2025 entries carried an explicit predicted: false set by the v2.1.12 reconciliation (CHANGELOG [2.1.12]); its bases were leads, not a Bahrain Bourse notice (Eid al-Fitr 2025-03-30, 2025-03-31, 2025-04-01, 2025-04-02: no source named in the reconciliation; Islamic New Year 2025-06-26: the Saudi Press Agency / Supreme Court announcement of the Hijri new year (the same kind of evidence v2.1.12 itself rejected for XSAU and the Qatar file: 'a Hijri calendar-transition announcement, not evidence the exchange treats it as a trading holiday'); Prophet's Birthday 2025-09-04: no source named ('confirmed correct as-is')). An explicit false asserts that the exchange's notice was read, so the field is removed; values unchanged. To collect: Bahrain Bourse's own 2025 notice for these days.",
       "regular_hours": {
         "close": "13:00",
         "open": "09:30"
@@ -6159,7 +6149,6 @@
           {
             "date": "2025-06-26",
             "name": "Islamic New Year",
-            "predicted": false,
             "source_url": "https://www.bse.com.lb/trading-calendar",
             "status": "closed"
           },
@@ -6400,6 +6389,7 @@
       },
       "mic": "XBEY",
       "name": "Beirut Stock Exchange",
+      "note": "4e4 (ADR 0016 R6): 1 2025 entry carried an explicit predicted: false set by the v2.1.12 reconciliation (CHANGELOG [2.1.12]); its bases were leads, not a Beirut Stock Exchange notice (Islamic New Year 2025-06-26: the Saudi Press Agency / Supreme Court announcement of the Hijri new year (the same kind of evidence v2.1.12 itself rejected for XSAU and the Qatar file: 'a Hijri calendar-transition announcement, not evidence the exchange treats it as a trading holiday')). An explicit false asserts that the exchange's notice was read, so the field is removed; values unchanged. To collect: Beirut Stock Exchange's own 2025 notice for this day.",
       "regular_hours": {
         "close": "12:30",
         "open": "09:30"
@@ -18743,21 +18733,18 @@
           {
             "date": "2025-03-31",
             "name": "Eid al-Fitr",
-            "predicted": false,
             "source_url": "https://www.dar-alifta.org/",
             "status": "closed"
           },
           {
             "date": "2025-04-01",
             "name": "Eid al-Fitr Holiday",
-            "predicted": false,
             "source_url": "https://www.dar-alifta.org/",
             "status": "closed"
           },
           {
             "date": "2025-04-02",
             "name": "Eid al-Fitr Holiday",
-            "predicted": false,
             "source_url": "https://www.dar-alifta.org/",
             "status": "closed"
           },
@@ -18770,21 +18757,18 @@
           {
             "date": "2025-06-08",
             "name": "Eid al-Adha Holiday",
-            "predicted": false,
             "source_url": "https://www.egx.com.eg/en/trading-calendar/",
             "status": "closed"
           },
           {
             "date": "2025-06-09",
             "name": "Eid al-Adha Holiday",
-            "predicted": false,
             "source_url": "https://www.egx.com.eg/en/trading-calendar/",
             "status": "closed"
           },
           {
             "date": "2025-06-26",
             "name": "Islamic New Year",
-            "predicted": false,
             "source_url": "https://www.egx.com.eg/en/trading-calendar/",
             "status": "closed"
           },
@@ -18797,7 +18781,6 @@
           {
             "date": "2025-09-04",
             "name": "Prophet's Birthday",
-            "predicted": false,
             "source_url": "https://www.egx.com.eg/en/trading-calendar/",
             "status": "closed"
           },
@@ -19064,6 +19047,7 @@
       },
       "mic": "XCAI",
       "name": "Egyptian Exchange",
+      "note": "4e4 (ADR 0016 R6): 7 2025 entries carried an explicit predicted: false set by the v2.1.12 reconciliation (CHANGELOG [2.1.12]); its bases were leads, not a Egyptian Exchange notice (Eid al-Fitr 2025-03-31, 2025-04-01, 2025-04-02: Dar al-Ifta, Egypt's fatwa authority (its source_url), not the exchange; Eid al-Adha 2025-06-08, 2025-06-09: no source named in the reconciliation; Islamic New Year 2025-06-26: the Saudi Press Agency / Supreme Court announcement of the Hijri new year (the same kind of evidence v2.1.12 itself rejected for XSAU and the Qatar file: 'a Hijri calendar-transition announcement, not evidence the exchange treats it as a trading holiday'); Prophet's Birthday 2025-09-04: no source named ('confirmed correct as-is')). An explicit false asserts that the exchange's notice was read, so the field is removed; values unchanged. To collect: Egyptian Exchange's own 2025 notice for these days.",
       "regular_hours": {
         "close": "14:30",
         "open": "10:00"
@@ -19139,7 +19123,6 @@
           {
             "date": "2025-03-31",
             "name": "Eid al-Fitr Holiday",
-            "predicted": false,
             "source_url": "https://www.casablanca-bourse.com/en/trading-calendar",
             "status": "closed"
           },
@@ -19152,7 +19135,6 @@
           {
             "date": "2025-06-26",
             "name": "Islamic New Year",
-            "predicted": false,
             "source_url": "https://www.casablanca-bourse.com/en/trading-calendar",
             "status": "closed"
           },
@@ -19183,7 +19165,6 @@
           {
             "date": "2025-09-05",
             "name": "Prophet's Birthday",
-            "predicted": false,
             "source_url": "https://www.casablanca-bourse.com/en/trading-calendar",
             "status": "closed"
           },
@@ -19458,6 +19439,7 @@
       },
       "mic": "XCAS",
       "name": "Casablanca Stock Exchange",
+      "note": "4e4 (ADR 0016 R6): 3 2025 entries carried an explicit predicted: false set by the v2.1.12 reconciliation (CHANGELOG [2.1.12]); its bases were leads, not a Casablanca Stock Exchange notice (Eid al-Fitr 2025-03-31: Gulf News's cross-country moon-sighting roundup; Islamic New Year 2025-06-26: the Saudi Press Agency / Supreme Court announcement of the Hijri new year (the same kind of evidence v2.1.12 itself rejected for XSAU and the Qatar file: 'a Hijri calendar-transition announcement, not evidence the exchange treats it as a trading holiday'); Prophet's Birthday 2025-09-05: 'government/exchange announcements', none named). An explicit false asserts that the exchange's notice was read, so the field is removed; values unchanged. To collect: Casablanca Stock Exchange's own 2025 notice for these days.",
       "regular_hours": {
         "close": "15:30",
         "open": "09:30"
@@ -21826,14 +21808,12 @@
           {
             "date": "2025-06-26",
             "name": "Islamic New Year",
-            "predicted": false,
             "source_url": "https://www.ummulqura.org.sa/",
             "status": "closed"
           },
           {
             "date": "2025-09-05",
             "name": "Prophet's Birthday",
-            "predicted": false,
             "source_url": "https://www.dfm.ae/en/trading/trading-hours",
             "status": "closed"
           },
@@ -22082,6 +22062,7 @@
       },
       "mic": "XDFM",
       "name": "Dubai Financial Market",
+      "note": "4e4 (ADR 0016 R6): 2 2025 entries carried an explicit predicted: false set by the v2.1.12 reconciliation (CHANGELOG [2.1.12]); its bases were leads, not a Dubai Financial Market notice (Islamic New Year 2025-06-26: the Saudi Press Agency / Supreme Court announcement of the Hijri new year (the same kind of evidence v2.1.12 itself rejected for XSAU and the Qatar file: 'a Hijri calendar-transition announcement, not evidence the exchange treats it as a trading holiday'); Prophet's Birthday 2025-09-05: 'government/exchange announcements', none named). An explicit false asserts that the exchange's notice was read, so the field is removed; values unchanged. To collect: Dubai Financial Market's own 2025 notice for these days.",
       "regular_hours": {
         "close": "15:00",
         "open": "10:00"
@@ -22166,21 +22147,18 @@
           {
             "date": "2025-03-31",
             "name": "Eid al-Fitr",
-            "predicted": false,
             "source_url": "https://www.dsebd.org/trading-calendar",
             "status": "closed"
           },
           {
             "date": "2025-04-01",
             "name": "Eid al-Fitr Holiday",
-            "predicted": false,
             "source_url": "https://www.dsebd.org/trading-calendar",
             "status": "closed"
           },
           {
             "date": "2025-04-02",
             "name": "Eid al-Fitr Holiday",
-            "predicted": false,
             "source_url": "https://www.dsebd.org/trading-calendar",
             "status": "closed"
           },
@@ -22433,6 +22411,7 @@
       },
       "mic": "XDHA",
       "name": "Dhaka Stock Exchange",
+      "note": "4e4 (ADR 0016 R6): 3 2025 entries carried an explicit predicted: false set by the v2.1.12 reconciliation (CHANGELOG [2.1.12]); its bases were leads, not a Dhaka Stock Exchange notice (Eid al-Fitr 2025-03-31, 2025-04-01, 2025-04-02: Gulf News's cross-country moon-sighting roundup). An explicit false asserts that the exchange's notice was read, so the field is removed; values unchanged. To collect: Dhaka Stock Exchange's own 2025 notice for these days.",
       "regular_hours": {
         "close": "14:30",
         "open": "10:00"
@@ -25181,7 +25160,8 @@
           },
           {
             "date": "2026-12-28",
-            "name": "Boxing Day (observed)",
+            "name": "Boxing Day (observed) (predicted)",
+            "predicted": true,
             "source_url": "https://gse.com.gh/trading-calendar",
             "status": "closed"
           },
@@ -25211,7 +25191,8 @@
           },
           {
             "date": "2027-05-03",
-            "name": "Labour Day (observed)",
+            "name": "Labour Day (observed) (predicted)",
+            "predicted": true,
             "source_url": "https://gse.com.gh/trading-calendar",
             "status": "closed"
           },
@@ -25229,19 +25210,22 @@
           },
           {
             "date": "2027-12-27",
-            "name": "Christmas Day (observed)",
+            "name": "Christmas Day (observed) (predicted)",
+            "predicted": true,
             "source_url": "https://gse.com.gh/trading-calendar",
             "status": "closed"
           },
           {
             "date": "2027-12-28",
-            "name": "Boxing Day (observed)",
+            "name": "Boxing Day (observed) (predicted)",
+            "predicted": true,
             "source_url": "https://gse.com.gh/trading-calendar",
             "status": "closed"
           },
           {
             "date": "2028-01-03",
-            "name": "New Year's Day (observed)",
+            "name": "New Year's Day (observed) (predicted)",
+            "predicted": true,
             "source_url": "https://gse.com.gh/trading-calendar",
             "status": "closed"
           },
@@ -25307,7 +25291,8 @@
           },
           {
             "date": "2029-01-08",
-            "name": "Constitution Day (observed)",
+            "name": "Constitution Day (observed) (predicted)",
+            "predicted": true,
             "source_url": "https://gse.com.gh/trading-calendar",
             "status": "closed"
           },
@@ -25379,6 +25364,37 @@
       "verification": {
         "basis": "fetcher:implemented",
         "class": "source_verified",
+        "coverage": {
+          "from": "2025-01-01",
+          "ranges": [
+            "trading_days"
+          ],
+          "sources": [
+            {
+              "from": "2025-01-01",
+              "recheck_date": "2027-01-27",
+              "source": "exchange_publications (GSE's holiday lists: 2026 at gse.com.gh/events/, re-read 2026-10-11; 2025 at gse.com.gh/?p=44200, seen through search; the Interior Ministry's declarations, read through press reports; BLOCKED.md); 2026-12-28 Boxing Day (observed) predicted and unconfirmed: GSE observes a weekend holiday on the following working day 'if declared by the Government' and no 2026 declaration has been read (BLOCKED.md: 'They are predictions and are not marked `predicted` in the file'; flagged in 4e4)",
+              "to": "2026-12-31",
+              "unconfirmed": [
+                "2026-12-28"
+              ]
+            },
+            {
+              "from": "2027-01-01",
+              "recheck_date": "2027-02-21",
+              "source": "standing GSE holiday pattern (GSE has published no list for 2027-2029: BLOCKED.md, '2027-2029 open class'); the (observed) days 2027-05-03, 2027-12-27, 2027-12-28, 2028-01-03 and 2029-01-08 are predicted and unconfirmed until GSE's list and the Ministry's declarations for the year are read (4e4)",
+              "to": "2029-12-31",
+              "unconfirmed": [
+                "2027-05-03",
+                "2027-12-27",
+                "2027-12-28",
+                "2028-01-03",
+                "2029-01-08"
+              ]
+            }
+          ],
+          "to": "2029-12-31"
+        },
         "last_checked": "2026-11-21",
         "reference_note": "fetcher_status is implemented: CI checks the registry against the exchange's own page on every run; no reference library covers it."
       },
@@ -37754,21 +37770,18 @@
           {
             "date": "2025-03-31",
             "name": "Eid al-Fitr",
-            "predicted": false,
             "source_url": "https://www.psx.com.pk/trading-calendar",
             "status": "closed"
           },
           {
             "date": "2025-04-01",
             "name": "Eid al-Fitr Holiday",
-            "predicted": false,
             "source_url": "https://www.psx.com.pk/trading-calendar",
             "status": "closed"
           },
           {
             "date": "2025-04-02",
             "name": "Eid al-Fitr Holiday",
-            "predicted": false,
             "source_url": "https://www.psx.com.pk/trading-calendar",
             "status": "closed"
           },
@@ -38085,7 +38098,7 @@
       },
       "mic": "XKAR",
       "name": "Pakistan Stock Exchange",
-      "note": "2010-2024 sourced from exchange_calendars 4.13.2 (backfill; not independently verified): 197 closures (57 named; the 140 unnamed are exchange_calendars' Islamic holidays, which it lists ad hoc by year: Eid-ul-Fitr, Eid-ul-Azha, Ashura, Eid Milad-un-Nabi, plus 2010-01-01) and no early closes. None is moved to ad_hoc_closures: they are scheduled moon-dated holidays, not unscheduled closures. No 2010-2024 corrections. Iqbal Day: exchange_calendars closes 9 November 2010-2012 and from 2022, matching its removal from the federal list in 2015 and restoration in 2022 (lead; the notifications were not read); 9 November 2013 and 2014 were weekends. Checked 2026-11-20 (4c13). Last published year: PSX Public Notice PSX/N-89 of 20 January 2026 (https://dps.psx.com.pk/download/attachment/268947-1.pdf), 'Holiday Calendar - 2026', 17 days, the Islamic ones subject to the moon. Corrections (3; both libraries and the pre-4c13 file trade on them): Ashura 2026 is Thursday 25 and Friday 26 June per PSX/N-732 of 16 June 2026 (https://dps.psx.com.pk/download/attachment/278691-1.pdf: 'Ashura holidays on June 25 and June 26, 2026', non-trading days; N-89 had listed 24 and 25 June); Eid Milad-un-Nabi 2026 (12th Rabi-ul-Awwal, a PSX holiday in N-89, listed for 25 August subject to the moon) fell on Wednesday 26 August per the State Bank of Pakistan's circular of 24 August 2026 (https://www.sbp.org.pk/circulars/bprd-circular-letter-no-18-of-2026: 26 August 2026 'i.e. 12th Rabi-ul-Awwal, 1448 A.H.'). Eid-ul-Azha 2026 is 26-28 May per PSX/N-628 of 20 May 2026 (https://dps.psx.com.pk/download/attachment/277567-1.pdf), as the file already had. No 2027 calendar is published; 2027-2029 is the standing pattern with predicted Islamic dates. Hours (ADR 0013): PSX's trading-hours page (https://psx.com.pk/psx/exchange/general/trading-hours; no effective date) gives Monday to Thursday pre-open 09:15-09:30, order matching and confirmation 09:30-09:32, open 09:32-15:30, close 15:30, post-close session 15:35-15:50; it describes no closing auction, so the close is the end of continuous trading, 15:30, as in the file. The registry keeps open 09:30 (the end of the pre-open; continuous trading starts 09:32). Friday runs two sessions (09:17-12:00 and 14:32-16:30, post-close 16:35-16:50) and Ramadan has its own schedule each year (PSX notices); the schema has no weekday-specific or seasonal sessions, so neither is modelled (Phase 4d). The single regular_hours entry from 2010-01-01 is unconfirmed: PSX's schedule changed with the new trading system on 25 October 2021 and at other dates (leads, not read; PSX/N-413 of 2020 and its successor for the 2020 COVID hours). Regular hours (4b6): 09:32-15:30 from 2026-11-23, Monday-Thursday, under ADR 0014 section 8 (PSX Trading Hours: order matching 09:30-09:32, open 09:32-15:30). Fridays run two sessions (09:17-12:00, 14:32-16:30), which the schema cannot hold: evidence schema_limited, backlog item 'Weekday-specific sessions'. The 2010 entry (09:30-15:30) is kept and stays unconfirmed.",
+      "note": "2010-2024 sourced from exchange_calendars 4.13.2 (backfill; not independently verified): 197 closures (57 named; the 140 unnamed are exchange_calendars' Islamic holidays, which it lists ad hoc by year: Eid-ul-Fitr, Eid-ul-Azha, Ashura, Eid Milad-un-Nabi, plus 2010-01-01) and no early closes. None is moved to ad_hoc_closures: they are scheduled moon-dated holidays, not unscheduled closures. No 2010-2024 corrections. Iqbal Day: exchange_calendars closes 9 November 2010-2012 and from 2022, matching its removal from the federal list in 2015 and restoration in 2022 (lead; the notifications were not read); 9 November 2013 and 2014 were weekends. Checked 2026-11-20 (4c13). Last published year: PSX Public Notice PSX/N-89 of 20 January 2026 (https://dps.psx.com.pk/download/attachment/268947-1.pdf), 'Holiday Calendar - 2026', 17 days, the Islamic ones subject to the moon. Corrections (3; both libraries and the pre-4c13 file trade on them): Ashura 2026 is Thursday 25 and Friday 26 June per PSX/N-732 of 16 June 2026 (https://dps.psx.com.pk/download/attachment/278691-1.pdf: 'Ashura holidays on June 25 and June 26, 2026', non-trading days; N-89 had listed 24 and 25 June); Eid Milad-un-Nabi 2026 (12th Rabi-ul-Awwal, a PSX holiday in N-89, listed for 25 August subject to the moon) fell on Wednesday 26 August per the State Bank of Pakistan's circular of 24 August 2026 (https://www.sbp.org.pk/circulars/bprd-circular-letter-no-18-of-2026: 26 August 2026 'i.e. 12th Rabi-ul-Awwal, 1448 A.H.'). Eid-ul-Azha 2026 is 26-28 May per PSX/N-628 of 20 May 2026 (https://dps.psx.com.pk/download/attachment/277567-1.pdf), as the file already had. No 2027 calendar is published; 2027-2029 is the standing pattern with predicted Islamic dates. Hours (ADR 0013): PSX's trading-hours page (https://psx.com.pk/psx/exchange/general/trading-hours; no effective date) gives Monday to Thursday pre-open 09:15-09:30, order matching and confirmation 09:30-09:32, open 09:32-15:30, close 15:30, post-close session 15:35-15:50; it describes no closing auction, so the close is the end of continuous trading, 15:30, as in the file. The registry keeps open 09:30 (the end of the pre-open; continuous trading starts 09:32). Friday runs two sessions (09:17-12:00 and 14:32-16:30, post-close 16:35-16:50) and Ramadan has its own schedule each year (PSX notices); the schema has no weekday-specific or seasonal sessions, so neither is modelled (Phase 4d). The single regular_hours entry from 2010-01-01 is unconfirmed: PSX's schedule changed with the new trading system on 25 October 2021 and at other dates (leads, not read; PSX/N-413 of 2020 and its successor for the 2020 COVID hours). Regular hours (4b6): 09:32-15:30 from 2026-11-23, Monday-Thursday, under ADR 0014 section 8 (PSX Trading Hours: order matching 09:30-09:32, open 09:32-15:30). Fridays run two sessions (09:17-12:00, 14:32-16:30), which the schema cannot hold: evidence schema_limited, backlog item 'Weekday-specific sessions'. The 2010 entry (09:30-15:30) is kept and stays unconfirmed. 4e4 (ADR 0016 R6): 3 2025 entries carried an explicit predicted: false set by the v2.1.12 reconciliation (CHANGELOG [2.1.12]); its bases were leads, not a Pakistan Stock Exchange notice (Eid al-Fitr 2025-03-31, 2025-04-01, 2025-04-02: Gulf News's cross-country moon-sighting roundup). An explicit false asserts that the exchange's notice was read, so the field is removed; values unchanged. To collect: Pakistan Stock Exchange's own 2025 notice for these days.",
       "regular_hours": [
         {
           "close": "15:30",
@@ -42518,42 +42531,36 @@
           {
             "date": "2025-03-30",
             "name": "Eid al-Fitr",
-            "predicted": false,
             "source_url": "https://www.boursakuwait.com.kw/trading-calendar",
             "status": "closed"
           },
           {
             "date": "2025-03-31",
             "name": "Eid al-Fitr Holiday",
-            "predicted": false,
             "source_url": "https://www.boursakuwait.com.kw/trading-calendar",
             "status": "closed"
           },
           {
             "date": "2025-04-01",
             "name": "Eid al-Fitr Holiday",
-            "predicted": false,
             "source_url": "https://www.boursakuwait.com.kw/trading-calendar",
             "status": "closed"
           },
           {
             "date": "2025-04-02",
             "name": "Eid al-Fitr Holiday",
-            "predicted": false,
             "source_url": "https://www.boursakuwait.com.kw/trading-calendar",
             "status": "closed"
           },
           {
             "date": "2025-06-26",
             "name": "Islamic New Year",
-            "predicted": false,
             "source_url": "https://www.boursakuwait.com.kw/trading-calendar",
             "status": "closed"
           },
           {
             "date": "2025-09-04",
             "name": "Prophet's Birthday",
-            "predicted": false,
             "source_url": "https://www.boursakuwait.com.kw/trading-calendar",
             "status": "closed"
           },
@@ -42726,7 +42733,7 @@
       },
       "mic": "XKUW",
       "name": "Bursa Kuwait",
-      "note": "Regular hours (4b5): 09:00-13:10 from 2025-10-12 (Boursa Kuwait's extension page: continuous 9:00-13:00, closing auction 13:00-13:10 with a random close in the last 30 seconds, trade at last 13:10-13:15). The 2025 entry (09:00-12:30) is kept and unconfirmed. The 12:30-13:00 lunch break the registry carried is removed: the page has continuous trading run from 9:00 to 1:00 without a break.",
+      "note": "Regular hours (4b5): 09:00-13:10 from 2025-10-12 (Boursa Kuwait's extension page: continuous 9:00-13:00, closing auction 13:00-13:10 with a random close in the last 30 seconds, trade at last 13:10-13:15). The 2025 entry (09:00-12:30) is kept and unconfirmed. The 12:30-13:00 lunch break the registry carried is removed: the page has continuous trading run from 9:00 to 1:00 without a break. 4e4 (ADR 0016 R6): 6 2025 entries carried an explicit predicted: false set by the v2.1.12 reconciliation (CHANGELOG [2.1.12]); its bases were leads, not a Bursa Kuwait notice (Eid al-Fitr 2025-03-30, 2025-03-31, 2025-04-01, 2025-04-02: no source named in the reconciliation; Islamic New Year 2025-06-26: the Saudi Press Agency / Supreme Court announcement of the Hijri new year (the same kind of evidence v2.1.12 itself rejected for XSAU and the Qatar file: 'a Hijri calendar-transition announcement, not evidence the exchange treats it as a trading holiday'); Prophet's Birthday 2025-09-04: no source named ('confirmed correct as-is')). An explicit false asserts that the exchange's notice was read, so the field is removed; values unchanged. To collect: Bursa Kuwait's own 2025 notice for these days.",
       "regular_hours": [
         {
           "close": "12:30",
@@ -54932,49 +54939,42 @@
           {
             "date": "2025-03-31",
             "name": "Eid al-Fitr",
-            "predicted": false,
             "source_url": "https://mera.gov.om/",
             "status": "closed"
           },
           {
             "date": "2025-04-01",
             "name": "Eid al-Fitr Holiday",
-            "predicted": false,
             "source_url": "https://mera.gov.om/",
             "status": "closed"
           },
           {
             "date": "2025-04-02",
             "name": "Eid al-Fitr Holiday",
-            "predicted": false,
             "source_url": "https://mera.gov.om/",
             "status": "closed"
           },
           {
             "date": "2025-04-03",
             "name": "Eid al-Fitr Holiday",
-            "predicted": false,
             "source_url": "https://mera.gov.om/",
             "status": "closed"
           },
           {
             "date": "2025-06-08",
             "name": "Eid al-Adha Holiday",
-            "predicted": false,
             "source_url": "https://www.msx.om/trading-calendar",
             "status": "closed"
           },
           {
             "date": "2025-06-09",
             "name": "Eid al-Adha Holiday",
-            "predicted": false,
             "source_url": "https://www.msx.om/trading-calendar",
             "status": "closed"
           },
           {
             "date": "2025-06-26",
             "name": "Islamic New Year",
-            "predicted": false,
             "source_url": "https://www.msx.om/trading-calendar",
             "status": "closed"
           },
@@ -54987,7 +54987,6 @@
           {
             "date": "2025-09-07",
             "name": "Prophet's Birthday",
-            "predicted": false,
             "source_url": "https://www.msx.om/trading-calendar",
             "status": "closed"
           },
@@ -55186,6 +55185,7 @@
       },
       "mic": "XMUS",
       "name": "Muscat Stock Exchange",
+      "note": "4e4 (ADR 0016 R6): 8 2025 entries carried an explicit predicted: false set by the v2.1.12 reconciliation (CHANGELOG [2.1.12]); its bases were leads, not a Muscat Stock Exchange notice (Eid al-Fitr 2025-03-31, 2025-04-01, 2025-04-02, 2025-04-03: Oman's Ministry of Endowments and Religious Affairs (its source_url), not the exchange; Eid al-Adha 2025-06-08, 2025-06-09: no source named in the reconciliation; Islamic New Year 2025-06-26: the Saudi Press Agency / Supreme Court announcement of the Hijri new year (the same kind of evidence v2.1.12 itself rejected for XSAU and the Qatar file: 'a Hijri calendar-transition announcement, not evidence the exchange treats it as a trading holiday'); Prophet's Birthday 2025-09-07: Oman's Ministry of Labour). An explicit false asserts that the exchange's notice was read, so the field is removed; values unchanged. To collect: Muscat Stock Exchange's own 2025 notice for these days.",
       "regular_hours": {
         "close": "13:00",
         "open": "10:00"
@@ -55285,7 +55285,6 @@
           {
             "date": "2025-03-31",
             "name": "Eid al-Fitr",
-            "predicted": false,
             "source_url": "https://www.nse.co.ke/trading-calendar",
             "status": "closed"
           },
@@ -55544,6 +55543,7 @@
       },
       "mic": "XNAI",
       "name": "Nairobi Securities Exchange",
+      "note": "4e4 (ADR 0016 R6): 1 2025 entry carried an explicit predicted: false set by the v2.1.12 reconciliation (CHANGELOG [2.1.12]); its bases were leads, not a Nairobi Securities Exchange notice (Eid al-Fitr 2025-03-31: Gulf News's cross-country moon-sighting roundup). An explicit false asserts that the exchange's notice was read, so the field is removed; values unchanged. To collect: Nairobi Securities Exchange's own 2025 notice for this day.",
       "regular_hours": {
         "close": "15:00",
         "open": "09:30"
@@ -58703,14 +58703,12 @@
           {
             "date": "2025-06-06",
             "name": "Eid al-Adha",
-            "predicted": false,
             "source_url": "https://ngxgroup.com/trading-calendar",
             "status": "closed"
           },
           {
             "date": "2025-06-09",
             "name": "Eid al-Adha Holiday",
-            "predicted": false,
             "source_url": "https://ngxgroup.com/trading-calendar",
             "status": "closed"
           },
@@ -58984,7 +58982,7 @@
       },
       "mic": "XNSA",
       "name": "Nigerian Stock Exchange",
-      "note": "Regular hours (4b5): 09:30-16:00 Lagos from 2026-11-22, under ADR 0014 section 8 (NGX Trading Market Structure, undated: continuous trading from 9:30am, pre-close 3:50pm, close 4:00pm). The 10:00-14:30 entry is kept and unconfirmed.",
+      "note": "Regular hours (4b5): 09:30-16:00 Lagos from 2026-11-22, under ADR 0014 section 8 (NGX Trading Market Structure, undated: continuous trading from 9:30am, pre-close 3:50pm, close 4:00pm). The 10:00-14:30 entry is kept and unconfirmed. 4e4 (ADR 0016 R6): 2 2025 entries carried an explicit predicted: false set by the v2.1.12 reconciliation (CHANGELOG [2.1.12]); its bases were leads, not a Nigerian Stock Exchange notice (Eid al-Adha 2025-06-06, 2025-06-09: Nigeria's Federal Ministry of Interior press release). An explicit false asserts that the exchange's notice was read, so the field is removed; values unchanged. To collect: Nigerian Stock Exchange's own 2025 notice for these days.",
       "regular_hours": [
         {
           "close": "14:30",
@@ -65681,7 +65679,7 @@
       },
       "mic": "XNZE",
       "name": "New Zealand Exchange",
-      "note": "2010-2024 sourced from exchange_calendars only (backfill; not independently verified): 150 closures (146 named) and 28 early closes at 12:45 on the business days before Christmas Day and New Year's Day, 2011-2024 (exchange_calendars' value, the end of continuous trading; ADR 0013 would give 13:00, see below). exchange_calendars has no 2010 abbreviated days; an NZX holiday-period notice for 24 and 31 December 2010 (nzx attachment 131349, seen only as a search snippet) gives abbreviated hours with pre-close to 16:00, not read in full, so 2010 is unchanged. 2025 to 2027-01-04: exchange_calendars + exchange_publications. 2027-01-05 to 2027-12-31 and 2028-2029: standing pattern, predicted (4d2). Checked 2026-11-20 (4c9). Last published year: NZX's memo 'NZX Market Holidays - 2025/2027' (https://www.nzx.com/announcements/463713, NZX Product Operations, Monday 1 December 2025; the attachment, robots-blocked to this sandbox, was saved by the maintainer and read in 4d2). Its table runs from 'Business Day Prior to Christmas Day, Wednesday, 24 December 2025, Abbreviated Trading' to 'Day after New Year's Day, Monday, 4 January 2027, Closed' (footnote: 'As 2 January 2027 falls on a Saturday, the following Monday is observed'): 19 rows, every one matching the registry, including 'Abbreviated Trading' on Thursday 24 and Thursday 31 December 2026, which were predicted and now cite the memo. The memo gives no hours ('For further details about the abbreviated trading hours, please visit: https://www.nzx.com/investing/nzx-trading-hours'), so the 13:00 end stays on the trading-hours source below (ADR 0013). It stops at 4 January 2027: the rest of 2027 (Waitangi Day observed 8 February to the 31 December abbreviated day, 11 rows) is not published and is marked predicted; NZX issues each memo in December for about the next thirteen months, so the 2027 rows are expected in its December 2026 memo. Close (ADR 0013): NZX's 'Anatomy of a trading day' (https://www.nzx.com/services/nzx-trading/anatomy-of-a-trading-day) gives Normal Trading 10:00-16:45, Pre-Close from 16:45, and the closing auction at a random time 30 seconds either side of 5:00pm, then Adjust to 5:30pm. The scheduled close is therefore 17:00 (was 16:45, the end of continuous trading; exchange_calendars has 16:45), as one dated entry from 2010-01-01 (unconfirmed: no earlier schedule was read). Abbreviated trading days: NZX's trading-hours page gives abbreviated days as Normal Trading 10:00-12:45, Pre-Close 12:45-13:00, Adjust 13:00-13:30 (read only as a search snippet of beta.nzx.com's Hours & Boards page; the page itself refuses this sandbox). NZX's 2024/2026 holiday memo (announcement 443000, snippet) lists 31 December 2025 as abbreviated trading, and NZX's announcement 463815 (https://announcements.nzx.com/announcement/463815) says NZX markets operate abbreviated hours on 24 and 31 December 2025. So 2025-12-24 and 2025-12-31 are early closes at 13:00 (the file had none; exchange_calendars has 12:45). 4c10: NZX's own pages re-read. 'Anatomy of a trading day' (https://www.nzx.com/services/nzx-trading/anatomy-of-a-trading-day) again gives the closing auction at a random time between 16:59:30 and 17:00:30, so the 17:00 close stands (ADR 0013). For abbreviated days NZX's own notices (https://announcements.nzx.com/attachment/433988.pdf, 11 December 2024; https://announcements.nzx.com/announcement/463815, 2 December 2025) say NZX markets operate abbreviated hours 'closing at 1.30pm'. That is the end of the session (the Adjust end; on a normal day the same point is 17:30), an upper bound under ADR 0013. The abbreviated-day closing auction at 13:00 rests on NZX's Hours & Boards table (Pre-Close 12:45-13:00), read only as a search snippet because the page renders client-side, so 13:00 is kept as the ADR 0013 convention for 2025-2029 and the 2025 dates are marked unconfirmed for the time. exchange_calendars' 12:45 (end of continuous trading) stays for 2011-2024 as an ADR 0013 exception. The 2026 and 2027 abbreviated days (Dec 24, Dec 31) are in NZX's memo 'NZX Market Holidays - 2025/2027' (https://www.nzx.com/announcements/463713), but its attachment is robots-blocked (api.nzx.com) and was not read. They are therefore added as predicted early closes at 13:00 (dates as in exchange_calendars, which has all of 2025-2029 at 12:45) and stay unconfirmed. 2028 (Dec 22, Dec 29) and 2029 (Dec 24, Dec 31) are added as predicted on the same pattern. Recheck after NZX's 2026/2028 holiday memo (expected early December 2026).",
+      "note": "2010-2024 sourced from exchange_calendars only (backfill; not independently verified): 150 closures (146 named) and 28 early closes at 12:45 on the business days before Christmas Day and New Year's Day, 2011-2024 (exchange_calendars' value, the end of continuous trading; ADR 0013 would give 13:00, see below). exchange_calendars has no 2010 abbreviated days; an NZX holiday-period notice for 24 and 31 December 2010 (nzx attachment 131349, seen only as a search snippet) gives abbreviated hours with pre-close to 16:00, not read in full, so 2010 is unchanged. 2025 to 2027-01-04: exchange_calendars + exchange_publications. 2027-01-05 to 2027-12-31 and 2028-2029: standing pattern, predicted (4d2). Checked 2026-11-20 (4c9). Last published year: NZX's memo 'NZX Market Holidays - 2025/2027' (https://www.nzx.com/announcements/463713, NZX Product Operations, Monday 1 December 2025; the attachment, robots-blocked to this sandbox, was saved by the maintainer and read in 4d2). Its table runs from 'Business Day Prior to Christmas Day, Wednesday, 24 December 2025, Abbreviated Trading' to 'Day after New Year's Day, Monday, 4 January 2027, Closed' (footnote: 'As 2 January 2027 falls on a Saturday, the following Monday is observed'): 19 rows, every one matching the registry, including 'Abbreviated Trading' on Thursday 24 and Thursday 31 December 2026, which were predicted and now cite the memo. The memo gives no hours ('For further details about the abbreviated trading hours, please visit: https://www.nzx.com/investing/nzx-trading-hours'), so the 13:00 end stays on the trading-hours source below (ADR 0013). It stops at 4 January 2027: the rest of 2027 (Waitangi Day observed 8 February to the 31 December abbreviated day, 11 rows) is not published and is marked predicted; NZX issues each memo in December for about the next thirteen months, so the 2027 rows are expected in its December 2026 memo. Close (ADR 0013): NZX's 'Anatomy of a trading day' (https://www.nzx.com/services/nzx-trading/anatomy-of-a-trading-day) gives Normal Trading 10:00-16:45, Pre-Close from 16:45, and the closing auction at a random time 30 seconds either side of 5:00pm, then Adjust to 5:30pm. The scheduled close is therefore 17:00 (was 16:45, the end of continuous trading; exchange_calendars has 16:45), as one dated entry from 2010-01-01 (unconfirmed: no earlier schedule was read). Abbreviated trading days: NZX's trading-hours page gives abbreviated days as Normal Trading 10:00-12:45, Pre-Close 12:45-13:00, Adjust 13:00-13:30 (read only as a search snippet of beta.nzx.com's Hours & Boards page; the page itself refuses this sandbox). NZX's 2024/2026 holiday memo (announcement 443000, snippet) lists 31 December 2025 as abbreviated trading, and NZX's announcement 463815 (https://announcements.nzx.com/announcement/463815) says NZX markets operate abbreviated hours on 24 and 31 December 2025. So 2025-12-24 and 2025-12-31 are early closes at 13:00 (the file had none; exchange_calendars has 12:45). 4c10: NZX's own pages re-read. 'Anatomy of a trading day' (https://www.nzx.com/services/nzx-trading/anatomy-of-a-trading-day) again gives the closing auction at a random time between 16:59:30 and 17:00:30, so the 17:00 close stands (ADR 0013). For abbreviated days NZX's own notices (https://announcements.nzx.com/attachment/433988.pdf, 11 December 2024; https://announcements.nzx.com/announcement/463815, 2 December 2025) say NZX markets operate abbreviated hours 'closing at 1.30pm'. That is the end of the session (the Adjust end; on a normal day the same point is 17:30), an upper bound under ADR 0013. The abbreviated-day closing auction at 13:00 rests on NZX's Hours & Boards table (Pre-Close 12:45-13:00), read only as a search snippet because the page renders client-side, so 13:00 is kept as the ADR 0013 convention for 2025-2029 and the 2025 dates are marked unconfirmed for the time. exchange_calendars' 12:45 (end of continuous trading) stays for 2011-2024 as an ADR 0013 exception. The 2026 abbreviated days (24 and 31 December) are in NZX's memo 'NZX Market Holidays - 2025/2027' (https://www.nzx.com/announcements/463713), whose attachment the maintainer saved and 4d2 read (above): they cite the memo and are not predicted. The memo stops at 4 January 2027, so the 2027 abbreviated days (24 and 31 December) are predicted early closes at 13:00, as are 2028 (22 and 29 December) and 2029 (24 and 31 December) on the same pattern (dates as in exchange_calendars, which has them at 12:45). 4e4 (ADR 0016): this replaces a sentence written before the memo was read, which called the 2026 days predicted and unconfirmed. Waitangi Day (observed) 2027-02-08 is predicted and held on doubt with recheck_date 2027-02-07: to collect, NZX's holiday memo covering February 2027 (expected in December 2026).",
       "regular_hours": [
         {
           "close": "17:00",
@@ -65722,8 +65720,12 @@
             },
             {
               "from": "2027-01-05",
-              "source": "exchange_calendars + standing NZX holiday pattern; predicted (memo 463713 stops at 4 January 2027; NZX's next holiday memo is not yet published)",
-              "to": "2027-12-31"
+              "recheck_date": "2027-02-07",
+              "source": "exchange_calendars + standing NZX holiday pattern; predicted (memo 463713 stops at 4 January 2027; NZX's next holiday memo is not yet published); 2027-02-08 Waitangi Day (observed) unconfirmed until that memo is read (4e4)",
+              "to": "2027-12-31",
+              "unconfirmed": [
+                "2027-02-08"
+              ]
             },
             {
               "from": "2028-01-01",
@@ -74076,7 +74078,8 @@
           },
           {
             "date": "2027-02-22",
-            "name": "Saudi Founding Day",
+            "name": "Saudi Founding Day (predicted)",
+            "predicted": true,
             "source_url": "https://www.saudiexchange.sa/wps/portal/tadawul/markets/equities/market-information/trading-calendar",
             "status": "closed"
           },
@@ -74152,13 +74155,15 @@
           },
           {
             "date": "2027-09-23",
-            "name": "Saudi National Day",
+            "name": "Saudi National Day (predicted)",
+            "predicted": true,
             "source_url": "https://www.saudiexchange.sa/wps/portal/tadawul/markets/equities/market-information/trading-calendar",
             "status": "closed"
           },
           {
             "date": "2028-02-22",
-            "name": "Saudi Founding Day",
+            "name": "Saudi Founding Day (predicted)",
+            "predicted": true,
             "source_url": "https://www.saudiexchange.sa/wps/portal/tadawul/markets/equities/market-information/trading-calendar",
             "status": "closed"
           },
@@ -74234,7 +74239,8 @@
           },
           {
             "date": "2028-09-24",
-            "name": "Saudi National Day (observed)",
+            "name": "Saudi National Day (observed) (predicted)",
+            "predicted": true,
             "source_url": "https://www.saudiexchange.sa/wps/portal/tadawul/markets/equities/market-information/trading-calendar",
             "status": "closed"
           },
@@ -74275,7 +74281,8 @@
           },
           {
             "date": "2029-02-22",
-            "name": "Saudi Founding Day",
+            "name": "Saudi Founding Day (predicted)",
+            "predicted": true,
             "source_url": "https://www.saudiexchange.sa/wps/portal/tadawul/markets/equities/market-information/trading-calendar",
             "status": "closed"
           },
@@ -74316,7 +74323,8 @@
           },
           {
             "date": "2029-09-23",
-            "name": "Saudi National Day",
+            "name": "Saudi National Day (predicted)",
+            "predicted": true,
             "source_url": "https://www.saudiexchange.sa/wps/portal/tadawul/markets/equities/market-information/trading-calendar",
             "status": "closed"
           }
@@ -74325,7 +74333,7 @@
       },
       "mic": "XSAU",
       "name": "Saudi Stock Exchange (Tadawul)",
-      "note": "2021-2024 sourced from exchange_calendars 4.13.2, which starts XSAU on 2021-01-03 (backfill; not independently verified): 49 closures (6 named), no early closes, then 12 corrections from Saudi Exchange's own holiday events page (https://www.saudiexchange.sa/wps/portal/saudiexchange/about-saudi-exchange/exchange-media-centre/events, read in full 2026-11-20) and the Royal Order on Founding Day; 12 is over the session limit of 10 by maintainer decision, every one being cited to the exchange's own page. Removed (exchange_calendars closes them; the exchange traded): 2021-02-22: the Royal Order creating Founding Day (22 February, an official holiday) was issued on 27 January 2022 (Saudi Press Agency, https://sp.spa.gov.sa/viewfullstory.php?lang=en&amp=&newsid=2324647), so exchange_calendars backdates it; the exchange's page lists Founding Day from 22/02/2022. 2022-07-13: Eid Al Adha 2022, 'Trading will resume after the holiday on 13/7/2022'. 2023-04-25: Eid Al Fiter 2023, 'Trading will resume after the holiday on 25-04-2023'. 2023-07-02: Eid Al Adha 2023, 'Trading will resume after the holiday on Sunday 02-07-2023'. 2024-04-14 and 2024-04-15: Eid Al Fiter 2024, 'Trading will resume after the holiday on 14/04/2024'. 2024-06-13 and 2024-06-23: Eid Al Adha 2024, 'Trading will discontinue at the end of trading day 13/06/2024' and 'Trading will resume after the holiday on 23/06/2024'. Added (the exchange closed; exchange_calendars trades): 2022-09-22: 'National Day of Saudi Arabia is on 22/9/2022'. 2023-06-25 and 2023-06-26: Eid Al Adha 2023, 'Trading will discontinue at the end of trading day Thursday 22-06-2023'. 2023-09-24: National Day 2023, 'Trading will discontinue at the end of trading day 21-09-2023' and 'Trading will resume after the holiday on 25-09-2023'. All 12 are contradicted_by on the 2021-2024 span. 2010-2020: out of scope (exchange_calendars has no XSAU before 2021; Phase 4h); generation_range and coverage start 2021-01-01. Weekend: the Thursday-Friday to Friday-Saturday change of 2013 is outside the 2021-2029 window; weekend_days has no dated form (Phase 4d backlog item if 2010-2020 is ever backfilled). 2025-2026: exchange_calendars + exchange_publications. Checked 2026-11-20 (4c13). Last published year: the exchange's events page publishes Eid holidays through 2029 'According to the UMM AL-QURA calendar'; 4c-final applied them (re-read 2026-11-21): Eid Al Fiter 2027 'Trading will discontinue at the end of trading day 04/03/2027' / 'Trading will resume after the holiday on 14/03/2027'; Eid Al Adha 2027 13/05/2027 / 23/05/2027; Eid Al Fiter 2028 24/02/2028 / 05/03/2028; Eid Al Adha 2028 02/05/2028 / 10/05/2028; Eid Al Fiter 2029 11/02/2029 / 19/02/2029; Eid Al Adha 2029 19/04/2029 / 29/04/2029. The closed days are the Sunday-Thursday days strictly between each pair (30 days), entered as published (predicted=false). Removed: 'Islamic New Year (predicted)' 2027-06-06 and 2029-05-14 (the exchange lists no Islamic New Year closure; its official holidays are Founding Day, Eid Al Fiter, Eid Al Adha and National Day). Founding Day and National Day 2027-2029 are not on the page yet and stay predicted from the standing rules.",
+      "note": "2021-2024 sourced from exchange_calendars 4.13.2, which starts XSAU on 2021-01-03 (backfill; not independently verified): 49 closures (6 named), no early closes, then 12 corrections from Saudi Exchange's own holiday events page (https://www.saudiexchange.sa/wps/portal/saudiexchange/about-saudi-exchange/exchange-media-centre/events, read in full 2026-11-20) and the Royal Order on Founding Day; 12 is over the session limit of 10 by maintainer decision, every one being cited to the exchange's own page. Removed (exchange_calendars closes them; the exchange traded): 2021-02-22: the Royal Order creating Founding Day (22 February, an official holiday) was issued on 27 January 2022 (Saudi Press Agency, https://sp.spa.gov.sa/viewfullstory.php?lang=en&amp=&newsid=2324647), so exchange_calendars backdates it; the exchange's page lists Founding Day from 22/02/2022. 2022-07-13: Eid Al Adha 2022, 'Trading will resume after the holiday on 13/7/2022'. 2023-04-25: Eid Al Fiter 2023, 'Trading will resume after the holiday on 25-04-2023'. 2023-07-02: Eid Al Adha 2023, 'Trading will resume after the holiday on Sunday 02-07-2023'. 2024-04-14 and 2024-04-15: Eid Al Fiter 2024, 'Trading will resume after the holiday on 14/04/2024'. 2024-06-13 and 2024-06-23: Eid Al Adha 2024, 'Trading will discontinue at the end of trading day 13/06/2024' and 'Trading will resume after the holiday on 23/06/2024'. Added (the exchange closed; exchange_calendars trades): 2022-09-22: 'National Day of Saudi Arabia is on 22/9/2022'. 2023-06-25 and 2023-06-26: Eid Al Adha 2023, 'Trading will discontinue at the end of trading day Thursday 22-06-2023'. 2023-09-24: National Day 2023, 'Trading will discontinue at the end of trading day 21-09-2023' and 'Trading will resume after the holiday on 25-09-2023'. All 12 are contradicted_by on the 2021-2024 span. 2010-2020: out of scope (exchange_calendars has no XSAU before 2021; Phase 4h); generation_range and coverage start 2021-01-01. Weekend: the Thursday-Friday to Friday-Saturday change of 2013 is outside the 2021-2029 window; weekend_days has no dated form (Phase 4d backlog item if 2010-2020 is ever backfilled). 2025-2026: exchange_calendars + exchange_publications. Checked 2026-11-20 (4c13). Last published year: the exchange's events page publishes Eid holidays through 2029 'According to the UMM AL-QURA calendar'; 4c-final applied them (re-read 2026-11-21): Eid Al Fiter 2027 'Trading will discontinue at the end of trading day 04/03/2027' / 'Trading will resume after the holiday on 14/03/2027'; Eid Al Adha 2027 13/05/2027 / 23/05/2027; Eid Al Fiter 2028 24/02/2028 / 05/03/2028; Eid Al Adha 2028 02/05/2028 / 10/05/2028; Eid Al Fiter 2029 11/02/2029 / 19/02/2029; Eid Al Adha 2029 19/04/2029 / 29/04/2029. The closed days are the Sunday-Thursday days strictly between each pair (30 days), entered as published (predicted=false). Removed: 'Islamic New Year (predicted)' 2027-06-06 and 2029-05-14 (the exchange lists no Islamic New Year closure; its official holidays are Founding Day, Eid Al Fiter, Eid Al Adha and National Day). Founding Day and National Day 2027-2029 are not on the page yet and stay predicted from the standing rules. 4e4 (ADR 0016 R3): those six entries (2027-02-22, 2027-09-23, 2028-02-22, 2028-09-24 observed, 2029-02-22, 2029-09-23) now carry predicted: true and the ' (predicted)' suffix, values unchanged, and are listed unconfirmed in the 2027-2029 coverage span with recheck_date 2027-02-21: to collect, Saudi Exchange's listing of Founding Day and National Day for each year.",
       "regular_hours": [
         {
           "close": "15:10",
@@ -74390,8 +74398,17 @@
             },
             {
               "from": "2027-01-01",
-              "source": "exchange_calendars + exchange_publications (Saudi Exchange's published Eid schedule, 'According to the UMM AL-QURA calendar'); Founding Day and National Day predicted",
-              "to": "2029-09-23"
+              "recheck_date": "2027-02-21",
+              "source": "exchange_calendars + exchange_publications (Saudi Exchange's published Eid schedule, 'According to the UMM AL-QURA calendar'); Founding Day and National Day predicted; Founding Day and National Day 2027-2029 unconfirmed: the events page does not list them yet, so they rest on the standing rules (note), held on doubt until Saudi Exchange lists them (4e4, ADR 0016 R3)",
+              "to": "2029-09-23",
+              "unconfirmed": [
+                "2027-02-22",
+                "2027-09-23",
+                "2028-02-22",
+                "2028-09-24",
+                "2029-02-22",
+                "2029-09-23"
+              ]
             }
           ],
           "to": "2029-09-23"
@@ -77683,7 +77700,8 @@
           },
           {
             "date": "2027-09-17",
-            "name": "Fiestas Patrias additional holiday (Ley 20.983)",
+            "name": "Fiestas Patrias additional holiday (Ley 20.983) (predicted)",
+            "predicted": true,
             "source_url": "https://www.latercera.com/servicios/noticia/fiestas-patrias-2027-caeran-en-fin-de-semana-el-18-sera-sabado-y-el-19-domingo/",
             "status": "closed"
           },
@@ -77896,7 +77914,7 @@
       },
       "mic": "XSGO",
       "name": "Santiago Stock Exchange",
-      "note": "2010-2024 sourced from exchange_calendars only (backfill; not independently verified): 171 recurring closures (all named), 43 early closes, and 6 one-off closures moved to ad_hoc_closures (lesson 13): 17 and 20 September 2010 (Bicentennial), 2 January 2017 (New Year's Day observed), 19 April 2017 (census), 16 January 2018 (papal visit) and 16 September 2022 (National Day bridge holiday), named from exchange_calendars' source comments and marked unconfirmed (no Bolsa de Santiago notice was read). The 43 early closes keep exchange_calendars' times: 12:30 on 24 and 30 December and 13:30 on Maundy Thursday and 17 September where they apply. These are a convention difference from the registry's 2025 early closes at 13:00 (Bolsa de Santiago page); the closing-auction schedule for 2010-2024 was not read, so ADR 0013 is not applied to them. Recent holidays start at or after their creating laws in exchange_calendars (National Indigenous Peoples Day from 2021); the September bridge days (2012-09-17, 2013-09-20, 2018-09-17, 2019-09-20, 2024-09-20) were not re-read against their laws. Corrections: 0. 2025-2026: exchange_calendars + exchange_publications. 2027-2029: recurrence rules. Checked 2026-11-20 (4c10). Last published year: Bolsa de Santiago's own hours and holidays page (https://www.bolsadesantiago.com/horarios) could not be fetched from this sandbox (searches return only press and broker pages), so the 2025-2026 entries were not compared again and the span's first day is marked unconfirmed. Hours (lead, not changed): exchange_calendars closes equities at 16:00 in the southern winter and 17:00 in summer (its close_times change in March and November), and press and DCV's 2014 market note report the same winter 16:00 / summer 17:00 split; the closing auction started on 14 January 2019 (press). The registry's single 09:30-16:00 is kept as one dated entry from 2010-01-01, unconfirmed: no Bolsa de Santiago schedule was read, and the seasonal close needs a modelling decision.",
+      "note": "2010-2024 sourced from exchange_calendars only (backfill; not independently verified): 171 recurring closures (all named), 43 early closes, and 6 one-off closures moved to ad_hoc_closures (lesson 13): 17 and 20 September 2010 (Bicentennial), 2 January 2017 (New Year's Day observed), 19 April 2017 (census), 16 January 2018 (papal visit) and 16 September 2022 (National Day bridge holiday), named from exchange_calendars' source comments and marked unconfirmed (no Bolsa de Santiago notice was read). The 43 early closes keep exchange_calendars' times: 12:30 on 24 and 30 December and 13:30 on Maundy Thursday and 17 September where they apply. These are a convention difference from the registry's 2025 early closes at 13:00 (Bolsa de Santiago page); the closing-auction schedule for 2010-2024 was not read, so ADR 0013 is not applied to them. Recent holidays start at or after their creating laws in exchange_calendars (National Indigenous Peoples Day from 2021); the September bridge days (2012-09-17, 2013-09-20, 2018-09-17, 2019-09-20, 2024-09-20) were not re-read against their laws. Corrections: 0. 2025-2026: exchange_calendars + exchange_publications. 2027-2029: recurrence rules. Checked 2026-11-20 (4c10). Last published year: Bolsa de Santiago's own hours and holidays page (https://www.bolsadesantiago.com/horarios) could not be fetched from this sandbox (searches return only press and broker pages), so the 2025-2026 entries were not compared again and the span's first day is marked unconfirmed. Hours (lead, not changed): exchange_calendars closes equities at 16:00 in the southern winter and 17:00 in summer (its close_times change in March and November), and press and DCV's 2014 market note report the same winter 16:00 / summer 17:00 split; the closing auction started on 14 January 2019 (press). The registry's single 09:30-16:00 is kept as one dated entry from 2010-01-01, unconfirmed: no Bolsa de Santiago schedule was read, and the seasonal close needs a modelling decision. 4e4 (ADR 0016 R2, R3): 2027-09-17, closed for the Fiestas Patrias holiday that Ley 20.983 adds when 18 and 19 September fall on a weekend, rests on a La Tercera report of the law (its source_url), not on Bolsa de Santiago's word or the law's text as cited by the exchange, and Bolsa de Santiago has not published 2027. It keeps its value (the closure has the stronger cited basis; exchange_calendars' trading day has none), now carries predicted: true and the ' (predicted)' suffix, and is held on doubt in the 2027-2029 span (recheck_date 2027-02-21). docs/divergence_triage.json carried two verdicts for the day (library_error with status registry_verified, and unpublished); the library_error entry is removed, leaving unpublished. To collect: Bolsa de Santiago's 2027 trading schedule.",
       "regular_hours": [
         {
           "close": "16:00",
@@ -77951,8 +77969,12 @@
             },
             {
               "from": "2027-01-01",
-              "source": "exchange_calendars + recurrence rules (Chilean holiday pattern)",
-              "to": "2029-12-31"
+              "recheck_date": "2027-02-21",
+              "source": "exchange_calendars + recurrence rules (Chilean holiday pattern); 2027-09-17 (Ley 20.983 Fiestas Patrias holiday) predicted and unconfirmed: the law is read only through a press report and Bolsa de Santiago's 2027 schedule is not published (4e4)",
+              "to": "2029-12-31",
+              "unconfirmed": [
+                "2027-09-17"
+              ]
             }
           ],
           "to": "2029-12-31"
@@ -86262,28 +86284,24 @@
           {
             "date": "2025-03-31",
             "name": "Eid al-Fitr Holiday",
-            "predicted": false,
             "source_url": "https://www.adx.ae/trading-calendar",
             "status": "closed"
           },
           {
             "date": "2025-04-01",
             "name": "Eid al-Fitr Holiday",
-            "predicted": false,
             "source_url": "https://www.adx.ae/trading-calendar",
             "status": "closed"
           },
           {
             "date": "2025-06-26",
             "name": "Islamic New Year",
-            "predicted": false,
             "source_url": "https://www.adx.ae/trading-calendar",
             "status": "closed"
           },
           {
             "date": "2025-09-05",
             "name": "Prophet's Birthday",
-            "predicted": false,
             "source_url": "https://www.adx.ae/trading-calendar",
             "status": "closed"
           },
@@ -86468,6 +86486,7 @@
       },
       "mic": "XTAD",
       "name": "Abu Dhabi Securities Exchange",
+      "note": "4e4 (ADR 0016 R6): 4 2025 entries carried an explicit predicted: false set by the v2.1.12 reconciliation (CHANGELOG [2.1.12]); its bases were leads, not a Abu Dhabi Securities Exchange notice (Eid al-Fitr 2025-03-31, 2025-04-01: no source named in the reconciliation; Islamic New Year 2025-06-26: the Saudi Press Agency / Supreme Court announcement of the Hijri new year (the same kind of evidence v2.1.12 itself rejected for XSAU and the Qatar file: 'a Hijri calendar-transition announcement, not evidence the exchange treats it as a trading holiday'); Prophet's Birthday 2025-09-05: 'government/exchange announcements', none named). An explicit false asserts that the exchange's notice was read, so the field is removed; values unchanged. To collect: Abu Dhabi Securities Exchange's own 2025 notice for these days.",
       "regular_hours": {
         "close": "14:00",
         "open": "10:00"
@@ -95160,14 +95179,12 @@
           {
             "date": "2025-03-31",
             "name": "Eid al-Fitr",
-            "predicted": false,
             "source_url": "https://www.bvmt.com.tn/trading-calendar",
             "status": "closed"
           },
           {
             "date": "2025-04-01",
             "name": "Eid al-Fitr Holiday",
-            "predicted": false,
             "source_url": "https://www.bvmt.com.tn/trading-calendar",
             "status": "closed"
           },
@@ -95186,7 +95203,6 @@
           {
             "date": "2025-06-26",
             "name": "Islamic New Year",
-            "predicted": false,
             "source_url": "https://www.bvmt.com.tn/trading-calendar",
             "status": "closed"
           },
@@ -95205,7 +95221,6 @@
           {
             "date": "2025-09-04",
             "name": "Prophet's Birthday",
-            "predicted": false,
             "source_url": "https://www.bvmt.com.tn/trading-calendar",
             "status": "closed"
           },
@@ -95474,6 +95489,7 @@
       },
       "mic": "XTUN",
       "name": "Tunis Stock Exchange",
+      "note": "4e4 (ADR 0016 R6): 4 2025 entries carried an explicit predicted: false set by the v2.1.12 reconciliation (CHANGELOG [2.1.12]); its bases were leads, not a Tunis Stock Exchange notice (Eid al-Fitr 2025-03-31, 2025-04-01: Gulf News's cross-country moon-sighting roundup; Islamic New Year 2025-06-26: the Saudi Press Agency / Supreme Court announcement of the Hijri new year (the same kind of evidence v2.1.12 itself rejected for XSAU and the Qatar file: 'a Hijri calendar-transition announcement, not evidence the exchange treats it as a trading holiday'); Prophet's Birthday 2025-09-04: no source named ('confirmed correct as-is')). An explicit false asserts that the exchange's notice was read, so the field is removed; values unchanged. To collect: Tunis Stock Exchange's own 2025 notice for these days.",
       "regular_hours": {
         "close": "14:00",
         "open": "09:00"

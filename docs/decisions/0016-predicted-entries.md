@@ -201,6 +201,11 @@ checked by `tools/check_doc_facts.py`.
 
 | MIC | added | expires | why |
 |---|---|---|---|
+| XSAU | 2026-12-27 (4e4) | 2027-02-21 | Founding Day and National Day 2027-2029 (6 entries) flagged under R3 and held on doubt until Saudi Exchange lists them |
+| XGSE | 2026-12-27 (4e4) | 2027-01-27 | 2026-12-28 Boxing Day (observed) flagged under R3; R5(d) cap (date + 30); coverage spans added so it can be held |
+| XGSE | 2026-12-27 (4e4) | 2027-02-21 | the 2027-2029 observed days (5 entries) flagged under R3 |
+| XNZE | 2026-12-27 (4e4) | 2027-02-07 | 2027-02-08 Waitangi Day (observed): no NZX memo past 4 January 2027 is cited |
+| XSGO | 2026-12-27 (4e4) | 2027-02-21 | 2027-09-17: one triage verdict (unpublished), flagged under R2/R3; the law is read only through a press report |
 
 ## 4f backlog
 

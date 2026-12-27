@@ -17,10 +17,10 @@
   "holidays_explicit_delayed_open": 7,
   "holidays_explicit_early_close": 957,
   "holidays_generated": 55,
-  "holidays_predicted": 296,
+  "holidays_predicted": 309,
   "parquet_files": 5,
   "sql_files": 4,
   "test_files_count": 74,
-  "tests_total": 6451,
+  "tests_total": 6464,
   "triage_unpublished_dates": 198
 }

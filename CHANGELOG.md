@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Added
+
+- Predicted-flag checks (4e4, ADR 0016; errors, no schema change). `tools/validate.py` M6 now requires `predicted: true` wherever a name carries the " (predicted)" suffix, also when the field is absent (it was skipped), and checks ad hoc closures too (R3, R7). New M8 (R6): an explicit `predicted: false` fails when the entry cites a reference library as its source or when its date is listed `unconfirmed` in its coverage span. `tools/check_verification.py` check 7 (R2): `docs/divergence_triage.json` gives one verdict per exchange and date, and no date marked `registry_verified` is a predicted entry. Tests for pass and fail of each, and for the real tree.
+
+### Changed
+
+- Predictions the repository already named now carry the flag (4e4, ADR 0016 R3, R7; values unchanged, each held on doubt, ADR 0016 Applied table). XSAU: Founding Day and National Day 2027-2029 (2027-02-22, 2027-09-23, 2028-02-22, 2028-09-24 observed, 2029-02-22, 2029-09-23), which its note keeps "predicted from the standing rules"; recheck_date 2027-02-21. XGSE: the six "(observed)" days that BLOCKED.md calls predictions (2026-12-28, 2027-05-03, 2027-12-27, 2027-12-28, 2028-01-03, 2029-01-08); XGSE gains coverage spans (2025-2026 GSE lists, 2027-2029 standing pattern) so that 2026-12-28 can be held on doubt, recheck_date 2027-01-27 (its date + 30, R5(d)), the 2027-2029 days 2027-02-21. XSGO: 2027-09-17 (Ley 20.983 Fiestas Patrias holiday), read only through a La Tercera report of the law, keeps its closure and is flagged; recheck_date 2027-02-21. XNZE: 2027-02-08 Waitangi Day (observed), already flagged, is held on doubt with recheck_date 2027-02-07 (no NZX memo past 4 January 2027 is cited). `holidays_predicted` 296 -> 309 (+6 XSAU, +6 XGSE, +1 XSGO).
+- Explicit `predicted: false` removed from 55 entries for 2025 Islamic holidays in 14 files (4e4, ADR 0016 R6): DSMD 5, XBAH 6, XBEY 1, XCAI 7, XCAS 3, XDFM 2, XDHA 3, XKAR 3, XKUW 6, XMUS 8, XNAI 1, XNSA 2, XTAD 4, XTUN 4. The [2.1.12] reconciliation set them from press and government or religious-authority statements (Gulf News's moon-sighting roundup, the Saudi Press Agency's Hijri new-year announcement, Nigeria's Federal Ministry of Interior, Oman's Ministry of Labour, or no named source), not from the exchanges' notices, and an explicit false asserts that the notice was read. Values unchanged; each note names the lead. XSAU's 48 explicit false entries cite Saudi Exchange's events page and stay.
+
+### Fixed
+
+- XSGO 2027-09-17 had two triage verdicts (4e4): `library_error` with status `registry_verified`, and `unpublished`. The `library_error` entry is removed (a predicted entry is never verified, R2); `docs/DIVERGENCE.md`'s triage section and totals and the README triage table follow (library_error 91 dates in 16 exchanges -> 90 in 15).
+- XNZE note (4e4): its last sentences said the 2026 abbreviated days were predicted from a memo whose attachment "was not read"; the same note records that the attachment of memo 463713 was read in 4d2 and the two entries cite it. The stale sentences are replaced. BLOCKED.md's XGSE line "They are predictions and are not marked `predicted` in the file" now records the 4e4 change.
+
 ## [2.44.0] - 2026-12-22
 
 ### Added
