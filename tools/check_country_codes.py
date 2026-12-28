@@ -17,7 +17,8 @@ Usage:
     check_country_codes.py --refresh-from PATH --source-commit SHA
                                               # copy PATH to the snapshot and pin
                                               # it in iso3166_snapshot.meta.json
-                                              # (source_commit, source_sha256)
+                                              # (source_commit, source_sha256, vendored_at,
+                                              # review_by from refresh_cadence)
                                               # location, then check
     check_country_codes.py --snapshot PATH    # custom snapshot
     check_country_codes.py --exchanges-dir PATH
@@ -38,6 +39,7 @@ import json
 import re
 import shutil
 import sys
+from datetime import date
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -113,24 +115,51 @@ def check_exchange(
     return errors
 
 
-COMMIT_RE = re.compile(r"[0-9a-f]{40}")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cadence  # noqa: E402  (tools/cadence.py: the ecosystem review_by rule)
 
 
-def write_pins(source: Path, dest: Path, commit: str, version: str) -> None:
-    """Record where the snapshot came from in tools/<stem>.meta.json (SNAP1).
-    review_by and refresh_cadence are kept from the existing meta; a new meta
-    gets review_by null (check_snapshot_freshness warns), not an invented date."""
-    meta_file = dest.with_name(dest.stem + ".meta.json")
+def today() -> str:
+    """vendored_at for a refresh: the local date, ISO (a function so tests can pin it)."""
+    return date.today().isoformat()
+
+
+def cadence_fields(meta_file: Path, default_cadence: str) -> dict | None:
+    """vendored_at, review_by and refresh_cadence for a refresh (SENT-A, Sentinel
+    CC-2). The cadence is the existing meta's refresh_cadence (default_cadence
+    when there is no meta); review_by = vendored_at + 1 cadence period
+    (tools/cadence.py). None, with a message, for a cadence outside monthly,
+    quarterly and yearly."""
     old = {}
     if meta_file.exists():
         old = json.loads(meta_file.read_text(encoding="utf-8")).get("meta", {})
+    cad = old.get("refresh_cadence", default_cadence)
+    if cad not in cadence.CADENCE_MONTHS:
+        print(f"ERROR: {meta_file.name}: refresh_cadence {cad!r} is not one of "
+              f"{sorted(cadence.CADENCE_MONTHS)}; set it before refreshing", file=sys.stderr)
+        return None
+    vendored_at = today()
+    return {"old": old, "vendored_at": vendored_at, "refresh_cadence": cad,
+            "review_by": cadence.review_by(vendored_at, cad)}
+
+
+COMMIT_RE = re.compile(r"[0-9a-f]{40}")
+
+
+def write_pins(source: Path, dest: Path, commit: str, version: str, fields: dict) -> None:
+    """Record where the snapshot came from in tools/<stem>.meta.json: source,
+    source_version, vendored_at, review_by, refresh_cadence (Sentinel CC-2,
+    SENT-A) and the pins source_commit, source_sha256 (SNAP1). An existing
+    source is kept; a missing one gets the upstream repository."""
+    meta_file = dest.with_name(dest.stem + ".meta.json")
     meta = {
-        "source": "github.com/slimissa/iso3166",
+        "source": fields["old"].get("source", "github.com/slimissa/iso3166"),
         "source_version": version,
+        "vendored_at": fields["vendored_at"],
         "source_commit": commit,
         "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
-        "refresh_cadence": old.get("refresh_cadence", "rare"),
-        "review_by": old.get("review_by"),
+        "refresh_cadence": fields["refresh_cadence"],
+        "review_by": fields["review_by"],
     }
     meta_file.write_text(json.dumps({"meta": meta}, indent=2) + "\n", encoding="utf-8")
 
@@ -167,9 +196,12 @@ def refresh_snapshot(source: Path, dest: Path, commit: str | None = None) -> boo
             file=sys.stderr,
         )
         return False
+    fields = cadence_fields(dest.with_name(dest.stem + ".meta.json"), "yearly")
+    if fields is None:
+        return False
     dest.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(source, dest)
-    write_pins(source, dest, commit, str((data.get("meta") or {}).get("version", "unknown")))
+    write_pins(source, dest, commit, str((data.get("meta") or {}).get("version", "unknown")), fields)
     return True
 
 

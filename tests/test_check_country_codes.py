@@ -157,7 +157,8 @@ def test_empty_exchanges_dir_exits_2(tmp_path):
 
 # ── Refresh snapshot ────────────────────────────────────────────────
 
-def test_refresh_from_copies_file(tmp_path):
+def test_refresh_from_copies_file(tmp_path, monkeypatch):
+    monkeypatch.setattr(ccc, "today", lambda: "2027-01-31")
     source = _make_snapshot(tmp_path, [("US", "United States of America")])
     dest = tmp_path / "dest" / "iso3166_snapshot.json"
     exch = _make_exchange(tmp_path, "XNYS", "US", "United States of America")
@@ -169,20 +170,47 @@ def test_refresh_from_copies_file(tmp_path):
     meta = json.loads(dest.with_name("iso3166_snapshot.meta.json").read_text())["meta"]
     assert meta["source_commit"] == "a" * 40
     assert meta["source_sha256"] == hashlib.sha256(source.read_bytes()).hexdigest()
-    assert meta["review_by"] is None  # no existing meta: not invented
+    # SENT-A (Sentinel CC-2): no existing meta, so the default cadence (yearly),
+    # vendored_at today, review_by = vendored_at + 1 year; source written.
+    assert meta["source"] == "github.com/slimissa/iso3166"
+    assert (meta["vendored_at"], meta["refresh_cadence"], meta["review_by"]) == \
+        ("2027-01-31", "yearly", "2028-01-31")
 
 
-def test_refresh_keeps_review_by_and_cadence_from_existing_meta(tmp_path):
+def test_refresh_keeps_cadence_and_source_and_computes_review_by(tmp_path, monkeypatch):
+    """SENT-A: the existing meta's refresh_cadence and source are kept;
+    review_by is recomputed from vendored_at (the old one is not kept)."""
+    monkeypatch.setattr(ccc, "today", lambda: "2027-11-30")
     source = _make_snapshot(tmp_path, [("US", "United States of America")])
     dest = tmp_path / "dest" / "iso3166_snapshot.json"
     dest.parent.mkdir()
     dest.with_name("iso3166_snapshot.meta.json").write_text(json.dumps(
-        {"meta": {"refresh_cadence": "rare", "review_by": "2027-03-01"}}))
+        {"meta": {"source": "https://github.com/slimissa/iso3166",
+                  "refresh_cadence": "quarterly", "review_by": "2027-03-01"}}))
     exch = _make_exchange(tmp_path, "XNYS", "US", "United States of America")
     assert ccc.main(["--snapshot", str(dest), "--exchanges-dir", str(exch),
                      "--refresh-from", str(source), "--source-commit", "b" * 40, "--quiet"]) == 0
     meta = json.loads(dest.with_name("iso3166_snapshot.meta.json").read_text())["meta"]
-    assert (meta["refresh_cadence"], meta["review_by"]) == ("rare", "2027-03-01")
+    assert meta["source"] == "https://github.com/slimissa/iso3166"
+    assert (meta["vendored_at"], meta["refresh_cadence"], meta["review_by"]) == \
+        ("2027-11-30", "quarterly", "2028-02-29")
+
+
+@pytest.mark.parametrize("bad", ["rare", "weekly"])
+def test_refresh_refuses_a_cadence_outside_the_three(tmp_path, capsys, bad):
+    """SENT-A: refresh_cadence must be monthly, quarterly or yearly; nothing
+    is copied or written otherwise."""
+    source = _make_snapshot(tmp_path, [("US", "United States of America")])
+    dest = tmp_path / "dest" / "iso3166_snapshot.json"
+    dest.parent.mkdir()
+    meta_file = dest.with_name("iso3166_snapshot.meta.json")
+    meta_file.write_text(json.dumps({"meta": {"refresh_cadence": bad}}))
+    before = meta_file.read_text()
+    exch = _make_exchange(tmp_path, "XNYS", "US", "United States of America")
+    assert ccc.main(["--snapshot", str(dest), "--exchanges-dir", str(exch),
+                     "--refresh-from", str(source), "--source-commit", "b" * 40]) == 2
+    assert not dest.exists() and meta_file.read_text() == before
+    assert "refresh_cadence" in capsys.readouterr().err
 
 
 @pytest.mark.parametrize("commit", [None, "abc123", "A" * 40])

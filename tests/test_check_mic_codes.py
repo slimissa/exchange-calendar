@@ -210,7 +210,8 @@ def test_empty_exchanges_dir_exits_2(tmp_path):
 
 # ── Refresh ─────────────────────────────────────────────────────────
 
-def test_refresh_from_copies_file(tmp_path):
+def test_refresh_from_copies_file(tmp_path, monkeypatch):
+    monkeypatch.setattr(cmc, "today", lambda: "2027-11-30")
     src = tmp_path / "source-iso10383.json"
     src.write_text(json.dumps({
         "meta": {"version": "9.9.9"},
@@ -233,12 +234,32 @@ def test_refresh_from_copies_file(tmp_path):
     assert meta["source_commit"] == "c" * 40
     assert meta["source_sha256"] == hashlib.sha256(src.read_bytes()).hexdigest()
     assert meta["snapshot_sha256"] == hashlib.sha256(dest.read_bytes()).hexdigest()
-    assert meta["source_version"] == "9.9.9" and meta["review_by"] is None
+    assert meta["source_version"] == "9.9.9"
+    # SENT-A (Sentinel CC-2): default cadence quarterly, review_by computed,
+    # and the extract's own meta agrees.
+    assert meta["source"] == "github.com/slimissa/iso10383"
+    assert (meta["vendored_at"], meta["refresh_cadence"], meta["review_by"]) == \
+        ("2027-11-30", "quarterly", "2028-02-29")
+    assert (d["meta"]["refresh_cadence"], d["meta"]["review_by"]) == ("quarterly", "2028-02-29")
 
 
-def test_refresh_reproduces_the_committed_snapshot_shape(tmp_path):
+def test_refresh_refuses_a_cadence_outside_the_three(tmp_path, capsys):
+    src = tmp_path / "src.json"
+    src.write_text(json.dumps({"meta": {"version": "1.0.0"}, "mics": [{"mic": "XNYS"}]}))
+    dest = tmp_path / "out" / "iso10383_snapshot.json"
+    dest.parent.mkdir()
+    meta_file = dest.with_name("iso10383_snapshot.meta.json")
+    meta_file.write_text(json.dumps({"meta": {"refresh_cadence": "rare"}}))
+    exch = _make_exchange(tmp_path, "XNYS")
+    assert cmc.main(["--snapshot", str(dest), "--exchanges-dir", str(exch), "--refresh-from", str(src),
+                     "--source-commit", "c" * 40]) == 2
+    assert not dest.exists() and "refresh_cadence" in capsys.readouterr().err
+
+
+def test_refresh_reproduces_the_committed_snapshot_shape(tmp_path, monkeypatch):
     """SNAP1: the extractor is deterministic; refreshing twice from the same
     file gives the same bytes and the same snapshot_sha256."""
+    monkeypatch.setattr(cmc, "today", lambda: "2027-01-31")
     src = tmp_path / "src.json"
     src.write_text(json.dumps({"meta": {"version": "1.0.0"},
                                "mics": [{"mic": "XLON"}, {"mic": "XNYS"}, {"mic": "BAD"}]}))

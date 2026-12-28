@@ -37,6 +37,7 @@ import hashlib
 import json
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -123,26 +124,53 @@ def check_exchange(
     return errors
 
 
-COMMIT_RE = re.compile(r"[0-9a-f]{40}")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cadence  # noqa: E402  (tools/cadence.py: the ecosystem review_by rule)
 
 
-def write_pins(source: Path, dest: Path, commit: str, version: str) -> None:
-    """Record the upstream file and the extract in tools/<stem>.meta.json
-    (SNAP1, two pins): source_commit and source_sha256 for iso10383.json,
-    snapshot_sha256 for the extracted list. review_by and refresh_cadence are
-    kept from the existing meta; a new meta gets review_by null."""
-    meta_file = dest.with_name(dest.stem + ".meta.json")
+def today() -> str:
+    """vendored_at for a refresh: the local date, ISO (a function so tests can pin it)."""
+    return date.today().isoformat()
+
+
+def cadence_fields(meta_file: Path, default_cadence: str) -> dict | None:
+    """vendored_at, review_by and refresh_cadence for a refresh (SENT-A, Sentinel
+    CC-2). The cadence is the existing meta's refresh_cadence (default_cadence
+    when there is no meta); review_by = vendored_at + 1 cadence period
+    (tools/cadence.py). None, with a message, for a cadence outside monthly,
+    quarterly and yearly."""
     old = {}
     if meta_file.exists():
         old = json.loads(meta_file.read_text(encoding="utf-8")).get("meta", {})
+    cad = old.get("refresh_cadence", default_cadence)
+    if cad not in cadence.CADENCE_MONTHS:
+        print(f"ERROR: {meta_file.name}: refresh_cadence {cad!r} is not one of "
+              f"{sorted(cadence.CADENCE_MONTHS)}; set it before refreshing", file=sys.stderr)
+        return None
+    vendored_at = today()
+    return {"old": old, "vendored_at": vendored_at, "refresh_cadence": cad,
+            "review_by": cadence.review_by(vendored_at, cad)}
+
+
+COMMIT_RE = re.compile(r"[0-9a-f]{40}")
+
+
+def write_pins(source: Path, dest: Path, commit: str, version: str, fields: dict) -> None:
+    """Record the upstream file and the extract in tools/<stem>.meta.json:
+    source, source_version, vendored_at, review_by, refresh_cadence (Sentinel
+    CC-2, SENT-A) and the two pins (SNAP1): source_commit and source_sha256
+    for iso10383.json, snapshot_sha256 for the extracted list. An existing
+    source is kept; a missing one gets the upstream repository."""
+    meta_file = dest.with_name(dest.stem + ".meta.json")
     meta = {
-        "source": "github.com/slimissa/iso10383",
+        "source": fields["old"].get("source", "github.com/slimissa/iso10383"),
         "source_version": version,
+        "vendored_at": fields["vendored_at"],
         "source_commit": commit,
         "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
         "snapshot_sha256": hashlib.sha256(dest.read_bytes()).hexdigest(),
-        "refresh_cadence": old.get("refresh_cadence", "monthly"),
-        "review_by": old.get("review_by"),
+        "refresh_cadence": fields["refresh_cadence"],
+        "review_by": fields["review_by"],
     }
     meta_file.write_text(json.dumps({"meta": meta}, indent=2) + "\n", encoding="utf-8")
 
@@ -174,19 +202,24 @@ def refresh_snapshot(source: Path, dest: Path, commit: str | None = None) -> boo
         and isinstance(e.get("mic"), str)
         and len(e["mic"]) == 4
     })
+    fields = cadence_fields(dest.with_name(dest.stem + ".meta.json"), "quarterly")
+    if fields is None:
+        return False
     meta_src = data.get("meta", {})
+    # The extract's own meta carries the same cadence and review_by as the
+    # sibling .meta.json (they were hard-coded "monthly" / "2027-03-01").
     out = {
         "meta": {
             "source": "github.com/slimissa/iso10383",
             "source_version": meta_src.get("version", "unknown"),
-            "refresh_cadence": "monthly",
-            "review_by": "2027-03-01",
+            "refresh_cadence": fields["refresh_cadence"],
+            "review_by": fields["review_by"],
         },
         "mics": mics,
     }
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps(out, indent=2) + "\n")
-    write_pins(source, dest, commit, out["meta"]["source_version"])
+    write_pins(source, dest, commit, out["meta"]["source_version"], fields)
     print(f"Refreshed snapshot: {dest} ({len(mics)} MICs, "
           f"source_version {out['meta']['source_version']})")
     return True
