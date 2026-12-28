@@ -2137,5 +2137,16 @@
     {"file": "exchanges/XTUN.json", "contains": "\"date\": \"2026-08-25\""},
     {"file": "tests/test_tunis_holidays.py", "contains": "def test_labour_day_2027_no_substitute"},
     {"file": "docs/facts.json", "contains": "\"holidays_predicted\": 310"}
+  ],
+  "2.45.0": [
+    {"file": "tools/cadence.py", "contains": "Copied byte for byte (below this line) from github.com/slimissa/iso3166 tools/cadence.py at tag v1.15.10"},
+    {"file": "tools/iso3166_snapshot.meta.json", "contains": "\"source_commit\": \"39241a980cab7cfbbb311ce5c48b9bfa80b2f25c\""},
+    {"file": "tools/iso3166_snapshot.meta.json", "contains": "\"refresh_cadence\": \"yearly\""},
+    {"file": "tools/iso10383_snapshot.meta.json", "contains": "\"source_commit\": \"e21175441cb3be8db0ba8c2bd0071794755e6757\""},
+    {"file": "tools/iso10383_snapshot.meta.json", "contains": "\"refresh_cadence\": \"quarterly\""},
+    {"file": "tests/test_snapshot_meta.py", "contains": "def test_meta_file_satisfies_cc2_and_the_cadence_rule(meta_path):"},
+    {"file": "scripts/release.sh", "contains": "die \"VERSION reads $V after the bump, expected $VERSION\""},
+    {"file": "tools/check_mic_codes.py", "contains": "def cadence_fields(meta_file: Path, default_cadence: str) -> dict | None:"},
+    {"file": "CHANGELOG.md", "contains": "the release commit 645bedb (tag v2.1.12) carries"}
   ]
 }

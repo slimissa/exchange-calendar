@@ -48,8 +48,8 @@ ISO siblings use with each other.
 
 | Snapshot | Source registry | File | Refreshed by | Checked by |
 |----------|-----------------|------|--------------|------------|
-| ISO 3166 country codes (v1.15.1) | [iso3166](https://github.com/slimissa/iso3166) | `tools/iso3166_snapshot.json` | `tools/check_country_codes.py --refresh-from iso3166.json --source-commit SHA`: a byte-for-byte copy | `tools/check_snapshot_pins.py`, `tools/check_snapshot_freshness.py` |
-| ISO 10383 MICs (v1.1.10) | [iso10383](https://github.com/slimissa/iso10383) | `tools/iso10383_snapshot.json` | `tools/check_mic_codes.py --refresh-from iso10383.json --source-commit SHA`: the sorted MIC list extracted from the file | `tools/check_snapshot_pins.py`, `tools/check_snapshot_freshness.py` |
+| ISO 3166 country codes (v1.15.10, tag commit 39241a98; yearly) | [iso3166](https://github.com/slimissa/iso3166) | `tools/iso3166_snapshot.json` | `tools/check_country_codes.py --refresh-from iso3166.json --source-commit SHA`: a byte-for-byte copy | `tools/check_snapshot_pins.py`, `tools/check_snapshot_freshness.py` |
+| ISO 10383 MICs (v1.2.0, tag commit e2117544; quarterly) | [iso10383](https://github.com/slimissa/iso10383) | `tools/iso10383_snapshot.json` | `tools/check_mic_codes.py --refresh-from iso10383.json --source-commit SHA`: the sorted MIC list extracted from the file | `tools/check_snapshot_pins.py`, `tools/check_snapshot_freshness.py` |
 
 There is no generator. A snapshot is refreshed from a **tagged release**
 of the sibling registry, never from its `main`: check out the tag (or
@@ -60,14 +60,21 @@ writes the pins to the sibling `.meta.json`:
 - `source_version`, `source_commit`: the release and its tag commit;
 - `source_sha256`: sha256 of the sibling file at that commit;
 - `snapshot_sha256` (ISO 10383 only): sha256 of the extracted list, since
-  that snapshot is not a copy.
+  that snapshot is not a copy;
+- `vendored_at`: the date of the refresh; `refresh_cadence`: monthly,
+  quarterly or yearly, kept from the existing meta (ISO 10383 quarterly,
+  ISO 3166 yearly); `review_by`: `vendored_at` plus one cadence period,
+  same day of month, clamped to the month's last day (`tools/cadence.py`,
+  copied from iso3166 v1.15.10, the rule the ISO siblings share). These
+  are the five keys of the QLF Sentinel contract CC-2, checked by
+  `tests/test_snapshot_meta.py`.
 
 Without `--source-commit` the refresh writes nothing. On every push and
 in the local gate, `check_snapshot_pins.py` fails if a snapshot's bytes
 do not hash to its pin (`source_sha256` for the copy, `snapshot_sha256`
-for the extract) or a pin is missing. Each `.meta.json` also carries a
-`review_by` date, kept across refreshes: `check_snapshot_freshness.py`
-fails once it has passed and warns when it is unset.
+for the extract) or a pin is missing. A refresh with a `refresh_cadence`
+outside the three is refused. `check_snapshot_freshness.py` fails once a
+`review_by` has passed and warns when it is unset.
 
 **Why snapshots and not live queries:** an exchange's `country_code`
 and `mic` fields are validated against a fixed list. If EC queried the

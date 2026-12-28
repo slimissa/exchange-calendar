@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Added
+
+- `tools/cadence.py` (SENT-A): the ecosystem's `review_by` rule, copied byte for byte from slimissa/iso3166 `tools/cadence.py` at tag v1.15.10 (commit 39241a98) with one header line naming the source. `refresh_cadence` is monthly, quarterly or yearly; `review_by` = `vendored_at` + 1, 3 or 12 months, same day, clamped to the month's last day. Tests in `tests/test_cadence.py`.
+- `tests/test_snapshot_meta.py` (SENT-A, QLF Sentinel contract CC-2): every `tools/*_snapshot.meta.json` carries `source`, `source_version`, `vendored_at`, `review_by` and `refresh_cadence` inside `meta`; the dates are ISO; the cadence is one of the three; `review_by` follows the cadence rule; `source_version` is the snapshot's own version. Modelled on iso10383's test at v1.2.0 (e2117544).
+- `scripts/release.sh` reads `VERSION` back after the bump, before the release commit (SENT-A); it already read back `calendar.json` and the wrapper copy. A mismatch stops the release with the version sites restored and nothing committed. Tests for all three read-backs in `tests/test_release_trap.py`.
+
+### Changed
+
+- `--refresh-from` (`check_country_codes.py`, `check_mic_codes.py`) now also writes `vendored_at` (the refresh date) and `review_by` computed from the meta's `refresh_cadence`, refuses a cadence outside monthly, quarterly and yearly, and writes `source` when it is missing (SENT-A). The ISO 10383 extract's own meta, which had `monthly` and 2027-03-01 hard-coded, carries the same computed values.
+- Snapshots re-vendored with `--refresh-from` on 2026-12-29 (SENT-A): ISO 3166 1.15.1 -> 1.15.10 (tag commit 39241a98, `refresh_cadence` "rare" -> yearly, `review_by` 2027-12-29); ISO 10383 1.1.10 -> 1.2.0 (tag commit e2117544, the latest tag; `refresh_cadence` monthly -> quarterly, `review_by` 2027-03-29). No ISO 3166 entry and no MIC changed in any field between the pinned and the new versions; all 74 exchanges resolve; no exchange data changed.
+
+### Fixed
+
+- CHANGELOG [2.1.12] and [2.1.13]: a known-issue bullet records that `VERSION` at those tags (release commits 645bedb and d78f5a7) reads 2.1.10, as does `calendar.json` `meta.version`, with the README badge at 2.1.11; the tags are not rewritten.
+
 ## [2.44.2] - 2026-12-27
 
 ### Fixed
