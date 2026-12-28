@@ -430,6 +430,12 @@ if [[ "$DRY_RUN" != "1" ]]; then
     # wrapper copy is a plain file copy, not a generator output — if
     # `make package` fails silently, the two can disagree and the wheel
     # ships stale data.
+    # SENT-A: VERSION itself is read back as well. The release commits of
+    # v2.1.12 (645bedb) and v2.1.13 (d78f5a7) carry VERSION 2.1.10, and
+    # calendar.json with it: nothing read either back then.
+    V="$(tr -d '[:space:]' < VERSION)"
+    [[ "$V" == "$VERSION" ]] || die "VERSION reads $V after the bump, expected $VERSION"
+    ok "VERSION reads back $VERSION"
     for f in calendar.json wrappers/python/exchange_calendar/calendar.json; do
         V="$(python3 -c "import json; print(json.load(open('$f'))['meta']['version'])")"
         [[ "$V" == "$VERSION" ]] || die "$f meta.version is $V, expected $VERSION"

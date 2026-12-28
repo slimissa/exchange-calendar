@@ -211,6 +211,40 @@ def test_failure_before_the_commit_restores_files_only(repo):
 
 
 
+def _commit_and_push(r, path, text, msg):
+    write(r["work"] / path, text)
+    git(r["work"], "commit", "-q", "-am", msg)
+    git(r["work"], "push", "-q", "origin", "main")
+
+
+@pytest.mark.parametrize("path, text, message", [
+    # A step after the bump clobbers VERSION (SENT-A guard).
+    ("Makefile", "package:\n\tcp calendar.json wrappers/python/exchange_calendar/calendar.json\n"
+                 "\techo 1.0.0 > VERSION\n",
+     "VERSION reads 1.0.0 after the bump, expected 1.1.0"),
+    # build.py writes a stale meta.version (the existing check fires).
+    ("tools/build.py", 'import json\njson.dump({"meta": {"version": "1.0.0"}}, open("calendar.json", "w"))\n',
+     "calendar.json meta.version is 1.0.0, expected 1.1.0"),
+    # The wrapper copy is not refreshed (the existing check fires).
+    ("Makefile", "package:\n\techo '{\"meta\": {\"version\": \"1.0.0\"}}' > "
+                 "wrappers/python/exchange_calendar/calendar.json\n",
+     "wrappers/python/exchange_calendar/calendar.json meta.version is 1.0.0, expected 1.1.0"),
+], ids=["VERSION", "calendar.json", "wrapper-copy"])
+def test_version_read_back_aborts_with_nothing_committed(repo, path, text, message):
+    """SENT-A: after the bump and rebuild, VERSION, calendar.json meta.version
+    and the wrapper copy must read back as the target, else the release stops
+    before its commit and the version sites are restored. The release
+    commits of v2.1.12 and v2.1.13 carry VERSION 2.1.10."""
+    _commit_and_push(repo, path, text, "break the version read-back")
+    before = snapshot(repo)
+    p = release(repo, "1.1.0")
+    assert p.returncode != 0
+    assert message in p.stderr
+    assert "Restored version sites and artifacts on failure" in p.stderr
+    assert snapshot(repo) == before
+    assert git(repo["origin"], "tag", "--list") == ""
+
+
 def test_release_runs_the_shared_local_gate():
     """4b11.1: one gate. release.sh calls tools/local_gate.sh and keeps no
     inline copy of its commands; CI's validate.yml runs the same file."""
