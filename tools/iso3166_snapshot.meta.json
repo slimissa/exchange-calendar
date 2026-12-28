@@ -1,10 +1,11 @@
 {
   "meta": {
     "source": "github.com/slimissa/iso3166",
-    "source_version": "1.15.1",
-    "source_commit": "6699afb1d3ebc3864fca528d0a3ec36933f4b452",
-    "source_sha256": "36ea7998663fef0ccbbce5800770388a93bd4b9a262458c6784ec7f7626b117e",
+    "source_version": "1.15.10",
+    "vendored_at": "2026-12-29",
+    "source_commit": "39241a980cab7cfbbb311ce5c48b9bfa80b2f25c",
+    "source_sha256": "a80c95eb57cdf98dd604aa4ffb3191b20a059b3f752780d242934ece3878e433",
     "refresh_cadence": "yearly",
-    "review_by": "2027-03-01"
+    "review_by": "2027-12-29"
   }
 }

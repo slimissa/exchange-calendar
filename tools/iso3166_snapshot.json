@@ -10779,7 +10779,7 @@
     "count_withdrawn": 30,
     "schema_version": "1.1.0",
     "source": "ISO 3166-1:2020 (cross-checked against UN M49)",
-    "updated": "2026-12-15",
-    "version": "1.15.1"
+    "updated": "2026-12-27",
+    "version": "1.15.10"
   }
 }

@@ -35,8 +35,8 @@ def run(d, capsys):
 def test_real_tree_is_pinned(capsys):
     rc, out = run(ROOT / "tools", capsys)
     assert rc == 0, out.out + out.err
-    assert "ok iso3166_snapshot.json: copy of github.com/slimissa/iso3166 1.15.1 @ 6699afb1d3eb" in out.out
-    assert "ok iso10383_snapshot.json: extract of github.com/slimissa/iso10383 1.1.10 @ 44cf79cbb2d0" in out.out
+    assert "ok iso3166_snapshot.json: copy of github.com/slimissa/iso3166 1.15.10 @ 39241a980cab" in out.out
+    assert "ok iso10383_snapshot.json: extract of github.com/slimissa/iso10383 1.2.0 @ e21175441cb3" in out.out
 
 
 def test_copy_matches(tmp_path, capsys):
@@ -113,4 +113,4 @@ def test_corrupted_copy_of_the_real_snapshot_fails(tmp_path, capsys):
     (d / "iso3166_snapshot.json").write_bytes(bytes(data))
     rc, out = run(d, capsys)
     assert rc == 1
-    assert "iso3166_snapshot.json: sha256" in out.out and "differs from source_sha256 36ea7998" in out.out
+    assert "iso3166_snapshot.json: sha256" in out.out and "differs from source_sha256 a80c95eb" in out.out
