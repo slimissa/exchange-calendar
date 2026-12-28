@@ -2207,6 +2207,15 @@ Resolves the three MIC gaps documented in ISO 10383's ADR 0007.
 
 - `v2.1.12` was tagged and pushed on a suite with 71 failing tests.
   Fixed as of this release. The tag remains as a historical snapshot.
+- Added 2026-12-29 (SENT-A): the release commit d78f5a7 (tag v2.1.13) carries
+  `VERSION` 2.1.10, not 2.1.13. Published artifacts at the tag: `VERSION`
+  2.1.10; `calendar.json` `meta.version` 2.1.10; README registry badge
+  2.1.11. Not present at the tag: the Python wrapper's bundled
+  `calendar.json`, the four SQL exports and the five Parquet files (added
+  in later releases); the wrapper manifests carry their own 1.0.0. The
+  right version, 2.1.13, appears only in the tag name, the release commit
+  subject ("Release v2.1.13") and this heading. The tag is not rewritten;
+  `scripts/release.sh` now reads `VERSION` back before committing.
   
 ## [2.1.12] — 2026-09-17
 
@@ -2310,6 +2319,15 @@ Resolves the three MIC gaps documented in ISO 10383's ADR 0007.
   without checking whether the date has already passed. This is the
   underlying cause of the reconciliation work above; a fix is planned
   but not yet implemented. See `tools/update_from_exchange.py`.
+- Added 2026-12-29 (SENT-A): the release commit 645bedb (tag v2.1.12) carries
+  `VERSION` 2.1.10, not 2.1.12. Published artifacts at the tag: `VERSION`
+  2.1.10; `calendar.json` `meta.version` 2.1.10; README registry badge
+  2.1.11. Not present at the tag: the Python wrapper's bundled
+  `calendar.json`, the four SQL exports and the five Parquet files (added
+  in later releases); the wrapper manifests carry their own 1.0.0. The
+  right version, 2.1.12, appears only in the tag name, the release commit
+  subject ("Release v2.1.12") and this heading. The tag is not rewritten;
+  `scripts/release.sh` now reads `VERSION` back before committing.
 
 ---
 ## [2.1.11] — 2026-09-17
