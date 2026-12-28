@@ -106,7 +106,7 @@ Reference libraries: `exchange_calendars` 4.13.2, `pandas_market_calendars` 5.6.
 | XTAL | 1502 | 1507 | 1507 | 5 | 99.7% |
 | XTKS | 1464 | 1464 | 1464 | 0 | 100.0% |
 | XTSE | 1506 | 1506 | 1506 | 0 | 100.0% |
-| XTUN | 1253 | No reference data | No reference data | n/a | n/a |
+| XTUN | 1249 | No reference data | No reference data | n/a | n/a |
 | XWAR | 1499 | 1499 | 1499 | 0 | 100.0% |
 | XWBO | 1521 | 1521 | 1521 | 0 | 100.0% |
 | XZAG | 1491 | 1491 | 1491 | 0 | 100.0% |
